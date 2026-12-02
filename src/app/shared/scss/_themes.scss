@@ -1,5 +1,6 @@
-@import "./media";
-@import "./theme_variables";
+@use "sass:color";
+@use "media";
+@use "theme_variables";
 
 /* ----------------------------------
 
@@ -25,7 +26,7 @@
     .body-cover {
       background: $body-background-color;
 
-      @media #{$mobile-only} {
+      @media #{media.$mobile-only} {
        background: $wrapper-mobile-background-color;
       }
     }
@@ -34,7 +35,7 @@
       background: $wrapper-background-color;
       color: $wrapper-color;
 
-      @media #{$mobile-only} {
+      @media #{media.$mobile-only} {
        background: $wrapper-mobile-background-color;
       }
 
@@ -59,7 +60,7 @@
         a {
           color: $secondary-link-color;
 
-          @media #{$mobile-only} {
+          @media #{media.$mobile-only} {
             color: $secondary-link-color;
           }
         }
@@ -88,7 +89,7 @@
       .item-header {
         border-bottom: $border;
 
-        @media #{$mobile-only} {
+        @media #{media.$mobile-only} {
           background: $wrapper-mobile-background-color;
         }
       }
@@ -109,13 +110,13 @@
       }
 
       .job-header {
-        @media #{$mobile-only} {
+        @media #{media.$mobile-only} {
           border-bottom: $border;
         }
       }
 
       .back-button {
-        @media #{$mobile-only} {
+        @media #{media.$mobile-only} {
           border-top: .3rem solid $secondary-link-color;
           border-right: .3rem solid $secondary-link-color;
         }
@@ -129,7 +130,7 @@
             &:before, &:after {
               background-color: $wrapper-background-color;
 
-              @media #{$mobile-only} {
+              @media #{media.$mobile-only} {
                 background-color: $wrapper-mobile-background-color;
               }
             }
@@ -137,15 +138,15 @@
             .crack {
               background-color: $wrapper-background-color;
 
-              @media #{$mobile-only} {
+              @media #{media.$mobile-only} {
                 background-color: $wrapper-mobile-background-color;
               }
 
               &:before {
-                border-top: $skull-size / 8 solid $wrapper-background-color;
+                border-top: theme_variables.$skull-size * 0.125 solid $wrapper-background-color;
 
-                @media #{$mobile-only} {
-                  border-top: $skull-size / 8 solid $wrapper-mobile-background-color;
+                @media #{media.$mobile-only} {
+                  border-top: theme_variables.$skull-size * 0.125 solid $wrapper-mobile-background-color;
                 }
               }
             }
@@ -157,7 +158,7 @@
             &:before {
               background-color: $wrapper-background-color;
 
-              @media #{$mobile-only} {
+              @media #{media.$mobile-only} {
                 background-color: $wrapper-mobile-background-color;
               }
             }
@@ -166,14 +167,14 @@
           .teeth {
             background-color: $wrapper-background-color;
 
-            @media #{$mobile-only} {
+            @media #{media.$mobile-only} {
               background-color: $wrapper-mobile-background-color;
             }
 
             &:before, &:after {
               background-color: $wrapper-background-color;
 
-              @media #{$mobile-only} {
+              @media #{media.$mobile-only} {
                 background-color: $wrapper-mobile-background-color;
               }
             }
@@ -195,47 +196,47 @@
 
 @include theme(
   default,
-  $theme-day-body-background-color,
-  $theme-day-wrapper-background-color,
-  $theme-day-wrapper-mobile-background-color,
-  $theme-day-text-color,
-  $theme-day-text-color,
-  $theme-day-subtext-color,
-  $theme-day-header-background-color,
-  $theme-day-subtext-color,
-  $theme-day-secondary-color,
-  $theme-day-logo-inner,
-  $theme-day-border
+  theme_variables.$theme-day-body-background-color,
+  theme_variables.$theme-day-wrapper-background-color,
+  theme_variables.$theme-day-wrapper-mobile-background-color,
+  theme_variables.$theme-day-text-color,
+  theme_variables.$theme-day-text-color,
+  theme_variables.$theme-day-subtext-color,
+  theme_variables.$theme-day-header-background-color,
+  theme_variables.$theme-day-subtext-color,
+  theme_variables.$theme-day-secondary-color,
+  theme_variables.$theme-day-logo-inner,
+  theme_variables.$theme-day-border
 );
 
 @include theme(
   night,
-  $theme-night-body-background-color,
-  $theme-night-wrapper-background-color,
-  $theme-night-wrapper-mobile-background-color,
-  $theme-night-text-color,
-  $theme-night-text-color,
-  $theme-night-subtext-color,
-  $theme-night-header-background-color,
-  $theme-night-subtext-color,
-  $theme-night-secondary-color,
-  $theme-night-logo-inner,
-  $theme-night-border
+  theme_variables.$theme-night-body-background-color,
+  theme_variables.$theme-night-wrapper-background-color,
+  theme_variables.$theme-night-wrapper-mobile-background-color,
+  theme_variables.$theme-night-text-color,
+  theme_variables.$theme-night-text-color,
+  theme_variables.$theme-night-subtext-color,
+  theme_variables.$theme-night-header-background-color,
+  theme_variables.$theme-night-subtext-color,
+  theme_variables.$theme-night-secondary-color,
+  theme_variables.$theme-night-logo-inner,
+  theme_variables.$theme-night-border
 );
 
 @include theme(
   amoledblack,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-text-color,
-  $theme-amoledblack-text-color,
-  darken($theme-amoledblack-text-color, 33%),
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-subtext-color,
-  $theme-amoledblack-secondary-color,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-secondary-color
+  theme_variables.$theme-amoledblack-body-background-color,
+  theme_variables.$theme-amoledblack-body-background-color,
+  theme_variables.$theme-amoledblack-body-background-color,
+  theme_variables.$theme-amoledblack-text-color,
+  theme_variables.$theme-amoledblack-text-color,
+  color.adjust(theme_variables.$theme-amoledblack-text-color, $lightness: -33%),
+  theme_variables.$theme-amoledblack-body-background-color,
+  theme_variables.$theme-amoledblack-subtext-color,
+  theme_variables.$theme-amoledblack-secondary-color,
+  theme_variables.$theme-amoledblack-body-background-color,
+  theme_variables.$theme-amoledblack-secondary-color
 );
 
 /* ----------------------------------

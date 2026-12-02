@@ -4,7 +4,6 @@ import { of, throwError } from 'rxjs';
 
 import { UserComponent } from './user.component';
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
-import { SharedComponentsModule } from '../shared/components/shared-components.module';
 
 describe('UserComponent', () => {
   let fixture: ComponentFixture<UserComponent>;
@@ -13,13 +12,12 @@ describe('UserComponent', () => {
     const api = jasmine.createSpyObj('HackerNewsAPIService', ['fetchUser']);
     api.fetchUser.and.returnValue(result);
     TestBed.configureTestingModule({
-      imports: [SharedComponentsModule],
-      declarations: [UserComponent],
-      providers: [
+    imports: [UserComponent],
+    providers: [
         { provide: HackerNewsAPIService, useValue: api },
         { provide: ActivatedRoute, useValue: { params: of({ id: 'pg' }) } },
-      ],
-    });
+    ],
+});
     fixture = TestBed.createComponent(UserComponent);
     fixture.detectChanges();
   }

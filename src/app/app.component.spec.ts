@@ -1,14 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import { Router, provideRouter } from '@angular/router';
 
 import { AppComponent } from './app.component';
-import { CoreModule } from './core/core.module';
 
 @Component({
     template: '',
-    standalone: false
 })
 class BlankComponent {}
 
@@ -17,9 +14,9 @@ describe('AppComponent', () => {
     (window as any).ga = jasmine.createSpy('ga');
     localStorage.setItem('theme', 'night');
     TestBed.configureTestingModule({
-      imports: [CoreModule, RouterTestingModule.withRoutes([{ path: 'news/:page', component: BlankComponent }])],
-      declarations: [AppComponent, BlankComponent],
-    });
+    imports: [AppComponent],
+    providers: [provideRouter([{ path: 'news/:page', component: BlankComponent }])],
+});
   });
 
   afterEach(() => localStorage.clear());

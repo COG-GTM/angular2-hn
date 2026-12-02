@@ -14,8 +14,8 @@ export async function mockApi(page: Page) {
     const [, kind, id] = url.pathname.split('/');
     let file: string | undefined;
     if (['news', 'newest', 'show', 'ask', 'jobs'].includes(kind)) {
-      file = `${kind}-${url.searchParams.get('page') || 1}.json`;
-    } else if (kind === 'item' || kind === 'user') {
+      file = `${kind}-${parseInt(url.searchParams.get('page') || '1', 10) || 1}.json`;
+    } else if ((kind === 'item' || kind === 'user') && /^[\w-]+$/.test(id || '')) {
       file = `${kind}-${id}.json`;
     }
     const full = file && path.join(FIXTURES, file);

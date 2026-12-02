@@ -7,9 +7,11 @@ export const ITEM_ID = 50735795;
 export const USER_ID = 'mgechev';
 
 // Serve the HN API from recorded fixtures so both apps render identical data.
+// Routes are registered on the context so requests made by the service worker are mocked too.
 export async function mockApi(page: Page) {
-  await page.route('https://www.google-analytics.com/**', route => route.abort());
-  await page.route('https://node-hnapi.herokuapp.com/**', route => {
+  const context = page.context();
+  await context.route('https://www.google-analytics.com/**', route => route.abort());
+  await context.route('https://node-hnapi.herokuapp.com/**', route => {
     const url = new URL(route.request().url());
     const [, kind, id] = url.pathname.split('/');
     let file: string | undefined;

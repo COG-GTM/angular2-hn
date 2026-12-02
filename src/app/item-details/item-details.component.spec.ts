@@ -45,9 +45,16 @@ describe('ItemDetailsComponent', () => {
   it('collapses a comment subtree', () => {
     const el: HTMLElement = fixture.nativeElement;
     const toggle = el.querySelector('.meta .collapse') as HTMLElement;
+    const subtree = el.querySelector('.comment-tree > div') as HTMLElement;
+    expect(toggle.textContent).toBe('[-]');
+    expect(subtree.hidden).toBe(false);
     toggle.click();
     fixture.detectChanges();
     expect(toggle.textContent).toBe('[+]');
-    expect((el.querySelector('.comment-tree > div') as HTMLElement).hidden).toBe(true);
+    expect(subtree.hidden).toBe(true);
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.textContent).toBe('[-]');
+    expect(subtree.hidden).toBe(false);
   });
 });

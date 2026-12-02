@@ -1,7 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
+import { RouterLinkActive, RouterLink } from '@angular/router';
 
 import { Comment } from '../../shared/models/comment';
-import { RouterLinkActive, RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-comment',
@@ -9,13 +9,7 @@ import { RouterLinkActive, RouterLink } from '@angular/router';
     styleUrls: ['./comment.component.scss'],
     imports: [RouterLinkActive, RouterLink]
 })
-export class CommentComponent implements OnInit {
-  @Input() comment: Comment;
-  collapse: boolean;
-
-  constructor() {}
-
-  ngOnInit() {
-    this.collapse = false;
-  }
+export class CommentComponent {
+  readonly comment = input.required<Comment>();
+  readonly collapse = signal(false);
 }

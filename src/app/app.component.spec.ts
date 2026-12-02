@@ -6,7 +6,10 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 
-@Component({ template: '' })
+@Component({
+    template: '',
+    standalone: false
+})
 class BlankComponent {}
 
 describe('AppComponent', () => {

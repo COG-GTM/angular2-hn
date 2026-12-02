@@ -36,13 +36,15 @@ for (const file of fs.readdirSync(path.join(shots, 'baseline')).sort()) {
 }
 
 const results = JSON.parse(fs.readFileSync(path.join(root, 'report', 'results.json'), 'utf8'));
-const tests = [];
+const tests = new Map();
+const label = { expected: 'pass', unexpected: 'FAIL', flaky: 'flaky', skipped: 'skipped' };
 const walk = (suite, prefix) => {
   for (const s of suite.suites || []) walk(s, prefix ? `${prefix} › ${s.title}` : s.title);
   for (const spec of suite.specs || []) {
-    const byProject = {};
-    for (const t of spec.tests) byProject[t.projectName] = t.status;
-    tests.push([`${prefix} › ${spec.title}`, byProject.baseline || '-', byProject.upgraded || '-']);
+    const key = `${prefix} › ${spec.title}`;
+    const row = tests.get(key) || { baseline: '-', upgraded: '-' };
+    for (const t of spec.tests) row[t.projectName] = label[t.status] || t.status;
+    tests.set(key, row);
   }
 };
 walk(results, '');
@@ -56,7 +58,7 @@ const md = [
   '',
   '| Spec | baseline | upgraded |',
   '| --- | --- | --- |',
-  ...tests.map(t => `| ${t[0]} | ${t[1]} | ${t[2]} |`),
+  ...[...tests].map(([k, r]) => `| ${k} | ${r.baseline} | ${r.upgraded} |`),
   '',
   '## Screenshots (baseline left, upgraded right)',
   '',

@@ -81,7 +81,7 @@ Requires Node.js `^20.19.0 || ^22.12.0 || >=24` (see `.nvmrc`). Built with Angul
  - `npm run build -- --configuration production` to build into `dist/angular-hnpwa/browser` (includes the Angular service worker)
  - `npm test -- --watch=false` to run the Karma unit tests
 
-Note: The service worker is only enabled in production builds. To test it locally, serve `dist/angular-hnpwa/browser` with any static server (e.g. `npx http-server dist/angular-hnpwa/browser -p 4200`).
+Note: The service worker is only enabled in production builds. To test it locally, serve `dist/angular-hnpwa/browser` with any static server with an SPA fallback so deep links like `/news/1` resolve (e.g. `npx serve -s -l 4200 dist/angular-hnpwa/browser`).
 
 The `parity/` folder contains a Playwright suite (`npm run parity`) covering feeds, items/comments, users, settings and the PWA shell. See `parity/README.md`.
 

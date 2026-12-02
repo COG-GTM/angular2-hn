@@ -1,10 +1,11 @@
 // Builds side-by-side (baseline | upgraded) images with a pixel-diff % and a README table.
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
-const root = path.dirname(new URL(import.meta.url).pathname);
+const root = path.dirname(fileURLToPath(import.meta.url));
 const shots = path.join(root, 'report', 'shots');
 const out = path.join(root, 'report', 'side-by-side');
 fs.mkdirSync(out, { recursive: true });

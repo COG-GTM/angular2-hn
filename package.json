@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "ng test",
-    "parity": "cd parity && npx playwright test"
+    "parity": "cd parity && npx --no-install playwright test"
   },
   "private": true,
   "dependencies": {

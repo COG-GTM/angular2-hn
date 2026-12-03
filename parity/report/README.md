@@ -12,7 +12,7 @@ Version path: 9 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 �
 git worktree add ../angular2-hn-baseline 9737029
 cd ../angular2-hn-baseline && nvm use 12 && npm install && npx ng serve --port 4000   # no lockfile at that commit
 # upgraded / working tree
-cd angular2-hn && npx ng serve --port 4200
+cd angular2-hn && nvm use 20 && npm ci && npx ng serve --port 4200
 # suite (Playwright needs Node 18+)
 cd parity && nvm use 20 && npm ci && npx playwright install chromium
 npm test            # both projects

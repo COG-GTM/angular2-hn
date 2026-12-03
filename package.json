@@ -7,7 +7,7 @@
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "npm --prefix parity run test:upgraded"
+    "e2e": "ng build --configuration production && npm --prefix parity run test:upgraded"
   },
   "private": true,
   "dependencies": {

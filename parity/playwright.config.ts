@@ -13,6 +13,12 @@ export default defineConfig({
     launchOptions: executablePath ? { executablePath, args: ['--no-sandbox'] } : {},
     serviceWorkers: 'block',
   },
+  // serves the production build for the upgraded project; reuses a server already on :4200
+  webServer: {
+    command: 'node serve.mjs ../dist/angular-hnpwa 4200',
+    url: 'http://localhost:4200',
+    reuseExistingServer: true,
+  },
   projects: [
     { name: 'baseline', use: { baseURL: process.env.BASELINE_URL || 'http://localhost:4000' } },
     { name: 'upgraded', use: { baseURL: process.env.UPGRADED_URL || 'http://localhost:4200' } },

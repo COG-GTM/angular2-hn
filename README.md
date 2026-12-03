@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Requires Node 22.22+ (or 24.15+).
+Requires Node 22.22.3+ (or 24.15+).
 
  - Clone or download the repo
  - `npm ci`

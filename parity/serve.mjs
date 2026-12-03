@@ -9,12 +9,27 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 
+function resolveFile(url) {
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(new URL(url, 'http://x').pathname);
+  } catch {
+    return null;
+  }
+  const file = path.resolve(root, '.' + urlPath);
+  const rel = path.relative(root, file);
+  if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    return path.join(root, 'index.html');
+  }
+  return file;
+}
+
 http.createServer((req, res) => {
-  const urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  let file = path.join(root, urlPath);
-  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    file = path.join(root, 'index.html');
+  const file = resolveFile(req.url);
+  if (!file) {
+    res.writeHead(400).end('Bad Request');
+    return;
   }
   res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
-}).listen(+port, () => console.log(`serving ${root} on http://localhost:${port}`));
+}).listen(+port, '127.0.0.1', () => console.log(`serving ${root} on http://localhost:${port}`));

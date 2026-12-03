@@ -1,27 +1,27 @@
 <div class="main-content">
-  @if (!user && !errorMessage) {
+  @if (!user() && !errorMessage()) {
     <app-loader></app-loader>
   }
-  @if (!user && errorMessage !== '') {
-    <app-error-message [message]="errorMessage"></app-error-message>
+  @if (!user() && errorMessage() !== '') {
+    <app-error-message [message]="errorMessage()"></app-error-message>
   }
 
-  @if (user) {
+  @if (user()) {
     <div class="profile">
       <span class="back-button" (click)="goBack()">‹ Back</span>
       <div class="main-details">
         <span class="sp-eyebrow">Contributor profile</span>
-        <h1 class="name">{{ user.id }}</h1>
-        <p class="age sp-meta">Joined {{ user.created }} — Hacker News</p>
+        <h1 class="name">{{ user().id }}</h1>
+        <p class="age sp-meta">Joined {{ user().created }} — Hacker News</p>
         <div class="stats">
-          <span class="right">{{ user.karma }}</span>
+          <span class="right">{{ user().karma }}</span>
           <span class="stat-label">Karma</span>
         </div>
       </div>
-      @if (user.about) {
+      @if (user().about) {
         <div class="other-details">
           <h2>About</h2>
-          <div [innerHTML]="user.about"></div>
+          <div [innerHTML]="user().about"></div>
         </div>
       }
     </div>

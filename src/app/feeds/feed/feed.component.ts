@@ -1,7 +1,8 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { Observable } from 'rxjs';
-import { Subscription } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLinkActive, RouterLink } from '@angular/router';
+import { EMPTY } from 'rxjs';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 
 import { HackerNewsAPIService } from '../../shared/services/hackernews-api.service';
 import { Story } from '../../shared/models/story';
@@ -15,37 +16,30 @@ import { ItemComponent } from '../item/item.component';
     styleUrls: ['./feed.component.scss'],
     imports: [LoaderComponent, ErrorMessageComponent, ItemComponent, RouterLinkActive, RouterLink]
 })
-
-export class FeedComponent implements OnInit {
+export class FeedComponent {
   private _hackerNewsAPIService = inject(HackerNewsAPIService);
   private route = inject(ActivatedRoute);
 
-  typeSub: Subscription;
-  pageSub: Subscription;
-  items: Story[];
-  feedType: string;
-  pageNum: number;
-  listStart: number;
-  errorMessage = '';
+  readonly feedType = toSignal(this.route.data.pipe(map(data => data['feedType'] as string)), { requireSync: true });
+  readonly pageNum = toSignal(this.route.params.pipe(map(params => params['page'] ? +params['page'] : 1)), { requireSync: true });
+  readonly items = signal<Story[] | undefined>(undefined);
+  readonly listStart = signal<number | undefined>(undefined);
+  readonly errorMessage = signal('');
 
-  ngOnInit() {
-    this.typeSub = this.route
-      .data
-      .subscribe(data => {
-        this.feedType = (data as any).feedType;
-      });
-
-    this.pageSub = this.route.params.subscribe(params => {
-      this.pageNum = params['page'] ? +params['page'] : 1;
-      this._hackerNewsAPIService.fetchFeed(this.feedType, this.pageNum)
-        .subscribe(
-          items => this.items = items,
-          error => this.errorMessage = 'Could not load ' + this.feedType + ' stories.',
-          () => {
-            this.listStart = ((this.pageNum - 1) * 30) + 1;
+  constructor() {
+    this.route.params.pipe(
+      switchMap(() => this._hackerNewsAPIService.fetchFeed(this.feedType(), this.pageNum()).pipe(
+        tap({
+          next: items => this.items.set(items),
+          error: () => this.errorMessage.set('Could not load ' + this.feedType() + ' stories.'),
+          complete: () => {
+            this.listStart.set(((this.pageNum() - 1) * 30) + 1);
             window.scrollTo(0, 0);
           }
-        );
-    });
+        }),
+        catchError(() => EMPTY)
+      )),
+      takeUntilDestroyed()
+    ).subscribe();
   }
 }

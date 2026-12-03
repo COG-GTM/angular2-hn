@@ -1,15 +1,15 @@
 # Contributing
 
 Thank you for your interest in contributing! Please feel free to put up a PR for any issue or feature request.
-Even if you have little to no experience with React, I'll be more than happy to help. :)
+Even if you have little to no experience with Angular, I'll be more than happy to help. :)
 
 ## Setup
 
 1. Fork the repo
 2. Clone your fork
 3. Make a branch for your feature or bug fix
-4. `cd react-app && npm install` (Node 24)
-5. Run `npm run dev` and open `localhost:4200` in a browser
+4. `cd angular-app && npm install` (Node 20.19+, 22.12+ or 24+)
+5. Run `npm start` and open `localhost:4200` in a browser
 6. Work your magic
 7. Run `npm run lint`, `npm test` and `npm run build` to make sure nothing is broken
 8. To test service worker changes, run `npm run build` and then `npm run preview`

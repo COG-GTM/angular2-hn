@@ -3,7 +3,7 @@
     "rules": "database.rules.json"
   },
   "hosting": {
-    "public": "react-app/dist",
+    "public": "angular-app/dist/angular-app/browser",
     "rewrites": [
       {
         "source": "**",

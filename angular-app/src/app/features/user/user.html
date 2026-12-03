@@ -1,0 +1,37 @@
+<div class="hn-user">
+  @let user = state().data;
+  @if (!user && !state().error) {
+    <app-loader />
+  }
+  @if (!user && state().error) {
+    <app-error-message [message]="'Could not load user ' + state().id + '.'" />
+  }
+  @if (user) {
+    <div class="profile">
+      <div class="mobile item-header">
+        <p class="title-block">
+          <span
+            class="back-button"
+            role="button"
+            tabindex="0"
+            aria-label="Back"
+            (click)="goBack()"
+            (keydown.enter)="$event.preventDefault(); goBack()"
+            (keydown.space)="$event.preventDefault(); goBack()"
+          ></span>
+          Profile: {{ user.id }}
+        </p>
+      </div>
+      <div class="main-details">
+        <span class="name">{{ user.id }}</span>
+        <span class="right">{{ user.karma }} ★</span>
+        <p class="age">Created {{ user.created }}</p>
+      </div>
+      @if (user.about) {
+        <div class="other-details">
+          <p [innerHTML]="user.about | sanitizeHtml"></p>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,58 @@
+name: angular-app
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: angular-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: angular-app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-app-dist
+          path: angular-app/dist/angular-app/browser
+
+  parity:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: parity/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: angular-app-dist
+          path: angular-app/dist/angular-app/browser
+      - run: npm ci
+        working-directory: parity
+      - run: npx playwright install --with-deps chromium
+        working-directory: parity
+      - name: Serve angular-app build
+        run: node parity/serve.mjs angular-app/dist/angular-app/browser 4300 &
+      - run: npx playwright test --project=angular
+        working-directory: parity
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: parity-report
+          path: parity/playwright-report

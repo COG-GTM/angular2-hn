@@ -1,0 +1,33 @@
+<header class="hn-header">
+  <div id="header">
+    <a class="home-link" routerLink="/news/1" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="scrollTop()">
+      <div class="logo-inner"></div>
+      <img class="logo" src="/assets/images/logo.svg" alt="Logo" />
+    </a>
+    <div class="header-text">
+      <div class="left">
+        <span class="header-nav">
+          @for (link of navLinks; track link.to; let first = $first) {
+            @if (!first) { | }
+            <a [routerLink]="link.to" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="scrollTop()">{{ link.label }}</a>
+          }
+        </span>
+      </div>
+    </div>
+    <div class="info">
+      <img
+        class="settings"
+        src="/assets/images/cog.svg"
+        alt="Settings"
+        role="button"
+        tabindex="0"
+        (click)="settings.toggleSettings()"
+        (keydown.enter)="settings.toggleSettings()"
+        (keydown.space)="$event.preventDefault(); settings.toggleSettings()"
+      />
+    </div>
+  </div>
+  @if (settings.showSettings()) {
+    <app-settings />
+  }
+</header>

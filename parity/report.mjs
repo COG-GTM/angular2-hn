@@ -1,4 +1,4 @@
-// Builds parity/report: side-by-side (baseline | react) PNGs with a pixel-diff % per screenshot.
+// Builds parity/report: side-by-side (baseline | angular) PNGs with a pixel-diff % per screenshot.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
@@ -18,13 +18,13 @@ function pad(png, width, height) {
 const names = readdirSync(join(shots, 'baseline')).filter((f) => f.endsWith('.png')).sort();
 const rows = [];
 for (const name of names) {
-  const reactPath = join(shots, 'react', name);
-  if (!existsSync(reactPath)) {
+  const angularPath = join(shots, 'angular', name);
+  if (!existsSync(angularPath)) {
     rows.push({ name, diff: null });
     continue;
   }
   const a = PNG.sync.read(readFileSync(join(shots, 'baseline', name)));
-  const b = PNG.sync.read(readFileSync(reactPath));
+  const b = PNG.sync.read(readFileSync(angularPath));
   const width = Math.max(a.width, b.width);
   const height = Math.max(a.height, b.height);
   const pa = pad(a, width, height);
@@ -41,11 +41,11 @@ for (const name of names) {
 }
 
 const lines = [
-  '# Angular → React parity report',
+  '# Parity report',
   '',
-  'Same Playwright specs and fixture data against both apps. Left = Angular 9 (baseline), right = React.',
+  'Same Playwright specs and fixture data against both apps. Left = baseline (Angular 9, or the React build via BASELINE_URL), right = Angular 21 (angular-app/).',
   '',
-  '| Screenshot | Baseline size | React size | Pixel diff |',
+  '| Screenshot | Baseline size | Angular size | Pixel diff |',
   '| --- | --- | --- | --- |',
   ...rows.map((r) =>
     r.diff === null ? `| ${r.name} | | missing | n/a |` : `| [${r.name}](side-by-side/${r.name}) | ${r.sizeA} | ${r.sizeB} | ${r.diff.toFixed(2)}% |`

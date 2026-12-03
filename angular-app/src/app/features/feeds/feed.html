@@ -1,0 +1,36 @@
+<div class="hn-feed">
+  <div class="main-content">
+    @let items = state().data;
+    @if (!items && !state().error) {
+      <app-loader />
+    }
+    @if (!items && state().error) {
+      <app-error-message [message]="'Could not load ' + feedType() + ' stories.'" />
+    }
+    @if (items) {
+      <div>
+        @if (feedType() === 'jobs') {
+          <p class="job-header">
+            These are jobs at startups that were funded by Y Combinator.
+            You can also get a job at a YC startup through <a href="https://triplebyte.com/?ref=yc_jobs">Triplebyte</a>.
+          </p>
+        }
+        <ol [class.list-margin]="feedType() !== 'jobs'" [attr.start]="listStart()">
+          @for (item of items; track item.id) {
+            <li class="post">
+              <app-item [item]="item" />
+            </li>
+          }
+        </ol>
+        <div class="nav">
+          @if (listStart() !== 1) {
+            <a [routerLink]="['/', feedType(), pageNum() - 1]" class="prev"> ‹ Prev </a>
+          }
+          @if (items.length === pageSize) {
+            <a [routerLink]="['/', feedType(), pageNum() + 1]" class="more"> More › </a>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

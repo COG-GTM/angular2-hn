@@ -1,0 +1,42 @@
+@let story = item();
+<div class="hn-item item-block">
+  <div [style.margin-bottom.px]="settings.listSpacing()">
+    @if (external()) {
+      <p>
+        <a class="title" [style.font-size.px]="settings.titleFontSize()" [href]="story.url" appExternalLink> {{ story.title }} </a>
+        @if (story.domain) {
+          <span class="domain">({{ story.domain }})</span>
+        }
+      </p>
+    } @else {
+      <p>
+        <a class="title" [style.font-size.px]="settings.titleFontSize()" [routerLink]="['/item', story.id]"> {{ story.title }} </a>
+      </p>
+    }
+    <div class="subtext-palm">
+      @if (!isJob()) {
+        <div class="details">
+          <span class="name"><a [routerLink]="['/user', story.user]">{{ story.user }}</a></span>
+          <span class="right">{{ story.points }} ★</span>
+        </div>
+      }
+      <div class="details">
+        {{ story.time_ago }}
+        @if (!isJob()) {
+          <a [routerLink]="['/item', story.id]" class="comment-number"> • {{ story.comments_count | commentLabel }} </a>
+        }
+      </div>
+    </div>
+    <div class="subtext-laptop">
+      @if (!isJob()) {
+        <span> {{ story.points }} points by <a [routerLink]="['/user', story.user]">{{ story.user }}</a></span>
+      }
+      <span [class.item-details]="!isJob()">
+        {{ story.time_ago }}
+        @if (!isJob()) {
+          <span> | <a [routerLink]="['/item', story.id]"> {{ story.comments_count | commentLabel }} </a></span>
+        }
+      </span>
+    </div>
+  </div>
+</div>

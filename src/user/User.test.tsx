@@ -14,6 +14,15 @@ describe('User', () => {
         expect(fetchSpy.mock.calls[0][0]).toBe('https://api.hnpwa.com/v0/user/alice.json');
     });
 
+    it('strips forms and inline styles from about text', async () => {
+        mockFetch(() => ({
+            body: { ...sampleUser, about: '<form action="https://evil.test"><input name="pw"></form><p style="position:fixed">x</p>' },
+        }));
+        const { container } = renderAt('/user/alice');
+        await screen.findByText('1234 ★');
+        expect(container.querySelector('form, input, [style*="fixed"]')).toBeNull();
+    });
+
     it('shows an error for unknown users', async () => {
         mockFetch(() => ({ status: 404, body: {} }));
         renderAt('/user/nobody');

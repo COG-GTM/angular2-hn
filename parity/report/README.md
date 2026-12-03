@@ -10,7 +10,7 @@ Version path: 9 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 �
 ```bash
 # baseline (Angular 9 needs Node 12)
 git worktree add ../angular2-hn-baseline <rebrand-sha>
-cd ../angular2-hn-baseline && nvm use 12 && npm ci && npx ng serve --port 4000
+cd ../angular2-hn-baseline && nvm use 12 && npm install && npx ng serve --port 4000   # no lockfile at that commit
 # upgraded / working tree
 cd angular2-hn && npx ng serve --port 4200
 # suite (Playwright needs Node 18+)

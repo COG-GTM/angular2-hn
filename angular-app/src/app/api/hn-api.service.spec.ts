@@ -35,13 +35,16 @@ describe('HackerNewsApiService', () => {
     expect(await result).toMatchObject({ id: 'pg' });
   });
 
-  it('rejects on HTTP errors and non-JSON bodies', async () => {
+  it('rejects on HTTP errors, network errors and HTTP 200 non-JSON bodies', async () => {
     const user = firstValueFrom(api.fetchUser('nobody'));
     http.expectOne(`${HNPWA_API_URL}/user/nobody.json`).flush('<pre>Cannot GET</pre>', { status: 404, statusText: 'Not Found' });
     await expect(user).rejects.toBeTruthy();
     const feed = firstValueFrom(api.fetchFeed('news', 1));
     http.expectOne(`${HN_API_URL}/news?page=1`).error(new ProgressEvent('error'));
     await expect(feed).rejects.toBeTruthy();
+    const html = firstValueFrom(api.fetchFeed('news', 2));
+    http.expectOne(`${HN_API_URL}/news?page=2`).flush('<!doctype html><p>Application error</p>', { status: 200, statusText: 'OK' });
+    await expect(html).rejects.toBeTruthy();
   });
 
   it('rejects the 200 "not found" bodies of node-hnapi and HNPWA', async () => {
@@ -49,7 +52,7 @@ describe('HackerNewsApiService', () => {
     http.expectOne(`${HN_API_URL}/item/1`).flush({ error: 'Item 1 not found' });
     await expect(item).rejects.toThrow('Not found');
     const user = firstValueFrom(api.fetchUser('nobody'));
-    http.expectOne(`${HNPWA_API_URL}/user/nobody.json`).flush(null);
+    http.expectOne(`${HNPWA_API_URL}/user/nobody.json`).flush(null, { status: 200, statusText: 'OK' });
     await expect(user).rejects.toThrow('Not found');
   });
 });

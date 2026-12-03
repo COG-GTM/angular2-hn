@@ -42,7 +42,7 @@ export class HackerNewsApiService {
     return this.http.get<T | null>(url).pipe(
       map((body) => {
         // node-hnapi answers a missing item with 200 `{ error }`; HNPWA answers a missing user with 200 `null`.
-        if (body === null || (typeof body === 'object' && 'error' in body)) throw new Error(`Not found: ${url}`);
+        if (body === null || typeof body !== 'object' || 'error' in body) throw new Error(`Not found: ${url}`);
         return body as T;
       }),
     );

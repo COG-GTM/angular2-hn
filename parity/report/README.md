@@ -1,6 +1,6 @@
 # Parity report: angular2-hn (S&P Global Research & Insights)
 
-Baseline = the S&P-rebranded app on **Angular 9.0.1** (worktree at `9737029`, the `feat(brand)` commit `92d2cee` plus `chore(brand): realistic S&P content`, port 4000).
+Baseline = the S&P-rebranded app on **Angular 9.0.1** (worktree at the single `feat(brand)` commit `5ca1de6`, port 4000).
 Upgraded = the working branch on **Angular 21.2** (standalone, built-in control flow, `inject()`, signal inputs, signals, `loadComponent` routes; zone.js change detection kept), port 4200.
 
 Version path: 9 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 21; the suite ran on both projects after every hop and every modernization step.
@@ -9,8 +9,11 @@ Version path: 9 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 �
 
 ```bash
 # baseline (Angular 9 needs Node 12)
-git worktree add ../angular2-hn-baseline 9737029
-cd ../angular2-hn-baseline && nvm use 12 && npm install && npx ng serve --port 4000   # no lockfile at that commit
+git worktree add ../angular2-hn-baseline 5ca1de6
+cd ../angular2-hn-baseline && nvm install 12 && nvm use 12
+npm install                              # no lockfile at that commit
+npm install --no-save querystring@0.2.0  # a fresh install pulls url@0.11.4, which dropped querystring; without this ng serve fails with "Can't resolve 'querystring'"
+npx ng serve --port 4000
 # upgraded / working tree
 cd angular2-hn && nvm install 20.19 && npm ci && npx ng serve --port 4200   # Angular 21 needs Node 20.19+
 # suite (Playwright needs Node 18+)

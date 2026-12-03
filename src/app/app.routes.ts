@@ -34,6 +34,6 @@ export const routes: Routes = [
     children: feedRoutes,
     data: {feedType: 'jobs'}
   },
-  {path: 'item', loadChildren: () => import('./item-details/item-details.module').then(m => m.ItemDetailsModule)},
-  {path: 'user', loadChildren: () => import('./user/user.module').then(m => m.UserModule)}
+  {path: 'item/:id', loadComponent: () => import('./item-details/item-details.component').then(m => m.ItemDetailsComponent)},
+  {path: 'user/:id', loadComponent: () => import('./user/user.component').then(m => m.UserComponent)}
 ];

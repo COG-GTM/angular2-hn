@@ -2,6 +2,7 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { pipeline } from 'stream';
 
 const [dir = '../dist/angular-hnpwa', port = '4200'] = process.argv.slice(2);
 const root = path.resolve(fs.existsSync(path.join(dir, 'browser', 'index.html')) ? path.join(dir, 'browser') : dir);
@@ -31,5 +32,6 @@ http.createServer((req, res) => {
     return;
   }
   res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
+  // pipeline destroys the file stream if the client disconnects early
+  pipeline(fs.createReadStream(file), res, () => {});
 }).listen(+port, '127.0.0.1', () => console.log(`serving ${root} on http://localhost:${port}`));

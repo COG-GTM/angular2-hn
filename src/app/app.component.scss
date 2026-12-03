@@ -10,15 +10,11 @@
 
 .wrapper {
   position: relative;
-  width: 85%;
+  width: 100%;
   min-height: 80px;
   margin: 0 auto;
-  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
-  font-size: 15px;
+  font-family: var(--sp-font);
+  font-size: 16px;
   height: 100%;
-  line-height: 1.3;
-
-   @media #{$mobile-only} {
-    width: 100%;
-  }
+  line-height: 1.5;
 }

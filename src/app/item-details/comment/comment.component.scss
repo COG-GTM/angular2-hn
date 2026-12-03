@@ -3,79 +3,70 @@
 
 :host >>> {
   a {
-    font-weight: bold;
     text-decoration: none;
     &:hover {
       text-decoration: underline;
     }
   }
+}
+
+.comment {
+  border-top: 1px solid var(--app-line);
+  padding-top: 16px;
 }
 
 .meta {
-  font-size: 13px;
-  color: #696969;
-  font-weight: bold;
-  letter-spacing: 0.5px;
+  font-size: 14px;
+  color: var(--app-text);
   margin-bottom: 8px;
-  a {
-    text-decoration: none;
 
-    &:hover {
-      text-decoration: underline;
-    }
+  a {
+    font-weight: 700;
+    color: var(--app-heading);
   }
   .time {
-    padding-left: 5px;
-  }
-}
-
-@media #{$mobile-only} {
-  .meta {
-    font-size: 14px;
-    margin-bottom: 10px;
-    .time {
-      padding: 0;
-      float: right;
-    }
+    color: var(--app-text);
   }
 }
 
 .meta-collapse {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .deleted-meta {
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  margin: 30px 0;
-  a {
-    text-decoration: none;
-  }
+  font-size: 13px;
+  color: var(--app-muted);
+  margin: 24px 0;
 }
 
 .collapse {
   font-size: 13px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   cursor: pointer;
+  color: var(--sp-red);
+  margin-right: 6px;
 }
 
 .comment-tree {
-  margin-left: 24px;
+  margin-left: 20px;
+  padding-left: 16px;
+  border-left: 1px solid var(--app-line);
 }
 
 @media #{$tablet-only} {
   .comment-tree {
-    margin-left: 8px;
+    margin-left: 4px;
+    padding-left: 10px;
   }
 }
 
 .comment-text {
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   word-wrap: break-word;
-  line-height: 1.5em;
+  line-height: 1.6;
+  color: var(--app-text-strong);
 }
 
 .subtree {

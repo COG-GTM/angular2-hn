@@ -2,148 +2,180 @@
 @import "../../shared/scss/theme_variables";
 
 #header {
-  color: #fff;
-  padding: 6px 0;
-  line-height: 18px;
-  vertical-align: middle;
   position: relative;
   z-index: 1;
   width: 100%;
+  font-family: var(--sp-font);
+}
+
+.masthead-inner, .band-inner, .sections-inner {
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
 
   @media #{$mobile-only} {
-    height: 50px;
-    position: fixed;
-    top: 0;
+    padding: 0 16px;
   }
+}
 
-  a {
-    display: inline;
+.masthead {
+  background: #fff;
+  color: var(--sp-black);
+  height: 72px;
+
+  .masthead-inner {
+    height: 100%;
   }
 }
 
 .home-link {
-  width: 50px;
-  height: 66px;
-}
-
-.logo-inner {
-  width: 32px;
-  position: absolute;
-  left: 17px;
-  top: 18px;
-  z-index: -1;
-  height: 32px;
-  border-radius: 50%;
-
-  @media #{$mobile-only} {
-    left: 16px;
-    top: 12px;
-  }
+  display: inline-flex;
+  align-items: center;
 }
 
 .logo {
-  width: 50px;
-  padding: 3px 8px 0;
-
-  @media #{$mobile-only} {
-    width: 45px;
-    padding: 0 0 0 10px;
-  }
+  height: 30px;
+  width: auto;
+  display: block;
 }
 
-h1 {
-  font-weight: normal;
-  display: inline-block;
-  vertical-align:middle;
-  margin: 0;
-  font-size: 16px;
-
-  a {
-    color: #fff;
-    text-decoration: none;
-  }
-}
-
-.name {
-  margin-right: 30px;
-  margin-bottom: 2px;
+.explore {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 32px;
+  font-size: 15px;
+  color: var(--sp-black);
 
   @media #{$mobile-only} {
     display: none;
   }
 }
 
-.header-text {
-  position: absolute;
-  width: inherit;
-  height: 20px;
-  left: 10px;
-  top: 27px;
-  z-index: -1;
+svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.grid-icon rect {
+  fill: currentColor;
+  stroke: none;
+}
+
+.utilities {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.utility {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 24px;
+  font-size: 15px;
+  color: var(--sp-black);
 
   @media #{$mobile-only} {
-    top: 22px;
+    display: none;
   }
 }
 
-.left {
-  position: absolute;
-  left: 60px;
-  font-size: 16px;
+.settings-toggle {
+  cursor: pointer;
 
   @media #{$mobile-only} {
-    width: 100%;
-    left: 0;
+    display: inline-flex;
   }
+
+  &:hover {
+    color: var(--sp-red);
+  }
+
+  img {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    filter: invert(1);
+  }
+}
+
+.band {
+  background: var(--app-band);
+  height: 56px;
+
+  .band-inner {
+    height: 100%;
+  }
+
+  @media #{$mobile-only} {
+    display: none;
+  }
+}
+
+.menu {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--app-heading);
+  margin-right: 40px;
+
+  .caret {
+    font-size: 12px;
+    margin-left: 4px;
+  }
+}
+
+.contact {
+  margin-left: auto;
+  background: var(--sp-red);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px 24px;
+  text-decoration: none;
+  border-radius: 0;
+
+  &:hover {
+    background: #B00022;
+  }
+}
+
+.sections {
+  background: var(--app-bg);
+  border-bottom: 1px solid var(--app-line);
 }
 
 .header-nav {
-  display: inline-block;
-  margin-left: 20px;
-
-  @media #{$mobile-only} {
-    margin-left: 60px;
-  }
+  display: flex;
+  flex-wrap: wrap;
 
   a {
-    color: hsla(0,0%,100%,.9);
+    display: inline-block;
+    padding: 16px 0 13px;
+    margin-right: 32px;
+    font-size: 15px;
+    font-weight: 700;
     text-decoration: none;
-    margin: 0 5px;
-    letter-spacing: 1.8px;
+    color: var(--app-text-strong);
+    border-bottom: 3px solid transparent;
+
+    @media #{$mobile-only} {
+      margin-right: 18px;
+      font-size: 14px;
+    }
 
     &:hover {
-      color: #fff;
+      color: var(--app-accent);
     }
   }
 
   .active {
-    color: #fff;
-  }
-}
-
-.info {
-  position: absolute;
-  top: 0;
-  right: 20px;
-  height: 100%;
-
-  @media #{$mobile-only} {
-    right: 10px;
-  }
-
-  img {
-    opacity: 0.8;
-    width: 25px;
-    margin-top: 21.5px;
-    display: block;
-
-    &:hover {
-      opacity: 1;
-      cursor: pointer;
-    }
-
-    @media #{$mobile-only} {
-      margin-top: 15px;
-    }
+    color: var(--app-heading);
+    border-bottom-color: var(--app-accent);
   }
 }

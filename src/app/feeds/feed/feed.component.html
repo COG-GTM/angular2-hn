@@ -1,11 +1,23 @@
 <div class="main-content">
+  <div class="page-head" [ngSwitch]="feedType">
+    <span class="sp-eyebrow">Research &amp; Insights</span>
+    <h1 *ngSwitchCase="'news'">Featured</h1>
+    <h1 *ngSwitchCase="'newest'">S&amp;P Global Daily Update</h1>
+    <h1 *ngSwitchCase="'show'">Special Reports</h1>
+    <h1 *ngSwitchCase="'ask'">Leaders</h1>
+    <h1 *ngSwitchCase="'jobs'">Careers</h1>
+    <p class="section-intro" *ngSwitchCase="'news'">Essential Intelligence from across S&amp;P Global Ratings, Market Intelligence, Commodity Insights, S&amp;P Dow Jones Indices and Mobility.</p>
+    <p class="section-intro" *ngSwitchCase="'newest'">The latest research and commentary, in order of publication.</p>
+    <p class="section-intro" *ngSwitchCase="'show'">In-depth analysis, including the Big Picture Outlook 2027 series on credit, energy transition and capital markets.</p>
+    <p class="section-intro" *ngSwitchCase="'ask'">Perspectives from executives, analysts and industry leaders.</p>
+    <p class="section-intro" *ngSwitchCase="'jobs'">Talent and hiring signals across technology and financial services.</p>
+  </div>
   <app-loader *ngIf="!items && !errorMessage"></app-loader>
   <app-error-message [message]="errorMessage" *ngIf="!items && errorMessage !==''"></app-error-message>
 
   <div *ngIf="items">
     <p class="job-header" *ngIf="feedType === 'jobs'">
-      These are jobs at startups that were funded by Y Combinator.
-      You can also get a job at a YC startup through <a href="https://triplebyte.com/?ref=yc_jobs">Triplebyte</a>.
+      Open roles sourced from Hacker News job listings, refreshed daily.
     </p>
     <ol *ngIf="feedType !== 'new'" [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
       <li *ngFor="let item of items" class="post">
@@ -14,10 +26,10 @@
     </ol>
     <div class="nav">
       <a *ngIf="listStart !== 1" [routerLink]="['/' + feedType, pageNum - 1]" routerLinkActive="active" class="prev">
-        ‹ Prev
+        ‹ Previous
       </a>
       <a *ngIf="items.length === 30" [routerLink]="['/' + feedType, pageNum + 1]" routerLinkActive="active" class="more">
-        More ›
+        More research ›
       </a>
     </div>
   </div>

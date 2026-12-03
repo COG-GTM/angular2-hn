@@ -1,4 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap");
 @import "./app/shared/scss/themes";
+
+/* S&P Global brand tokens (demo, from the public spglobal.com/en homepage) */
+:root {
+  --sp-red: #D6002A;
+  --sp-black: #000000;
+  --sp-text: #454545;
+  --sp-text-strong: #2E2E2E;
+  --sp-band: #F0F0F0;
+  --sp-surface: #F6F6F6;
+  --sp-line: #E6E6E6;
+  --sp-tint: #DEECF0;
+  --sp-muted: #ADADAD;
+  --sp-font: "Akkurat Pro", Inter, Arial, Helvetica, sans-serif;
+}
 
 html {
   height: 100%;
@@ -9,10 +24,32 @@ body {
   margin: 0;
   height: 100%;
   width: 100%;
+  font-family: var(--sp-font);
+  font-size: 16px;
+  color: var(--sp-text);
+  background: #fff;
+}
+
+*, *::before, *::after {
+  border-radius: 0;
 }
 
 pre {
     white-space: pre-wrap;
+}
+
+.sp-eyebrow {
+  display: block;
+  color: var(--app-accent, var(--sp-red));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.sp-meta {
+  color: var(--app-text, var(--sp-text));
+  font-size: 14px;
 }
 
 .app-loader {
@@ -26,12 +63,7 @@ pre {
     top: 0;
     left: 0;
     z-index: -1;
-}
-
-@media screen and (max-width: 768px) {
-  .app-loader {
     background-color: #fff;
-  }
 }
 
 app-root:empty + .app-loader {
@@ -39,5 +71,5 @@ app-root:empty + .app-loader {
     z-index: 100;
 }
 app-root:empty + .app-loader .logo {
-    width: 20vh;
+    width: 240px;
 }

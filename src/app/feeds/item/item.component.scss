@@ -2,67 +2,52 @@
 @import "../../shared/scss/theme_variables";
 
 p {
-    margin: 2px 0;
+  margin: 0;
+}
 
-    @media #{$mobile-only} {
-      margin-bottom: 5px;
-      margin-top: 0;
-   }
+a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sp-eyebrow {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.headline {
+  margin: 0 0 6px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--app-heading) !important;
+
+  &:hover {
+    color: var(--sp-red) !important;
   }
+}
+
+.meta {
+  margin-bottom: 4px;
+}
+
+.subtext {
+  font-size: 14px;
+  color: var(--app-text);
 
   a {
-    cursor: pointer;
-    text-decoration: none;
-  }
+    font-weight: 700;
 
-  .title {
-    font-size: 16px;
-    font-family: Verdana, Geneva, sans-serif;
-  }
-
-  .subtext-laptop {
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-
-    a {
-      &:hover {
-        text-decoration: underline;
-      };
-    }
-    @media #{$mobile-only} {
-      display: none;
+    &:hover {
+      text-decoration: underline;
     }
   }
 
-  .subtext-palm {
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-
-    a {
-      &:hover {
-        text-decoration: underline;
-      };
-    }
-
-    .details {
-      margin-top: 5px;
-
-      .right {
-        float: right;
-      }
-    }
-    @media #{$laptop-only} {
-      display: none;
-    }
+  .sep {
+    margin: 0 8px;
+    color: var(--app-muted);
   }
-
-  .domain {
-    color: #696969;
-    letter-spacing: 0.5px;
-  }
-
-  .item-details {
-    padding: 10px;
-  }
+}

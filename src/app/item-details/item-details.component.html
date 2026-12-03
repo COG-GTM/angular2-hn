@@ -2,44 +2,24 @@
   <app-loader *ngIf="!item && !errorMessage"></app-loader>
   <app-error-message [message]="errorMessage" *ngIf="!item && errorMessage !== ''"></app-error-message>
 
-  <div *ngIf="item" class="item">
-    <div class="mobile item-header">
-      <p class="title-block">
-        <span class="back-button" (click)="goBack()"></span>
-        <a *ngIf="hasUrl" class="title" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">
-          {{item.title}}
-        </a>
-        <a *ngIf="!hasUrl" class="title" [routerLink]="['/item', item.id]"
-          routerLinkActive="active">
-          {{item.title}}
-        </a>
-      </p>
-    </div>
-    <div class="laptop" [class.item-header]="item.comments_count > 0 || item.type === 'job'" [class.head-margin]="item.text">
-      <p *ngIf="hasUrl">
-        <a class="title" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">
-        {{item.title}}
-        </a>
-        <span *ngIf="item.domain" class="domain">({{item.domain}})</span>
-      </p>
-      <p *ngIf="!hasUrl">
-        <a class="title" [routerLink]="['/item', item.id]" routerLinkActive="active">
-        {{item.title}}
-        </a>
-      </p>
-      <div class="subtext">
-        <span *ngIf="item.type !== 'job'">
-        {{item.points}} points by
+  <article *ngIf="item" class="item">
+    <span class="back-button" (click)="goBack()">‹ Back</span>
+    <div class="item-header">
+      <span class="sp-eyebrow">Research &amp; Insights — {{ item.type === 'job' ? 'Careers' : (item.domain ? 'External research' : 'Discussion') }}</span>
+      <h1 class="headline">
+        <a *ngIf="hasUrl" class="title" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">{{item.title}}</a>
+        <a *ngIf="!hasUrl" class="title" [routerLink]="['/item', item.id]" routerLinkActive="active">{{item.title}}</a>
+      </h1>
+      <div class="meta sp-meta">
+        <span class="date">{{item.time_ago}}</span>
+        <span class="source"> — {{ item.domain || 'Hacker News' }}</span>
+      </div>
+      <div class="subtext" *ngIf="item.type !== 'job'">
+        <span>{{item.points}} points by
           <a [routerLink]="['/user', item.user]" routerLinkActive="active">{{item.user}}</a>
         </span>
-        <span [class.item-details]="item.type !== 'job'">
-          {{item.time_ago}}
-          <span *ngIf="item.type !== 'job'"> |
-            <a [routerLink]="['/item', item.id]" routerLinkActive="active">
-             {{item.comments_count | comment }}
-            </a>
-          </span>
-        </span>
+        <span class="sep">|</span>
+        <a [routerLink]="['/item', item.id]" routerLinkActive="active">{{item.comments_count | comment }}</a>
       </div>
     </div>
     <div *ngIf="item.type === 'poll'" class="pollResults">
@@ -49,11 +29,12 @@
         <div class="pollBar" [ngStyle]="{'width': pollResult.points/item.poll_votes_count*100+'%'}"></div>
       </div>
     </div>
-    <p class="subject" [innerHTML]="item.content"></p>
+    <div class="subject" *ngIf="item.content" [innerHTML]="item.content"></div>
+    <h2 class="discussion-head" *ngIf="item.comments_count > 0">Discussion</h2>
     <ul class="comment-list">
       <li *ngFor="let comment of item.comments" >
         <app-comment [comment]="comment"></app-comment>
       </li>
     </ul>
-  </div>
+  </article>
 </div>

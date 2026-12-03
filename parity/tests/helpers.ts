@@ -6,8 +6,13 @@ const fixturesDir = path.join(__dirname, '..', 'fixtures');
 
 function fixtureFor(url: URL): string | undefined {
   if (url.hostname === 'api.hnpwa.com') {
-    const m = url.pathname.match(/^\/v0\/user\/([^/]+)\.json$/);
+    const m = url.pathname.match(/^\/v0\/user\/([\w-]+)\.json$/);
     return m ? `user-${m[1]}.json` : undefined;
+  }
+  // pre-PR builds request users from node-hnapi
+  const user = url.pathname.match(/^\/user\/([\w-]+)$/);
+  if (user) {
+    return `user-${user[1]}.json`;
   }
   const item = url.pathname.match(/^\/item\/(\d+)$/);
   if (item) {

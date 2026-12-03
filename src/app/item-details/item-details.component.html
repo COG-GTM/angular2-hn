@@ -1,40 +1,62 @@
 <div class="main-content">
-  <app-loader *ngIf="!item && !errorMessage"></app-loader>
-  <app-error-message [message]="errorMessage" *ngIf="!item && errorMessage !== ''"></app-error-message>
+  @if (!item && !errorMessage) {
+    <app-loader></app-loader>
+  }
+  @if (!item && errorMessage !== '') {
+    <app-error-message [message]="errorMessage"></app-error-message>
+  }
 
-  <article *ngIf="item" class="item">
-    <span class="back-button" (click)="goBack()">‹ Back</span>
-    <div class="item-header">
-      <span class="sp-eyebrow">Research &amp; Insights — {{ item.type === 'job' ? 'Careers' : (item.domain ? 'External research' : 'Discussion') }}</span>
-      <h1 class="headline">
-        <a *ngIf="hasUrl" class="title" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">{{item.title}}</a>
-        <a *ngIf="!hasUrl" class="title" [routerLink]="['/item', item.id]" routerLinkActive="active">{{item.title}}</a>
-      </h1>
-      <div class="meta sp-meta">
-        <span class="date">{{item.time_ago}}</span>
-        <span class="source"> — {{ item.domain || 'Hacker News' }}</span>
+  @if (item) {
+    <article class="item">
+      <span class="back-button" (click)="goBack()">‹ Back</span>
+      <div class="item-header">
+        <span class="sp-eyebrow">Research &amp; Insights — {{ item.type === 'job' ? 'Careers' : (item.domain ? 'External research' : 'Discussion') }}</span>
+        <h1 class="headline">
+          @if (hasUrl) {
+            <a class="title" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">{{item.title}}</a>
+          }
+          @if (!hasUrl) {
+            <a class="title" [routerLink]="['/item', item.id]" routerLinkActive="active">{{item.title}}</a>
+          }
+        </h1>
+        <div class="meta sp-meta">
+          <span class="date">{{item.time_ago}}</span>
+          <span class="source"> — {{ item.domain || 'Hacker News' }}</span>
+        </div>
+        @if (item.type !== 'job') {
+          <div class="subtext">
+            <span>{{item.points}} points by
+              <a [routerLink]="['/user', item.user]" routerLinkActive="active">{{item.user}}</a>
+            </span>
+            <span class="sep">|</span>
+            <a [routerLink]="['/item', item.id]" routerLinkActive="active">{{item.comments_count | comment }}</a>
+          </div>
+        }
       </div>
-      <div class="subtext" *ngIf="item.type !== 'job'">
-        <span>{{item.points}} points by
-          <a [routerLink]="['/user', item.user]" routerLinkActive="active">{{item.user}}</a>
-        </span>
-        <span class="sep">|</span>
-        <a [routerLink]="['/item', item.id]" routerLinkActive="active">{{item.comments_count | comment }}</a>
-      </div>
-    </div>
-    <div *ngIf="item.type === 'poll'" class="pollResults">
-      <div *ngFor="let pollResult of item.poll" class="pollContent">
-        <div [innerHTML]="pollResult.content"></div>
-        <div class="subtext">{{pollResult.points}} points</div>
-        <div class="pollBar" [ngStyle]="{'width': pollResult.points/item.poll_votes_count*100+'%'}"></div>
-      </div>
-    </div>
-    <div class="subject" *ngIf="item.content" [innerHTML]="item.content"></div>
-    <h2 class="discussion-head" *ngIf="item.comments_count > 0">Discussion</h2>
-    <ul class="comment-list">
-      <li *ngFor="let comment of item.comments" >
-        <app-comment [comment]="comment"></app-comment>
-      </li>
-    </ul>
-  </article>
+      @if (item.type === 'poll') {
+        <div class="pollResults">
+          @for (pollResult of item.poll; track pollResult) {
+            <div class="pollContent">
+              <div [innerHTML]="pollResult.content"></div>
+              <div class="subtext">{{pollResult.points}} points</div>
+              <div class="pollBar" [ngStyle]="{'width': pollResult.points/item.poll_votes_count*100+'%'}"></div>
+            </div>
+          }
+        </div>
+      }
+      @if (item.content) {
+        <div class="subject" [innerHTML]="item.content"></div>
+      }
+      @if (item.comments_count > 0) {
+        <h2 class="discussion-head">Discussion</h2>
+      }
+      <ul class="comment-list">
+        @for (comment of item.comments; track comment) {
+          <li >
+            <app-comment [comment]="comment"></app-comment>
+          </li>
+        }
+      </ul>
+    </article>
+  }
 </div>

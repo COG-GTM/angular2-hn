@@ -54,7 +54,9 @@ for (const [link, path, firstTitle] of [
 
 test('item details show the story and nested comments', async ({ page }) => {
   await page.goto('/news/1');
+  const itemRequest = page.waitForRequest(req => new URL(req.url()).pathname === '/item/2');
   await page.locator('ol > li.post').nth(1).locator('.subtext-laptop a', { hasText: 'comment' }).click();
+  await itemRequest;
   await expect(page).toHaveURL(/\/item\/2$/);
   await expect(page.locator('.laptop a.title')).toHaveText('An item with comments');
   await expect(page.locator('.subject')).toHaveText('Item body text');

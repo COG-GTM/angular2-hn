@@ -1,0 +1,19 @@
+// Records API responses once so screenshot specs render identical data on both apps.
+// Usage: node record-fixtures.js   (re-run to refresh fixtures/api/*.json)
+const fs = require('fs');
+const path = require('path');
+const { API, ITEM_ID } = require('./routes');
+
+const endpoints = ['news?page=1', 'newest?page=1', 'show?page=1', 'ask?page=1', 'jobs?page=1', `item/${ITEM_ID}`];
+const dir = path.join(__dirname, 'fixtures', 'api');
+fs.mkdirSync(dir, { recursive: true });
+
+(async () => {
+  for (const ep of endpoints) {
+    const res = await fetch(`${API}/${ep}`);
+    if (!res.ok) throw new Error(`${ep}: HTTP ${res.status}`);
+    const file = path.join(dir, ep.replace(/[?=/]/g, '_') + '.json');
+    fs.writeFileSync(file, JSON.stringify(await res.json()));
+    console.log('recorded', file);
+  }
+})();

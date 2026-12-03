@@ -1,8 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { mockApi } from './fixtures';
 
+let pageErrors: Error[];
+
 test.beforeEach(async ({ page }) => {
+  pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error));
   await mockApi(page);
+});
+
+test.afterEach(() => {
+  expect(pageErrors).toEqual([]);
 });
 
 test('root redirects to the first news page with 30 ranked stories', async ({ page }) => {

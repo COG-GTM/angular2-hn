@@ -1,89 +1,81 @@
 @import "../shared/scss/media";
 @import "../shared/scss/theme_variables";
 
-:host >>> pre {
-  white-space: pre-wrap;
+.main-content {
+  max-width: $content-max-width;
+  margin: 0 auto;
+  min-height: 60vh;
+  box-sizing: border-box;
+  padding: 32px 32px 8px;
+
+  @media #{$mobile-only} {
+    padding: 24px 16px 8px;
+  }
 }
 
 .profile {
-  padding: 30px;
+  max-width: 860px;
 }
 
-@media #{$mobile-only} {
-  .profile {
-    padding: 110px 15px 0 15px;
-  }
-  .title-block {
-    font-size: 15px;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-    margin: 0 75px;
-  }
-  .back-button {
-    position: absolute;
-    top: 52%;
-    width: 0.6rem;
-    height: 0.6rem;
-    background: transparent;
-    box-shadow: 0 0 0 lightgray;
-    transition: all 200ms ease;
-    left: 4%;
-    transform: translate3d(0, -50%, 0) rotate(-135deg);
-  }
-  .item-header {
-    padding-bottom: 10px;
-    background-color: #fff;
-    padding: 10px 0 10px 0;
-    position: fixed;
-    width: 100%;
-    left: 0;
-    top: 62px;
-    height: 20px;
-  }
-}
+.back-button {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--app-text);
+  cursor: pointer;
 
-@media #{$laptop-only} {
-  .mobile {
-    display: none;
+  &:hover {
+    color: var(--sp-red);
   }
 }
 
 .main-details {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--app-line);
+
   .name {
-    font-weight: bold;
-    font-size: 32px;
-    letter-spacing: 2px;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 8px 0 8px;
+    color: var(--app-heading);
+    word-wrap: break-word;
   }
   .age {
-    font-weight: bold;
-    color: #696969;
-    padding-bottom: 0;
+    margin: 0 0 20px;
   }
+}
+
+.stats {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 16px 24px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+
   .right {
-    float: right;
-    font-weight: bold;
     font-size: 32px;
-    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--sp-red);
   }
-}
-
-@media #{$mobile-only} {
-  .main-details {
-    margin-top: 20px;
-    .name {
-      font-size: 18px;
-    }
-  }
-}
-
-@media #{$mobile-only} {
-  .main-details .right {
-    font-size: 18px;
+  .stat-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--app-text);
   }
 }
 
 .other-details {
   word-wrap: break-word;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--app-text-strong);
+
+  h2 {
+    font-size: 24px;
+    color: var(--app-heading);
+    margin: 24px 0 8px;
+  }
 }

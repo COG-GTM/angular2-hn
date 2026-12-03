@@ -81,7 +81,7 @@ Requires Node.js 20.19+ or 22.13+ (Angular 21).
  - `npm run build -- --configuration production` to create a production build (with the service worker) in `dist/angular-hnpwa/browser`
  - `npm test` to run the Karma/Jasmine unit tests
  - `npm run lint` to run ESLint (angular-eslint)
- - `npm run e2e` to build for production and run the Playwright parity suite in `parity/` against it (run `npm --prefix parity install` and `npm --prefix parity exec playwright install chromium` once first, or set `CHROME_BIN` to an existing Chrome)
+ - `npm run e2e` to build for production and run the Playwright parity suite in `parity/` against it (run `npm --prefix parity install` once first, then either `npm --prefix parity exec playwright install chromium` or set `CHROME_BIN` to an existing Chrome)
 
 Note: The service worker (`ngsw-worker.js`, configured by `ngsw-config.json`) is only registered in production builds. To test it locally, run `npm run build -- --configuration production` and serve `dist/angular-hnpwa/browser` with any static server (e.g. `npx http-server dist/angular-hnpwa/browser`).
 

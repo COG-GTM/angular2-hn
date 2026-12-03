@@ -73,16 +73,16 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
+Requires a Node version matching Angular 22's engines range: `^22.22.3 || ^24.15.0 || >=26.0.0`.
 
  - Clone or download the repo
- - `npm install`
- - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
+ - `npm ci`
+ - `npm start` to run the dev server on http://localhost:4200
+ - `npm run build` for a production build (with the Angular service worker) in `dist/angular-hnpwa/browser`
+ - `npm test` for unit tests (Karma/Jasmine) and `npm run lint` for ESLint
+ - `npx playwright install chromium` once, then `npm run e2e` for the Playwright end-to-end tests
 
-Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:
- - `npm build`
- - `npm run precache` to generate the service worker file
- - `npm run static-serve` to load the application along with the service worker asset using [live-server](https://github.com/tapio/live-server)
+Note: The service worker is only registered in production builds. To test it, serve `dist/angular-hnpwa/browser` with an SPA fallback, e.g. `npx serve -s dist/angular-hnpwa/browser`.
 
 ## Contributors
 

@@ -1,53 +1,55 @@
 <header>
-    <div id="header">
-      <div class="masthead">
-        <div class="masthead-inner">
-          <a class="home-link" routerLink="/news/1" (click)="scrollTop()">
-            <img class="logo" src="assets/sp-global-logo.png" alt="S&P Global">
-          </a>
-          <span class="explore">
-            <svg class="grid-icon" viewBox="0 0 16 16" aria-hidden="true">
-              <rect x="1" y="1" width="6" height="6"></rect><rect x="9" y="1" width="6" height="6"></rect>
-              <rect x="1" y="9" width="6" height="6"></rect><rect x="9" y="9" width="6" height="6"></rect>
-            </svg>
-            Explore S&amp;P Global
+  <div id="header">
+    <div class="masthead">
+      <div class="masthead-inner">
+        <a class="home-link" routerLink="/news/1" (click)="scrollTop()">
+          <img class="logo" src="assets/sp-global-logo.png" alt="S&P Global">
+        </a>
+        <span class="explore">
+          <svg class="grid-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="1" y="1" width="6" height="6"></rect><rect x="9" y="1" width="6" height="6"></rect>
+            <rect x="1" y="9" width="6" height="6"></rect><rect x="9" y="9" width="6" height="6"></rect>
+          </svg>
+          Explore S&amp;P Global
+        </span>
+        <div class="utilities">
+          <span class="utility">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"></circle><line x1="10.5" y1="10.5" x2="15" y2="15"></line></svg>
+            Search
           </span>
-          <div class="utilities">
-            <span class="utility">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"></circle><line x1="10.5" y1="10.5" x2="15" y2="15"></line></svg>
-              Search
-            </span>
-            <span class="utility">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle><ellipse cx="8" cy="8" rx="3" ry="7"></ellipse><line x1="1" y1="8" x2="15" y2="8"></line></svg>
-              EN
-            </span>
-            <span class="utility">Support</span>
-            <span class="utility settings-toggle" (click)="toggleSettings()">
-              <img class="settings" src="assets/images/cog.svg" alt="Settings">
-              Settings
-            </span>
-          </div>
-        </div>
-      </div>
-      <div class="band">
-        <div class="band-inner">
-          <span class="menu">Find Products <span class="caret">▾</span></span>
-          <span class="menu menu-active">Research &amp; Insights <span class="caret">▾</span></span>
-          <span class="menu">Who We Are <span class="caret">▾</span></span>
-          <a class="contact" href="https://www.spglobal.com/en/contact-us" target="_blank" rel="noopener">Contact Us</a>
-        </div>
-      </div>
-      <nav class="sections" aria-label="Research sections">
-        <div class="sections-inner">
-          <span class="header-nav">
-            <a routerLink="/news/1" routerLinkActive="active" (click)="scrollTop()">Featured</a>
-            <a routerLink="/newest/1" routerLinkActive="active" (click)="scrollTop()">S&amp;P Global Daily Update</a>
-            <a routerLink="/show/1" routerLinkActive="active" (click)="scrollTop()">Special Reports</a>
-            <a routerLink="/ask/1" routerLinkActive="active" (click)="scrollTop()">Leaders</a>
-            <a routerLink="/jobs/1" routerLinkActive="active" (click)="scrollTop()">Careers</a>
+          <span class="utility">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle><ellipse cx="8" cy="8" rx="3" ry="7"></ellipse><line x1="1" y1="8" x2="15" y2="8"></line></svg>
+            EN
+          </span>
+          <span class="utility">Support</span>
+          <span class="utility settings-toggle" (click)="toggleSettings()">
+            <img class="settings" src="assets/images/cog.svg" alt="Settings">
+            Settings
           </span>
         </div>
-      </nav>
+      </div>
     </div>
-    <app-settings *ngIf="settings.showSettings"></app-settings>
-  </header>
+    <div class="band">
+      <div class="band-inner">
+        <span class="menu">Find Products <span class="caret">▾</span></span>
+        <span class="menu menu-active">Research &amp; Insights <span class="caret">▾</span></span>
+        <span class="menu">Who We Are <span class="caret">▾</span></span>
+        <a class="contact" href="https://www.spglobal.com/en/contact-us" target="_blank" rel="noopener">Contact Us</a>
+      </div>
+    </div>
+    <nav class="sections" aria-label="Research sections">
+      <div class="sections-inner">
+        <span class="header-nav">
+          <a routerLink="/news/1" routerLinkActive="active" (click)="scrollTop()">Featured</a>
+          <a routerLink="/newest/1" routerLinkActive="active" (click)="scrollTop()">S&amp;P Global Daily Update</a>
+          <a routerLink="/show/1" routerLinkActive="active" (click)="scrollTop()">Special Reports</a>
+          <a routerLink="/ask/1" routerLinkActive="active" (click)="scrollTop()">Leaders</a>
+          <a routerLink="/jobs/1" routerLinkActive="active" (click)="scrollTop()">Careers</a>
+        </span>
+      </div>
+    </nav>
+  </div>
+  @if (settings.showSettings) {
+    <app-settings></app-settings>
+  }
+</header>

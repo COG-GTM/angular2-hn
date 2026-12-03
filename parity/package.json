@@ -5,7 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "test:baseline": "playwright test --project=baseline",
-    "test:react": "playwright test --project=react",
+    "test:angular": "playwright test --project=angular",
     "report": "node report.mjs"
   },
   "devDependencies": {

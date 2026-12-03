@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  A progressive Hacker News client built with React (migrated from Angular)
+  A progressive Hacker News client built with Angular
 </p>
 
 <p align="center">
@@ -73,16 +73,16 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-The app is a React 18 + Vite app in `react-app/` (Node 24). Firebase serves `react-app/dist`.
+The app is an Angular 21 app (standalone components, signals, zoneless) in `angular-app/` (Node 20.19+). Firebase serves `angular-app/dist/angular-app/browser`.
 
  - Clone or download the repo
- - `cd react-app && npm install`
- - `npm run dev` to run the application on `localhost:4200`
- - `npm run lint` and `npm test` for ESLint and the Vitest unit tests
- - `npm run build` to create a production build in `react-app/dist/`, including the service worker
+ - `cd angular-app && npm install`
+ - `npm start` to run the application on `localhost:4200`
+ - `npm run lint` and `npm test` for angular-eslint and the Vitest unit tests
+ - `npm run build` to create a production build in `angular-app/dist/angular-app/browser/`, including the Angular service worker
  - `npm run preview` to serve that build and test the service worker locally
 
-`parity/` holds Playwright specs that run against both the React app and the previous Angular app (`src/`); see [parity/README.md](parity/README.md).
+`parity/` holds Playwright specs that run against the Angular app and a baseline (the Angular 9 app on `master` or the React build from PR #966); see [parity/README.md](parity/README.md).
 
 ## Contributors
 

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const BASELINE_URL = process.env.BASELINE_URL ?? 'http://localhost:4000';
-const REACT_URL = process.env.REACT_URL ?? 'http://localhost:4300';
+const ANGULAR_URL = process.env.ANGULAR_URL ?? 'http://localhost:4300';
 
 export default defineConfig({
   testDir: './specs',
@@ -18,6 +18,6 @@ export default defineConfig({
   },
   projects: [
     { name: 'baseline', use: { baseURL: BASELINE_URL } },
-    { name: 'react', use: { baseURL: REACT_URL } },
+    { name: 'angular', use: { baseURL: ANGULAR_URL } },
   ],
 });

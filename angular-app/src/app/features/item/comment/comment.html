@@ -1,0 +1,35 @@
+@let c = comment();
+@if (c.deleted) {
+  <div class="hn-comment">
+    <div class="deleted-meta"><span class="collapse">[deleted]</span> | Comment Deleted</div>
+  </div>
+} @else {
+  <div class="hn-comment">
+    <div class="meta" [class.meta-collapse]="collapse()">
+      <span
+        class="collapse"
+        role="button"
+        tabindex="0"
+        [attr.aria-expanded]="!collapse()"
+        (click)="toggle()"
+        (keydown.enter)="toggle($event)"
+        (keydown.space)="toggle($event)"
+        >[{{ collapse() ? '+' : '-' }}]</span
+      >
+      <a [routerLink]="['/user', c.user]">{{ c.user }}</a>
+      <span class="time">{{ c.time_ago }}</span>
+    </div>
+    <div class="comment-tree">
+      <div [hidden]="collapse()">
+        <p class="comment-text" [innerHTML]="c.content | sanitizeHtml"></p>
+        <ul class="subtree">
+          @for (subComment of c.comments ?? []; track subComment.id) {
+            <li>
+              <app-comment [comment]="subComment" />
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+}

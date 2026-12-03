@@ -8,10 +8,10 @@ branches:
 
 before_script:
   - npm install -g firebase-tools
-  - cd react-app && npm ci && cd ..
+  - cd angular-app && npm ci && cd ..
 
 script:
-  - cd react-app && npm run build && cd ..
+  - cd angular-app && npm run build && cd ..
 
 after_success:
   - firebase use default

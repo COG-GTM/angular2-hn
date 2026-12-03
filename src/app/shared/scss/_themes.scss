@@ -3,243 +3,67 @@
 
 /* ----------------------------------
 
-  Want a new theme? Add your new theme variables here!
+  Want a new theme? Add a class with the --app-* roles here and an option in the settings component.
 
 ---------------------------------- */
 
-@mixin theme(
-  $name,
-  $body-background-color,
-  $wrapper-background-color,
-  $wrapper-mobile-background-color,
-  $wrapper-color,
-  $item-a-color,
-  $item-a-visited-color,
-  $header-background-color,
-  $subtext-color,
-  $secondary-link-color,
-  $logo-inner-color,
-  $border
-) {
-  .#{$name} {
-    .body-cover {
-      background: $body-background-color;
+.default {
+  --app-bg: #fff;
+  --app-surface: var(--sp-surface);
+  --app-band: var(--sp-band);
+  --app-line: var(--sp-line);
+  --app-heading: var(--sp-black);
+  --app-text: var(--sp-text);
+  --app-text-strong: var(--sp-text-strong);
+  --app-link: var(--sp-black);
+  --app-accent: var(--sp-red);
+  --app-muted: var(--sp-muted);
+  --app-tint: var(--sp-tint);
+}
 
-      @media #{$mobile-only} {
-       background: $wrapper-mobile-background-color;
-      }
-    }
+.night {
+  --app-bg: #1A1A1A;
+  --app-surface: #222222;
+  --app-band: #262626;
+  --app-line: #3A3A3A;
+  --app-heading: #FFFFFF;
+  --app-text: #C8C8C8;
+  --app-text-strong: #E6E6E6;
+  --app-link: #FFFFFF;
+  --app-accent: #FF4D6A;
+  --app-muted: #7A7A7A;
+  --app-tint: #23343A;
+}
 
-    .wrapper {
-      background: $wrapper-background-color;
-      color: $wrapper-color;
+.amoledblack {
+  --app-bg: #000000;
+  --app-surface: #0A0A0A;
+  --app-band: #111111;
+  --app-line: #2A2A2A;
+  --app-heading: #FFFFFF;
+  --app-text: rgba(255, 255, 255, 0.75);
+  --app-text-strong: rgba(255, 255, 255, 0.9);
+  --app-link: #FFFFFF;
+  --app-accent: #FF4D6A;
+  --app-muted: rgba(255, 255, 255, 0.5);
+  --app-tint: #0F1A1D;
+}
 
-      @media #{$mobile-only} {
-       background: $wrapper-mobile-background-color;
-      }
+.default, .night, .amoledblack {
+  .body-cover {
+    background: var(--app-bg);
+  }
 
-      a {
-        color: $item-a-color;
+  .wrapper {
+    background: var(--app-bg);
+    color: var(--app-text);
 
-        &:visited {
-            color: $item-a-visited-color;
-        }
-      }
+    a {
+      color: var(--app-link);
 
-      #header {
-        background: $header-background-color;
-        border-bottom: $border;
-      }
-
-      .logo-inner {
-        background: $logo-inner-color;
-      }
-
-      .nav {
-        a {
-          color: $secondary-link-color;
-
-          @media #{$mobile-only} {
-            color: $secondary-link-color;
-          }
-        }
-      }
-
-      #footer {
-        border-top: $border;
-
-        a {
-          color: $secondary-link-color;
-        }
-      }
-
-      .subtext, .subtext-palm, .subtext-laptop, .domain, .meta, .deleted-meta{
-        color: $subtext-color;
-
-        a {
-          color: $secondary-link-color;
-        }
-      }
-
-      .popup {
-        background: $header-background-color;
-      }
-
-      .item-header {
-        border-bottom: $border;
-
-        @media #{$mobile-only} {
-          background: $wrapper-mobile-background-color;
-        }
-      }
-
-      .pollContent {
-        .pollBar {
-          background: $secondary-link-color;
-        }
-      }
-
-      .loader {
-        color: $secondary-link-color;
-        background: $secondary-link-color;
-
-        &:before, &:after {
-          background: $secondary-link-color;
-        }
-      }
-
-      .job-header {
-        @media #{$mobile-only} {
-          border-bottom: $border;
-        }
-      }
-
-      .back-button {
-        @media #{$mobile-only} {
-          border-top: .3rem solid $secondary-link-color;
-          border-right: .3rem solid $secondary-link-color;
-        }
-      }
-
-      .error-section {
-        .skull {
-          .head {
-            background-color: $secondary-link-color;
-
-            &:before, &:after {
-              background-color: $wrapper-background-color;
-
-              @media #{$mobile-only} {
-                background-color: $wrapper-mobile-background-color;
-              }
-            }
-
-            .crack {
-              background-color: $wrapper-background-color;
-
-              @media #{$mobile-only} {
-                background-color: $wrapper-mobile-background-color;
-              }
-
-              &:before {
-                border-top: $skull-size / 8 solid $wrapper-background-color;
-
-                @media #{$mobile-only} {
-                  border-top: $skull-size / 8 solid $wrapper-mobile-background-color;
-                }
-              }
-            }
-          }
-
-          .mouth {
-            background-color: $secondary-link-color;
-
-            &:before {
-              background-color: $wrapper-background-color;
-
-              @media #{$mobile-only} {
-                background-color: $wrapper-mobile-background-color;
-              }
-            }
-          }
-
-          .teeth {
-            background-color: $wrapper-background-color;
-
-            @media #{$mobile-only} {
-              background-color: $wrapper-mobile-background-color;
-            }
-
-            &:before, &:after {
-              background-color: $wrapper-background-color;
-
-              @media #{$mobile-only} {
-                background-color: $wrapper-mobile-background-color;
-              }
-            }
-          }
-        }
-      }
-
-      .main-details {
-        .name {
-          color: $secondary-link-color;
-        }
-        .right {
-          color: $secondary-link-color;
-        }
+      &:hover {
+        color: var(--app-accent);
       }
     }
   }
 }
-
-@include theme(
-  default,
-  $theme-day-body-background-color,
-  $theme-day-wrapper-background-color,
-  $theme-day-wrapper-mobile-background-color,
-  $theme-day-text-color,
-  $theme-day-text-color,
-  $theme-day-subtext-color,
-  $theme-day-header-background-color,
-  $theme-day-subtext-color,
-  $theme-day-secondary-color,
-  $theme-day-logo-inner,
-  $theme-day-border
-);
-
-@include theme(
-  night,
-  $theme-night-body-background-color,
-  $theme-night-wrapper-background-color,
-  $theme-night-wrapper-mobile-background-color,
-  $theme-night-text-color,
-  $theme-night-text-color,
-  $theme-night-subtext-color,
-  $theme-night-header-background-color,
-  $theme-night-subtext-color,
-  $theme-night-secondary-color,
-  $theme-night-logo-inner,
-  $theme-night-border
-);
-
-@include theme(
-  amoledblack,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-text-color,
-  $theme-amoledblack-text-color,
-  darken($theme-amoledblack-text-color, 33%),
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-subtext-color,
-  $theme-amoledblack-secondary-color,
-  $theme-amoledblack-body-background-color,
-  $theme-amoledblack-secondary-color
-);
-
-/* ----------------------------------
-
-  Include your new theme here as well as the settings component
-
----------------------------------- */

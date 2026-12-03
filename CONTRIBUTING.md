@@ -8,7 +8,7 @@ Even if you have little to no experience with Angular, I'll be more than happy t
 1. Fork the repo
 2. Clone your fork
 3. Make a branch for your feature or bug fix
-4. Use a supported Node version (`^22.22.3`, `^24.15.0` or `>=26`)
+4. Use a Node version matching `^22.22.3 || ^24.15.0 || >=26.0.0`
 5. `npm ci` to install the locked dependencies
 6. Run `npm start` and open `localhost:4200` in a browser
 7. Work your magic

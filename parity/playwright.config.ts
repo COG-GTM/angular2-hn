@@ -12,7 +12,8 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     viewport: { width: 1280, height: 900 },
-    launchOptions: executablePath ? { executablePath, args: ['--no-sandbox'] } : {},
+    // keep Chrome's sandbox unless CHROME_NO_SANDBOX=1 (e.g. containers running as root)
+    launchOptions: { executablePath, args: process.env.CHROME_NO_SANDBOX === '1' ? ['--no-sandbox'] : [] },
     serviceWorkers: 'block',
   },
   webServer: serveBuild ? {

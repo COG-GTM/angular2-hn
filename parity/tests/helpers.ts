@@ -20,7 +20,8 @@ function fixtureFor(url: URL): string | undefined {
   }
   const feed = url.pathname.match(/^\/(news|newest|show|ask|jobs)$/);
   if (feed) {
-    return `${feed[1]}-${url.searchParams.get('page') || 1}.json`;
+    const pageNum = url.searchParams.get('page') || '1';
+    return /^\d+$/.test(pageNum) ? `${feed[1]}-${pageNum}.json` : undefined;
   }
   return undefined;
 }

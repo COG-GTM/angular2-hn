@@ -18,6 +18,7 @@ fs.mkdirSync(dir, { recursive: true });
   }
   // The "comments link opens the item page" spec follows the first Featured story.
   const [first] = JSON.parse(fs.readFileSync(path.join(dir, 'news_page_1.json'), 'utf8'));
+  if (!Number.isInteger(first.id)) throw new Error(`unexpected item id: ${first.id}`);
   const res = await fetch(`${API}/item/${first.id}`);
   if (!res.ok) throw new Error(`item/${first.id}: HTTP ${res.status}`);
   fs.writeFileSync(path.join(dir, `item_${first.id}.json`), JSON.stringify(await res.json()));

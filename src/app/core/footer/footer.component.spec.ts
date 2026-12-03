@@ -6,7 +6,7 @@ describe('FooterComponent', () => {
   let fixture: ComponentFixture<FooterComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ declarations: [FooterComponent] });
+    TestBed.configureTestingModule({ imports: [FooterComponent] });
     fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
   });

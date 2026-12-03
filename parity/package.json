@@ -5,7 +5,8 @@
     "test": "playwright test",
     "test:baseline": "playwright test --project=baseline",
     "test:upgraded": "playwright test --project=upgraded",
-    "report": "node compare.mjs"
+    "report": "node compare.mjs",
+    "test:e2e": "playwright test --project=upgraded"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

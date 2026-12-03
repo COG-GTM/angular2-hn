@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 const executablePath = process.env.CHROME_BIN || undefined;
+// `npm run e2e` (parity script test:e2e) serves the production build itself on a dedicated port
+const serveBuild = !process.env.UPGRADED_URL && process.env.npm_lifecycle_event === 'test:e2e';
 
 export default defineConfig({
   testDir: './tests',
@@ -13,14 +15,13 @@ export default defineConfig({
     launchOptions: executablePath ? { executablePath, args: ['--no-sandbox'] } : {},
     serviceWorkers: 'block',
   },
-  // without UPGRADED_URL, serve the production build on a dedicated port so a running `ng serve` is never reused
-  webServer: process.env.UPGRADED_URL ? undefined : {
+  webServer: serveBuild ? {
     command: 'node serve.mjs ../dist/angular-hnpwa 4201',
     url: 'http://localhost:4201',
     reuseExistingServer: false,
-  },
+  } : undefined,
   projects: [
     { name: 'baseline', use: { baseURL: process.env.BASELINE_URL || 'http://localhost:4000' } },
-    { name: 'upgraded', use: { baseURL: process.env.UPGRADED_URL || 'http://localhost:4201' } },
+    { name: 'upgraded', use: { baseURL: process.env.UPGRADED_URL || (serveBuild ? 'http://localhost:4201' : 'http://localhost:4200') } },
   ],
 });

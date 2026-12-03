@@ -1,0 +1,9 @@
+import './Loader.scss';
+
+export function Loader() {
+    return (
+        <div className="hn-loader loading-section">
+            <div className="loader">Loading...</div>
+        </div>
+    );
+}

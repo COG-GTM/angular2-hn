@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-import { useFixtures } from './helpers';
+import { expect, test, useFixtures } from './helpers';
 
 test.use({ serviceWorkers: 'allow' });
 

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './helpers';
 
 // Smoke tests against the real public APIs (no fixtures).
 test.describe('live API', () => {

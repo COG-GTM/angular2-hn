@@ -1,4 +1,4 @@
-import { Page, TestInfo } from '@playwright/test';
+import { expect, Page, test as base, TestInfo } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -58,3 +58,14 @@ export async function snap(page: Page, testInfo: TestInfo, name: string) {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(dir, `${name}.png`), fullPage: true, animations: 'disabled' });
 }
+
+// every parity test fails on uncaught page exceptions (replaces the old Protractor browser-log check)
+export const test = base.extend<{ noPageErrors: void }>({
+  noPageErrors: [async ({ page }, use) => {
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await use();
+    expect(errors, 'uncaught page exceptions').toEqual([]);
+  }, { auto: true }],
+});
+export { expect };

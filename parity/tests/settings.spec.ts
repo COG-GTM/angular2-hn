@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-import { snap, useFixtures } from './helpers';
+import { expect, snap, test, useFixtures } from './helpers';
 
 test.beforeEach(async ({ page }) => useFixtures(page));
 

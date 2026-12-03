@@ -1,15 +1,6 @@
 @import "../../shared/scss/media";
 @import "../../shared/scss/theme_variables";
 
-:host >>> {
-  a {
-    text-decoration: none;
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
 .comment {
   border-top: 1px solid var(--app-line);
   padding-top: 16px;

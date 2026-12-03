@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Requires Node.js 20.19+ or 22.12+ (Angular 21).
+Requires Node.js 20.19+ or 22.13+ (Angular 21).
 
  - Clone or download the repo
  - `npm install`

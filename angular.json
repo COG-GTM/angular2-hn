@@ -18,7 +18,8 @@
           "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": {
-              "base": "dist/angular-hnpwa"
+              "base": "dist/angular-hnpwa",
+              "browser": ""
             },
             "polyfills": [
               "src/polyfills.ts"

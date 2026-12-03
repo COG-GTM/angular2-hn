@@ -5,6 +5,8 @@ const { USER_ID, API } = require('./routes');
 const recordedDir = path.join(__dirname, 'fixtures', 'api');
 const cacheDir = path.join(__dirname, '.api-cache');
 const CACHE_TTL_MS = 15 * 60 * 1000;
+const limitMarker = path.join(cacheDir, 'rate-limited');
+const LIMIT_BACKOFF_MS = 5 * 60 * 1000;
 
 const userFixture = fs.readFileSync(path.join(__dirname, 'fixtures', 'user.json'), 'utf8');
 
@@ -23,7 +25,7 @@ async function blockAnalytics(page) {
 
 // node-hnapi rate-limits (HTTP 429) after ~500 requests. Live responses are cached for 15 minutes so
 // baseline and upgraded see the same data with half the traffic; on 429/5xx the recorded fixture
-// (or the last cached copy) is served instead.
+// (or the last cached copy) is served instead, and live calls pause for 5 minutes so the limit can reset.
 async function liveApi(page) {
   fs.mkdirSync(cacheDir, { recursive: true });
   await page.route(`${API}/**`, async (route) => {
@@ -32,7 +34,9 @@ async function liveApi(page) {
     const fresh = fs.existsSync(cached) && Date.now() - fs.statSync(cached).mtimeMs < CACHE_TTL_MS;
     if (fresh) return route.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(cached) });
 
-    const response = await route.fetch().catch(() => null);
+    const limited = fs.existsSync(limitMarker) && Date.now() - fs.statSync(limitMarker).mtimeMs < LIMIT_BACKOFF_MS;
+    const response = limited ? null : await route.fetch().catch(() => null);
+    if (response && response.status() === 429) fs.writeFileSync(limitMarker, '');
     if (response && response.ok()) {
       const body = await response.body();
       fs.writeFileSync(`${cached}.${process.pid}`, body);

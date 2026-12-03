@@ -16,4 +16,10 @@ fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(file, JSON.stringify(await res.json()));
     console.log('recorded', file);
   }
+  // The "comments link opens the item page" spec follows the first Featured story.
+  const [first] = JSON.parse(fs.readFileSync(path.join(dir, 'news_page_1.json'), 'utf8'));
+  const res = await fetch(`${API}/item/${first.id}`);
+  if (!res.ok) throw new Error(`item/${first.id}: HTTP ${res.status}`);
+  fs.writeFileSync(path.join(dir, `item_${first.id}.json`), JSON.stringify(await res.json()));
+  console.log('recorded', `item_${first.id}.json`);
 })();

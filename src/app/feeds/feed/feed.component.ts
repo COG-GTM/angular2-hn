@@ -1,20 +1,25 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLinkActive, RouterLink } from '@angular/router';
 
 import { HackerNewsAPIService } from '../../shared/services/hackernews-api.service';
 import { Story } from '../../shared/models/story';
+import { LoaderComponent } from '../../shared/components/loader/loader.component';
+import { ErrorMessageComponent } from '../../shared/components/error-message/error-message.component';
+import { ItemComponent } from '../item/item.component';
 
 @Component({
     selector: 'app-feed',
     templateUrl: './feed.component.html',
     styleUrls: ['./feed.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [LoaderComponent, ErrorMessageComponent, ItemComponent, RouterLinkActive, RouterLink]
 })
 
 export class FeedComponent implements OnInit {
+  private _hackerNewsAPIService = inject(HackerNewsAPIService);
+  private route = inject(ActivatedRoute);
+
   typeSub: Subscription;
   pageSub: Subscription;
   items: Story[];
@@ -23,16 +28,11 @@ export class FeedComponent implements OnInit {
   listStart: number;
   errorMessage = '';
 
-  constructor(
-    private _hackerNewsAPIService: HackerNewsAPIService,
-    private route: ActivatedRoute
-  ) { }
-
   ngOnInit() {
     this.typeSub = this.route
       .data
       .subscribe(data => {
-        this.feedType = (data as any).feedType;
+        this.feedType = data['feedType'];
       });
 
     this.pageSub = this.route.params.subscribe(params => {
@@ -40,7 +40,7 @@ export class FeedComponent implements OnInit {
       this._hackerNewsAPIService.fetchFeed(this.feedType, this.pageNum)
         .subscribe(
           items => this.items = items,
-          error => this.errorMessage = 'Could not load ' + this.feedType + ' stories.',
+          () => this.errorMessage = 'Could not load ' + this.feedType + ' stories.',
           () => {
             this.listStart = ((this.pageNum - 1) * 30) + 1;
             window.scrollTo(0, 0);

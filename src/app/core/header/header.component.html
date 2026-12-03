@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="info">
-      <img class="settings" src="assets/images/cog.svg" alt="Settings" (click)="toggleSettings()">
+      <img class="settings" src="assets/images/cog.svg" alt="Settings" (click)="toggleSettings()" (keydown.enter)="toggleSettings()" tabindex="0" role="button">
     </div>
   </div>
   @if (settings.showSettings) {

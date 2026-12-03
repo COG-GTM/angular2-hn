@@ -1,27 +1,29 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
 
+import { HeaderComponent } from './core/header/header.component';
+import { FooterComponent } from './core/footer/footer.component';
 import { SettingsService } from './shared/services/settings.service';
 import { Settings } from './shared/models/settings';
 
-declare let ga: Function;
+declare let ga: (...args: unknown[]) => void;
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [HeaderComponent, RouterOutlet, FooterComponent]
 })
 
 export class AppComponent {
+  private _settingsService = inject(SettingsService);
+  router = inject(Router);
+
   settings: Settings;
   theme: string;
 
-  constructor(
-    private _settingsService: SettingsService,
-    public router: Router
-  ) {
+  constructor() {
     this.settings = this._settingsService.settings;
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {

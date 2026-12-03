@@ -1,24 +1,26 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 
 import { SettingsService } from '../../shared/services/settings.service';
 import { Settings } from '../../shared/models/settings';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { SettingsComponent } from '../settings/settings.component';
 
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterLink, RouterLinkActive, SettingsComponent]
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
+  private _settingsService = inject(SettingsService);
+
   settings: Settings;
 
-  constructor(private _settingsService: SettingsService) {
+  constructor() {
     this.settings = this._settingsService.settings;
   }
 
-  ngOnInit() {
-  }
 
   toggleSettings() {
     this._settingsService.toggleSettings();

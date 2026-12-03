@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { API, ITEM_ID } = require('./routes');
 
-const endpoints = ['news?page=1', 'newest?page=1', 'show?page=1', 'ask?page=1', 'jobs?page=1', `item/${ITEM_ID}`];
+const endpoints = ['news?page=1', 'newest?page=1', 'show?page=1', 'ask?page=1', 'jobs?page=1', 'news?page=2', 'newest?page=2', `item/${ITEM_ID}`];
 const dir = path.join(__dirname, 'fixtures', 'api');
 fs.mkdirSync(dir, { recursive: true });
 

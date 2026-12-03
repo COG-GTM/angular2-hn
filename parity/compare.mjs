@@ -20,7 +20,10 @@ const pad = (img, w, h) => {
 const rows = [];
 for (const file of fs.readdirSync(path.join(screens, 'baseline')).sort()) {
   const upFile = path.join(screens, 'upgraded', file);
-  if (!fs.existsSync(upFile)) continue;
+  if (!fs.existsSync(upFile)) {
+    console.warn(`missing upgraded screenshot: ${file}`);
+    continue;
+  }
   const a0 = PNG.sync.read(fs.readFileSync(path.join(screens, 'baseline', file)));
   const b0 = PNG.sync.read(fs.readFileSync(upFile));
   const w = Math.max(a0.width, b0.width);

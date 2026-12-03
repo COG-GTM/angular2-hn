@@ -11,7 +11,7 @@ export const routes: RouteObject[] = [
         path: '/',
         element: <App />,
         children: [
-            { index: true, loader: () => redirect('/news/1') },
+            { index: true, loader: ({ request }) => redirect(`/news/1${new URL(request.url).search}`) },
             ...FEED_TYPES.map((feedType) => ({
                 path: `${feedType}/:page`,
                 element: <Feed key={feedType} feedType={feedType} />,

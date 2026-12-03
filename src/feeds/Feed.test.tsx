@@ -17,6 +17,14 @@ describe('Feed', () => {
         expect(screen.getByRole('list')).toHaveAttribute('start', '1');
     });
 
+    it('keeps the query string when redirecting from /', async () => {
+        mockFetch(() => ({ body: fullPage }));
+        const { router } = renderAt('/?utm_source=web_app_manifest');
+        await screen.findByText('Story 100');
+        expect(router.state.location.pathname).toBe('/news/1');
+        expect(router.state.location.search).toBe('?utm_source=web_app_manifest');
+    });
+
     it('numbers later pages and shows Prev, hiding More on a short page', async () => {
         mockFetch(() => ({ body: [makeStory({ id: 7, title: 'Last one' })] }));
         renderAt('/newest/2');

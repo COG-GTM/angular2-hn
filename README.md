@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Requires Node 22.22.3+ (or 24.15+).
+Requires Node `^22.22.3`, `^24.15.0` or `>=26` (odd-numbered Node releases are not supported by Angular).
 
  - Clone or download the repo
  - `npm ci`

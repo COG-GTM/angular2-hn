@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Story } from '../../shared/models/story';
 
 import { SettingsService } from '../../shared/services/settings.service';
@@ -13,7 +13,7 @@ import { CommentPipe } from '../../shared/pipes/comment.pipe';
     styleUrls: ['./item.component.scss'],
     imports: [NgStyle, RouterLinkActive, RouterLink, CommentPipe]
 })
-export class ItemComponent implements OnInit {
+export class ItemComponent {
   private _settingsService = inject(SettingsService);
 
   readonly item = input.required<Story>();
@@ -23,10 +23,5 @@ export class ItemComponent implements OnInit {
     this.settings = this._settingsService.settings;
   }
 
-  ngOnInit() {}
-
-  get hasUrl(): boolean {
-    return this.item().url.indexOf('http') === 0;
-  }
-
+  readonly hasUrl = computed(() => this.item().url.indexOf('http') === 0);
 }

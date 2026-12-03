@@ -1,7 +1,7 @@
 <div class="main-content">
   <div class="page-head">
     <span class="sp-eyebrow">Research &amp; Insights</span>
-    @switch (feedType) {
+    @switch (feedType()) {
       @case ('news') {
         <h1>Featured</h1>
         <p class="section-intro">Essential Intelligence from across S&amp;P Global Ratings, Market Intelligence, Commodity Insights, S&amp;P Dow Jones Indices and Mobility.</p>
@@ -24,23 +24,23 @@
       }
     }
   </div>
-  @if (!items && !errorMessage) {
+  @if (!items() && !errorMessage()) {
     <app-loader></app-loader>
   }
-  @if (!items && errorMessage !=='') {
-    <app-error-message [message]="errorMessage"></app-error-message>
+  @if (!items() && errorMessage() !=='') {
+    <app-error-message [message]="errorMessage()"></app-error-message>
   }
 
-  @if (items) {
+  @if (items()) {
     <div>
-      @if (feedType === 'jobs') {
+      @if (feedType() === 'jobs') {
         <p class="job-header">
           Open roles sourced from Hacker News job listings, refreshed daily.
         </p>
       }
-      @if (feedType !== 'new') {
-        <ol [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
-          @for (item of items; track item.id) {
+      @if (feedType() !== 'new') {
+        <ol [class.list-margin]="feedType() !== 'jobs'" start="{{ listStart() }}">
+          @for (item of items(); track item.id) {
             <li class="post">
               <item class="item-block" [item]="item"></item>
             </li>
@@ -48,13 +48,13 @@
         </ol>
       }
       <div class="nav">
-        @if (listStart !== 1) {
-          <a [routerLink]="['/' + feedType, pageNum - 1]" routerLinkActive="active" class="prev">
+        @if (listStart() !== 1) {
+          <a [routerLink]="['/' + feedType(), pageNum() - 1]" routerLinkActive="active" class="prev">
             ‹ Previous
           </a>
         }
-        @if (items.length === 30) {
-          <a [routerLink]="['/' + feedType, pageNum + 1]" routerLinkActive="active" class="more">
+        @if (items().length === 30) {
+          <a [routerLink]="['/' + feedType(), pageNum() + 1]" routerLinkActive="active" class="more">
             More research ›
           </a>
         }

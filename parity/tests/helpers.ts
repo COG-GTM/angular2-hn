@@ -33,7 +33,10 @@ export async function useFixtures(page: Page) {
     const name = fixtureFor(new URL(route.request().url()));
     const file = name && path.join(fixturesDir, name);
     if (!file || !fs.existsSync(file)) {
-      return route.fulfill({ status: 404, body: 'no fixture' });
+      // api.hnpwa.com answers unknown users with 200 and a non-JSON body
+      return new URL(route.request().url()).hostname === 'api.hnpwa.com'
+        ? route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'Cannot read property \'apply\' of undefined' })
+        : route.fulfill({ status: 404, body: 'no fixture' });
     }
     return route.fulfill({
       status: 200,

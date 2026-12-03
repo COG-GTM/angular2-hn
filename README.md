@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Requires Node 20+.
+Requires Node 20.19+ or 22.12+.
 
  - Clone or download the repo
  - `npm install`

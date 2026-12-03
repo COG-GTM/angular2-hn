@@ -1,4 +1,4 @@
-import { Routes, RouterModule } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { FeedComponent } from './feeds/feed/feed.component';
 
@@ -7,7 +7,7 @@ const feedRoutes = [{
   component: FeedComponent
 }];
 
-const routes: Routes = [
+export const routes: Routes = [
   {path: '', redirectTo: 'news/1', pathMatch: 'full'},
   {
     path: 'news',
@@ -37,7 +37,3 @@ const routes: Routes = [
   {path: 'item', loadChildren: () => import('./item-details/item-details.module').then(m => m.ItemDetailsModule)},
   {path: 'user', loadChildren: () => import('./user/user.module').then(m => m.UserModule)}
 ];
-
-
-// - Updated Export
-export const routing = RouterModule.forRoot(routes, {});

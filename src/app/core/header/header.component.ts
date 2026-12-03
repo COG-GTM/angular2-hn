@@ -2,12 +2,15 @@ import { Component, OnInit } from '@angular/core';
 
 import { SettingsService } from '../../shared/services/settings.service';
 import { Settings } from '../../shared/models/settings';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { SettingsComponent } from '../settings/settings.component';
+import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
-    standalone: false
+    imports: [RouterLink, RouterLinkActive, NgIf, SettingsComponent]
 })
 export class HeaderComponent implements OnInit {
   settings: Settings;

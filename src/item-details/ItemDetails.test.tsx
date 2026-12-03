@@ -63,6 +63,12 @@ describe('ItemDetails', () => {
         expect(bars[1].style.width).toBe('25%');
     });
 
+    it('renders stories whose comment lists are missing', async () => {
+        mockFetch(() => ({ body: makeStory({ id: 12, title: 'No comments', comments: undefined }) }));
+        renderAt('/item/12');
+        expect((await screen.findAllByText('No comments')).length).toBeGreaterThan(0);
+    });
+
     it('shows an error message for missing items', async () => {
         mockFetch(() => ({ body: null }));
         renderAt('/item/404');

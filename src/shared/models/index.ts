@@ -10,7 +10,7 @@ export interface Comment {
     time_ago: string;
     content: string;
     deleted?: boolean;
-    comments: Comment[];
+    comments?: Comment[];
 }
 
 export interface PollResult {
@@ -29,7 +29,7 @@ export interface Story {
     url: string;
     domain?: string;
     content?: string;
-    comments: Comment[];
+    comments?: Comment[];
     comments_count: number;
     poll?: PollResult[];
     poll_votes_count?: number;

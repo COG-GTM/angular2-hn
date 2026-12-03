@@ -125,7 +125,7 @@ export default function ItemDetails() {
                 )}
                 <HtmlContent as="p" className="subject" html={item.content} />
                 <ul className="comment-list">
-                    {item.comments.map((comment) => (
+                    {(item.comments ?? []).map((comment) => (
                         <li key={comment.id}>
                             <Comment comment={comment} />
                         </li>

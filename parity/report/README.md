@@ -1,7 +1,9 @@
 # Parity report: angular2-hn (S&P Global Research & Insights)
 
 Baseline = the S&P-rebranded app on **Angular 9.0.1** (worktree at the `feat(brand)` commit, port 4000).
-Upgraded = the working branch (port 4200). Until the upgrade starts, both run the same code.
+Upgraded = the working branch on **Angular 21.2** (standalone, built-in control flow, `inject()`, signal inputs, signals, `loadComponent` routes, zoneless), port 4200.
+
+Version path: 9 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 21; the suite ran on both projects after every hop and every modernization step.
 
 ## How to run
 
@@ -17,7 +19,7 @@ npm test            # both projects
 npm run compose     # side-by-side images + table below
 ```
 
-## Results (Angular 9 baseline)
+## Results (Angular 9 baseline vs Angular 21 upgraded)
 
 | Spec / flow | Tests | baseline | upgraded |
 |---|---|---|---|
@@ -49,6 +51,7 @@ Rendered from recorded API responses in `fixtures/api/` (refresh with `node reco
 ## Notes
 
 - **Public backend:** feeds and items come live from `https://node-hnapi.herokuapp.com`, so `retries: 2` is set in `playwright.config.js`. Story counts and titles change; specs assert counts/patterns, not titles (except the stable item 8863).
+- **Rate limit:** the public API allows 500 requests, then answers HTTP 429 for 30+ minutes. `mock.js` caches live responses for 15 minutes in `.api-cache/` (gitignored, shared by both projects) and, on 429/5xx, serves the recorded copy from `fixtures/api/` (refresh with `node record-fixtures.js`). Both projects always get the same data.
 - **`/user/:id` returns 404** on the public API. The profile spec mocks `/user/sp_research_desk` with `fixtures/user.json` (an S&P Research & Insights desk profile, no personal data); a second spec only asserts that a live profile request shows either the profile or the "Content unavailable" message.
 - Google Analytics requests are blocked in tests; service workers are blocked.
 - Brand before/after screenshots are in `brand/`.

@@ -1,30 +1,30 @@
 <div [ngStyle]="{'margin-bottom': settings.listSpacing+'px'}">
-  <span class="sp-eyebrow">{{ item.type === 'job' ? 'Careers' : (item.domain ? 'External research' : 'Discussion') }}</span>
+  <span class="sp-eyebrow">{{ item().type === 'job' ? 'Careers' : (item().domain ? 'External research' : 'Discussion') }}</span>
   @if (hasUrl) {
     <p class="headline">
-      <a class="title" [ngStyle]="{'font-size': settings.titleFontSize+'px'}" href="{{item.url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">
-        {{item.title}}
+      <a class="title" [ngStyle]="{'font-size': settings.titleFontSize+'px'}" href="{{item().url}}" [attr.target]="settings.openLinkInNewTab ? '_blank' : null" [attr.rel]="settings.openLinkInNewTab ? 'noopener' : null">
+        {{item().title}}
       </a>
     </p>
   }
   @if (!hasUrl) {
     <p class="headline">
-      <a class="title" [ngStyle]="{'font-size': settings.titleFontSize+'px'}" [routerLink]="['/item', item.id]" routerLinkActive="active">
-        {{item.title}}
+      <a class="title" [ngStyle]="{'font-size': settings.titleFontSize+'px'}" [routerLink]="['/item', item().id]" routerLinkActive="active">
+        {{item().title}}
       </a>
     </p>
   }
   <div class="meta sp-meta">
-    <span class="date">{{ item.time_ago }}</span>
-    <span class="source"> — {{ item.domain || 'Hacker News' }}</span>
+    <span class="date">{{ item().time_ago }}</span>
+    <span class="source"> — {{ item().domain || 'Hacker News' }}</span>
   </div>
-  @if (item.type !== 'job') {
+  @if (item().type !== 'job') {
     <div class="subtext">
-      <span>{{item.points}} points by
-        <a [routerLink]="['/user', item.user]" routerLinkActive="active">{{item.user}}</a>
+      <span>{{item().points}} points by
+        <a [routerLink]="['/user', item().user]" routerLinkActive="active">{{item().user}}</a>
       </span>
       <span class="sep">|</span>
-      <a [routerLink]="['/item', item.id]" routerLinkActive="active" class="comment-number">{{item.comments_count | comment }}</a>
+      <a [routerLink]="['/item', item().id]" routerLinkActive="active" class="comment-number">{{item().comments_count | comment }}</a>
     </div>
   }
 </div>

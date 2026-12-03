@@ -20,6 +20,9 @@
             "outputPath": {
               "base": "dist/angular-hnpwa"
             },
+            "polyfills": [
+              "src/polyfills.ts"
+            ],
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
             "assets": [

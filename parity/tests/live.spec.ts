@@ -17,7 +17,8 @@ test.describe('live API', () => {
     await expect(page.locator('app-comment').first()).toBeVisible();
   });
 
-  test('user profile loads', async ({ page }) => {
+  test('user profile loads', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'baseline', 'the pre-PR build calls node-hnapi /user/:id, which now returns 404');
     await page.goto('/user/pg');
     await expect(page.locator('.main-details .name')).toHaveText('pg', { timeout: 20_000 });
   });

@@ -1,10 +1,11 @@
 // Side-by-side (baseline | upgraded | diff) composites with pixel-diff % per page.
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
-const root = path.dirname(new URL(import.meta.url).pathname);
+const root = path.dirname(fileURLToPath(import.meta.url));
 const screens = path.join(root, 'report', 'screens');
 const out = path.join(root, 'report', 'side-by-side');
 fs.mkdirSync(out, { recursive: true });

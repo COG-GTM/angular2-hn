@@ -12,7 +12,7 @@ fs.mkdirSync(dir, { recursive: true });
   for (const ep of endpoints) {
     const res = await fetch(`${API}/${ep}`);
     if (!res.ok) throw new Error(`${ep}: HTTP ${res.status}`);
-    const file = path.join(dir, ep.replace(/[?=/]/g, '_') + '.json');
+    const file = path.join(dir, ep.replace(/[^A-Za-z0-9_.-]/g, '_') + '.json');
     fs.writeFileSync(file, JSON.stringify(await res.json()));
     console.log('recorded', file);
   }

@@ -20,7 +20,7 @@ const pages = [
 async function serveFixtures(page) {
   await page.route(`${API}/**`, (route) => {
     const url = new URL(route.request().url());
-    const key = (url.pathname.slice(1) + url.search).replace(/[?=/]/g, '_');
+    const key = (url.pathname.slice(1) + url.search).replace(/[^A-Za-z0-9_.-]/g, '_');
     const file = path.join(apiDir, `${key}.json`);
     if (!fs.existsSync(file)) return route.fallback();
     return route.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(file, 'utf8') });

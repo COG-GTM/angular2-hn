@@ -29,7 +29,7 @@ async function blockAnalytics(page) {
 async function liveApi(page) {
   fs.mkdirSync(cacheDir, { recursive: true });
   await page.route(`${API}/**`, async (route) => {
-    const key = route.request().url().slice(API.length + 1).replace(/[?=/]/g, '_') + '.json';
+    const key = route.request().url().slice(API.length + 1).replace(/[^A-Za-z0-9_.-]/g, '_') + '.json';
     const cached = path.join(cacheDir, key);
     const fresh = fs.existsSync(cached) && Date.now() - fs.statSync(cached).mtimeMs < CACHE_TTL_MS;
     if (fresh) return route.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(cached) });

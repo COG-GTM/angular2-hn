@@ -55,7 +55,7 @@ export default function ItemDetailsPage() {
         return () => controller.abort();
     }, [id]);
 
-    const { item, error } = state.id === id ? state : { item: undefined, error: undefined };
+    const { item, error } = Object.is(state.id, id) ? state : { item: undefined, error: undefined };
     const isJob = item?.type === 'job';
 
     return (
@@ -123,7 +123,7 @@ export default function ItemDetailsPage() {
                     )}
                     <p className="subject" dangerouslySetInnerHTML={sanitizedHtml(item.content)} />
                     <ul className="comment-list">
-                        {item.comments.map((comment) => (
+                        {(item.comments ?? []).map((comment) => (
                             <li key={comment.id}>
                                 <Comment comment={comment} />
                             </li>

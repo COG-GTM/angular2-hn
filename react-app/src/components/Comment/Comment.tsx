@@ -31,7 +31,7 @@ export function Comment({ comment }: { comment: CommentModel }) {
                 <div hidden={collapsed}>
                     <p className="comment-text" dangerouslySetInnerHTML={sanitizedHtml(comment.content)} />
                     <ul className="subtree">
-                        {comment.comments.map((sub) => (
+                        {(comment.comments ?? []).map((sub) => (
                             <li key={sub.id}>
                                 <Comment comment={sub} />
                             </li>

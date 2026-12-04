@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-The app is built with React, TypeScript and Vite (Node 20.19+ or 22.12+).
+The app is built with React, TypeScript and Vite (Node 20.19+ or 22.13+).
 
  - Clone or download the repo
  - `npm install`

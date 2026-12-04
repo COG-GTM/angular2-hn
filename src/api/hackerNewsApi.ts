@@ -9,7 +9,12 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
     if (!res.ok) {
         throw new Error(`Request failed (${res.status}): ${url}`);
     }
-    return (await res.json()) as T;
+    const data = await res.json();
+    // node-hnapi reports missing items as HTTP 200 with `{ error }`.
+    if (data && typeof data === 'object' && 'error' in data) {
+        throw new Error(`Request failed (${String(data.error)}): ${url}`);
+    }
+    return data as T;
 }
 
 export function fetchFeed(feedType: FeedType, page: number, signal?: AbortSignal): Promise<Story[]> {

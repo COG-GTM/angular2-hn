@@ -59,6 +59,11 @@ describe('hackerNewsApi', () => {
         await expect(fetchUser('nobody')).rejects.toThrow('User not found: nobody');
     });
 
+    it('rejects missing items, which node-hnapi returns as 200 with an error body', async () => {
+        mockFetch({ 'https://node-hnapi.herokuapp.com/item/99': { error: 'Item 99 not found' } });
+        await expect(fetchItemContent(99)).rejects.toThrow('Item 99 not found');
+    });
+
     it('rejects on a non-OK response', async () => {
         mockFetch({});
         await expect(fetchItemContent(99)).rejects.toThrow('404');

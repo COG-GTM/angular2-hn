@@ -45,6 +45,7 @@ export default defineConfig({
             workbox: {
                 globPatterns: ['**/*.{js,css,html,ico,svg,png,woff,woff2}'],
                 navigateFallback: '/index.html',
+                globIgnores: ['ngsw-worker.js'],
             },
         }),
     ],

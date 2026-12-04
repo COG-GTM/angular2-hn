@@ -19,6 +19,7 @@ describe('routes', () => {
         const router = renderAt('/');
         expect(await screen.findByTestId('feed-page')).toHaveTextContent('news page 1');
         expect(router.state.location.pathname).toBe('/news/1');
+        expect(router.state.historyAction).toBe('REPLACE');
     });
 
     it.each(['news', 'newest', 'show', 'ask', 'jobs'])('serves the %s feed', async (feed) => {

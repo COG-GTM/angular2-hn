@@ -32,6 +32,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npx -y firebase-tools@13 deploy --only hosting --project default --token "$FIREBASE_TOKEN"
+      - run: npx -y firebase-tools@13 deploy --project default --token "$FIREBASE_TOKEN"
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}

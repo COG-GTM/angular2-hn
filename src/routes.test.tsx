@@ -24,6 +24,7 @@ describe('routes', () => {
             'https://node-hnapi.herokuapp.com/news?page=1'
         );
         expect(router.state.location.pathname).toBe('/news/1');
+        expect(router.state.historyAction).toBe('REPLACE');
     });
 
     it.each(['news', 'newest', 'show', 'ask', 'jobs'])('serves the %s feed', async (feed) => {
@@ -69,5 +70,6 @@ describe('routes', () => {
         const router = renderAt('/foo/bar');
         await screen.findByTestId('feed-page');
         expect(router.state.location.pathname).toBe('/news/1');
+        expect(router.state.historyAction).toBe('REPLACE');
     });
 });

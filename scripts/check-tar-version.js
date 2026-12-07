@@ -11,7 +11,7 @@ const found = [];
 const lockfile = fs.readFileSync(path.join(root, 'yarn.lock'), 'utf8');
 lockfile
     .split(/\n(?=\S)/)
-    .filter(block => /^"?tar@/.test(block))
+    .filter(block => /^"?tar@/.test(block) || /^\s+resolved "[^"]*\/tar\/-\/tar-/m.test(block))
     .forEach(block => {
         const match = block.match(/^\s+version "([^"]+)"/m);
         found.push({ where: `yarn.lock ${block.split('\n')[0].replace(/:$/, '')}`, version: match && match[1] });
@@ -29,12 +29,12 @@ function scan(dir) {
             return scan(path.join(dir, name));
         }
         const pkgDir = path.join(dir, name);
-        if (name === 'tar') {
-            try {
-                const version = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8')).version;
-                found.push({ where: path.relative(root, pkgDir), version });
-            } catch (e) {}
-        }
+        try {
+            const pkg = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));
+            if (pkg.name === 'tar') {
+                found.push({ where: path.relative(root, pkgDir), version: pkg.version });
+            }
+        } catch (e) {}
         scan(path.join(pkgDir, 'node_modules'));
     });
 }

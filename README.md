@@ -76,7 +76,8 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
 
  - Clone or download the repo
- - `npm install`
+ - `yarn install` (npm 6 ignores the `tar` override in `package.json`; only `yarn.lock` is maintained)
+ - `npm run check:tar` to confirm no installed `tar` is below 8.0.0 (CVE-2026-140238)
  - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
 
 Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:

@@ -45,7 +45,7 @@ if (!found.some(entry => entry.where.startsWith('yarn.lock'))) {
     process.exit(1);
 }
 
-const vulnerable = found.filter(({ version }) => !version || parseInt(version.split('.')[0], 10) < MIN_MAJOR);
+const vulnerable = found.filter(({ version }) => !version || parseInt(version.split('.')[0], 10) < MIN_MAJOR || /^8\.0\.0-/.test(version));
 if (vulnerable.length > 0) {
     vulnerable.forEach(({ where, version }) => console.error(`check-tar-version: ${where} is ${version}, need >= ${MIN_MAJOR}.0.0`));
     process.exit(1);

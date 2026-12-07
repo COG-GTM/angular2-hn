@@ -36,7 +36,7 @@ function findWsEntries(lockfile) {
 
 if (require.main === module) {
     const lockfilePath = process.argv[2] || path.join(__dirname, '..', 'yarn.lock');
-    const entries = findWsEntries(fs.readFileSync(lockfilePath, 'utf8'));
+    const entries = findWsEntries(fs.readFileSync(lockfilePath, 'utf8').replace(/\r\n/g, '\n'));
     const vulnerable = entries.filter((entry) => !isPatched(entry.version));
     if (entries.length === 0) {
         console.error(`check-ws-lockfile: no ws entries found in ${lockfilePath}`);

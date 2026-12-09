@@ -32,9 +32,12 @@ describe('HackerNewsAPIService', () => {
       .mockReturnValueOnce(respond({ points: 4, content: 'b' }));
     const emissions = await firstValueFrom(service.fetchItemContent(10).pipe(toArray()));
     expect(emissions.map(s => s.poll_votes_count)).toEqual([0, 3, 7]);
-    const story = emissions[2];
     expect(fetchMock).toHaveBeenCalledWith('https://node-hnapi.herokuapp.com/item/11', undefined);
-    expect(story.poll.map(p => p.content)).toEqual(['a', 'b']);
+    expect(emissions.map(s => s.poll.map(p => p.content))).toEqual([
+      [undefined, undefined],
+      ['a', undefined],
+      ['a', 'b'],
+    ]);
   });
 
   it('errors when the request fails', async () => {

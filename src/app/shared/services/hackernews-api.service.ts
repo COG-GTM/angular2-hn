@@ -22,12 +22,14 @@ export class HackerNewsAPIService {
           return of(story);
         }
         story.poll_votes_count = 0;
+        let latest = story;
         const pollResults = story.poll.map((_, i) =>
           this.fetchPollContent(story.id + i + 1).pipe(
             map(result => {
-              story.poll[i] = result;
-              story.poll_votes_count += result.points;
-              return { ...story, poll: [...story.poll] };
+              const poll = [...latest.poll];
+              poll[i] = result;
+              latest = { ...latest, poll, poll_votes_count: latest.poll_votes_count + result.points };
+              return latest;
             }),
             catchError(() => EMPTY)
           )

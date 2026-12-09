@@ -73,16 +73,13 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
+Requires Node 22.22+ (or 24.15+) and Yarn.
 
  - Clone or download the repo
- - `npm install`
- - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
-
-Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:
- - `npm build`
- - `npm run precache` to generate the service worker file
- - `npm run static-serve` to load the application along with the service worker asset using [live-server](https://github.com/tapio/live-server)
+ - `yarn install`
+ - `yarn start` to run the dev server on http://localhost:4200, or `yarn build` for a production build in `dist/angular-hnpwa` (includes the service worker)
+ - `yarn test` runs the Vitest unit tests, `yarn lint` runs ESLint
+ - `parity/` holds a Playwright suite that runs the same specs against the Angular 9 baseline and this app; see `parity/README.md`
 
 ## Contributors
 

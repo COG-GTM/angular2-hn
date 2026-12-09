@@ -12,8 +12,8 @@ export class SettingsService implements OnDestroy {
       ? JSON.parse(localStorage.getItem('openLinkInNewTab')!)
       : false,
     theme: 'default',
-    titleFontSize: localStorage.getItem('titleFontSize') ?? '16',
-    listSpacing: localStorage.getItem('listSpacing') ?? '0',
+    titleFontSize: localStorage.getItem('titleFontSize') || '16',
+    listSpacing: localStorage.getItem('listSpacing') || '0',
   });
   readonly settings = this.state.asReadonly();
 

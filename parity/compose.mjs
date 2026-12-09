@@ -2,10 +2,11 @@
 // side-by-side images (baseline left, upgraded right) and a pixel-diff table to report/.
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
-const root = new URL('./report/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('./report/', import.meta.url));
 const base = join(root, 'screens', 'baseline');
 const upg = join(root, 'screens', 'upgraded');
 const out = join(root, 'side-by-side');

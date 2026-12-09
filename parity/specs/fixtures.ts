@@ -15,8 +15,8 @@ export function fixture<T = any>(name: string): T {
 function fixtureNameFor(url: URL): string | null {
   const page = url.searchParams.get('page') ?? '1';
   const [kind, id] = url.pathname.replace(/^\//, '').split('/');
-  if (['news', 'newest', 'show', 'ask', 'jobs'].includes(kind)) return `${kind}-${page}`;
-  if ((kind === 'item' || kind === 'user') && id) return `${kind}-${id}`;
+  if (['news', 'newest', 'show', 'ask', 'jobs'].includes(kind) && /^\d+$/.test(page)) return `${kind}-${page}`;
+  if ((kind === 'item' || kind === 'user') && id && /^[\w-]+$/.test(id)) return `${kind}-${id}`;
   return null;
 }
 

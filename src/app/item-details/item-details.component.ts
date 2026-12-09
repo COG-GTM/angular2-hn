@@ -2,6 +2,8 @@ import { Component, ChangeDetectionStrategy, computed, inject, signal } from '@a
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { Location, NgStyle } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { EMPTY } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
 import { SettingsService } from '../shared/services/settings.service';
@@ -29,13 +31,18 @@ export class ItemDetailsComponent {
 
   constructor() {
     inject(ActivatedRoute)
-      .params.pipe(takeUntilDestroyed())
-      .subscribe(params => {
-        this.hackerNewsAPIService.fetchItemContent(+params['id']).subscribe({
-          next: item => this.item.set(item),
-          error: () => this.errorMessage.set('Could not load item comments.'),
-        });
-      });
+      .params.pipe(
+        switchMap(params =>
+          this.hackerNewsAPIService.fetchItemContent(+params['id']).pipe(
+            catchError(() => {
+              this.errorMessage.set('Could not load item comments.');
+              return EMPTY;
+            })
+          )
+        ),
+        takeUntilDestroyed()
+      )
+      .subscribe(item => this.item.set(item));
     window.scrollTo(0, 0);
   }
 

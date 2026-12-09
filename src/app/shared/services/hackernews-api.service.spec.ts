@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom, lastValueFrom } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
+import { map, toArray } from 'rxjs/operators';
 
 import { HackerNewsAPIService } from './hackernews-api.service';
 
@@ -29,8 +30,14 @@ describe('HackerNewsAPIService', () => {
       .mockReturnValueOnce(respond({ id: 10, type: 'poll', poll: [{}, {}] }))
       .mockReturnValueOnce(respond({ points: 3, content: 'a' }))
       .mockReturnValueOnce(respond({ points: 4, content: 'b' }));
-    const story = await lastValueFrom(service.fetchItemContent(10));
-    expect(story.poll_votes_count).toBe(7);
+    const emissions = await firstValueFrom(
+      service.fetchItemContent(10).pipe(
+        map(s => ({ ...s, poll: [...s.poll] })),
+        toArray()
+      )
+    );
+    expect(emissions.map(s => s.poll_votes_count)).toEqual([0, 3, 7]);
+    const story = emissions[2];
     expect(fetchMock).toHaveBeenCalledWith('https://node-hnapi.herokuapp.com/item/11', undefined);
     expect(story.poll.map(p => p.content)).toEqual(['a', 'b']);
   });

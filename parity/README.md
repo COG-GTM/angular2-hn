@@ -6,7 +6,7 @@ served from `fixtures/` so both render identical data.
 ```bash
 # baseline: a checkout of master (Angular 9) on Node 12
 git worktree add ../angular2-hn-baseline origin/master
-(cd ../angular2-hn-baseline && nvm use 12 && npm ci && npx ng serve --port 4000)
+(cd ../angular2-hn-baseline && nvm use 12 && npm install && npx ng serve --port 4000)
 # upgraded: this branch (Node 22.22.3+, yarn.lock)
 yarn install && npx ng serve --port 4200
 

@@ -46,7 +46,7 @@ test('font size and list spacing change the feed and persist', async ({ page }) 
   await spacing.dispatchEvent('keyup');
   const title = page.locator('li.post').first().locator('a.title');
   await expect(title).toHaveCSS('font-size', '22px');
-  await expect(page.locator('li.post').first().locator('item > div')).toHaveCSS('margin-bottom', '12px');
+  await expect(page.locator('li.post').first().locator('.item-block > div')).toHaveCSS('margin-bottom', '12px');
   await page.reload();
   await expect(title).toHaveCSS('font-size', '22px');
 });

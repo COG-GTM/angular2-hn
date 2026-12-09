@@ -1,26 +1,27 @@
-@if (!user && !errorMessage) {
+@let profile = user();
+@if (!profile && !errorMessage()) {
   <app-loader></app-loader>
 }
-@if (!user && errorMessage !== '') {
-  <app-error-message [message]="errorMessage"></app-error-message>
+@if (!profile && errorMessage() !== '') {
+  <app-error-message [message]="errorMessage()"></app-error-message>
 }
 
-@if (user) {
+@if (profile) {
   <div class="profile">
     <div class="mobile item-header">
       <p class="title-block">
         <span class="back-button" (click)="goBack()"></span>
-        Profile: {{ user.id }}
+        Profile: {{ profile.id }}
       </p>
     </div>
     <div class="main-details">
-      <span class="name">{{ user.id }}</span>
-      <span class="right">{{ user.karma }} ★</span>
-      <p class="age">Created {{ user.created }}</p>
+      <span class="name">{{ profile.id }}</span>
+      <span class="right">{{ profile.karma }} ★</span>
+      <p class="age">Created {{ profile.created }}</p>
     </div>
-    @if (user.about) {
+    @if (profile.about) {
       <div class="other-details">
-        <p [innerHTML]="user.about"></p>
+        <p [innerHTML]="profile.about"></p>
       </div>
     }
   </div>

@@ -1,39 +1,40 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Subscription } from 'rxjs/Subscription';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
 import { User } from '../shared/models/user';
+import { LoaderComponent } from '../shared/components/loader/loader.component';
+import { ErrorMessageComponent } from '../shared/components/error-message/error-message.component';
 
 @Component({
-    selector: 'app-user',
-    templateUrl: './user.component.html',
-    styleUrls: ['./user.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-user',
+  templateUrl: './user.component.html',
+  styleUrls: ['./user.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LoaderComponent, ErrorMessageComponent],
 })
-export class UserComponent implements OnInit {
-  sub: Subscription;
-  user: User;
-  errorMessage = '';
+export class UserComponent {
+  private readonly hackerNewsAPIService = inject(HackerNewsAPIService);
+  private readonly location = inject(Location);
 
-  constructor(
-    private _hackerNewsAPIService: HackerNewsAPIService,
-    private route: ActivatedRoute,
-    private _location: Location
-  ) {}
+  readonly user = signal<User | undefined>(undefined);
+  readonly errorMessage = signal('');
 
-  ngOnInit() {
-    this.sub = this.route.params.subscribe(params => {
-      let userID = params['id'];
-      this._hackerNewsAPIService.fetchUser(userID).subscribe(data => {
-        this.user = data;
-      }, error => this.errorMessage = 'Could not load user ' + userID + '.');
-    });
+  constructor() {
+    inject(ActivatedRoute)
+      .params.pipe(takeUntilDestroyed())
+      .subscribe(params => {
+        const userID = params['id'];
+        this.hackerNewsAPIService.fetchUser(userID).subscribe({
+          next: user => this.user.set(user),
+          error: () => this.errorMessage.set('Could not load user ' + userID + '.'),
+        });
+      });
   }
 
   goBack() {
-    this._location.back();
+    this.location.back();
   }
 }

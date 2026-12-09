@@ -1,33 +1,33 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { SettingsService } from './shared/services/settings.service';
-import { Settings } from './shared/models/settings';
+import { HeaderComponent } from './core/header/header.component';
+import { FooterComponent } from './core/footer/footer.component';
 
-declare let ga: Function;
+declare const ga: (...args: unknown[]) => void;
 
 @Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterOutlet, HeaderComponent, FooterComponent],
 })
-
 export class AppComponent {
-  settings: Settings;
-  theme: string;
+  readonly settings = inject(SettingsService).settings;
 
-  constructor(
-    private _settingsService: SettingsService,
-    public router: Router
-  ) {
-    this.settings = this._settingsService.settings;
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
+  constructor() {
+    inject(Router)
+      .events.pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe(event => {
         ga('set', 'page', event.urlAfterRedirects);
         ga('send', 'pageview');
-      }
-    });
+      });
   }
 }

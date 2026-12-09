@@ -1,28 +1,20 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Story } from '../../shared/models/story';
+import { Component, ChangeDetectionStrategy, computed, inject, input } from '@angular/core';
+import { NgStyle } from '@angular/common';
+import { RouterLinkActive, RouterLink } from '@angular/router';
 
+import { Story } from '../../shared/models/story';
 import { SettingsService } from '../../shared/services/settings.service';
-import { Settings } from '../../shared/models/settings';
+import { CommentPipe } from '../../shared/pipes/comment.pipe';
 
 @Component({
-    selector: 'item',
-    templateUrl: './item.component.html',
-    styleUrls: ['./item.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-item',
+  templateUrl: './item.component.html',
+  styleUrls: ['./item.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgStyle, RouterLinkActive, RouterLink, CommentPipe],
 })
-export class ItemComponent implements OnInit {
-  @Input() item: Story;
-  settings: Settings;
-
-  constructor(private _settingsService: SettingsService) {
-    this.settings = this._settingsService.settings;
-  }
-
-  ngOnInit() {}
-
-  get hasUrl(): boolean {
-    return this.item.url.indexOf('http') === 0;
-  }
-
+export class ItemComponent {
+  readonly item = input.required<Story>();
+  readonly settings = inject(SettingsService).settings;
+  readonly hasUrl = computed(() => this.item().url.indexOf('http') === 0);
 }

@@ -1,52 +1,45 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Location } from '@angular/common';
-import { Subscription } from 'rxjs/Subscription';
+import { Component, ChangeDetectionStrategy, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { Location, NgStyle } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
 import { SettingsService } from '../shared/services/settings.service';
-
 import { Story } from '../shared/models/story';
-import { Settings } from '../shared/models/settings';
+import { LoaderComponent } from '../shared/components/loader/loader.component';
+import { ErrorMessageComponent } from '../shared/components/error-message/error-message.component';
+import { CommentComponent } from './comment/comment.component';
+import { CommentPipe } from '../shared/pipes/comment.pipe';
 
 @Component({
-    selector: 'app-item-details',
-    templateUrl: './item-details.component.html',
-    styleUrls: ['./item-details.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-item-details',
+  templateUrl: './item-details.component.html',
+  styleUrls: ['./item-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LoaderComponent, ErrorMessageComponent, RouterLink, RouterLinkActive, NgStyle, CommentComponent, CommentPipe],
 })
-export class ItemDetailsComponent implements OnInit {
-  sub: Subscription;
-  item: Story;
-  errorMessage = '';
-  settings: Settings;
+export class ItemDetailsComponent {
+  private readonly hackerNewsAPIService = inject(HackerNewsAPIService);
+  private readonly location = inject(Location);
 
-  constructor(
-    private _hackerNewsAPIService: HackerNewsAPIService,
-    private _settingsService: SettingsService,
-    private route: ActivatedRoute,
-    private _location: Location
-  ) {
-    this.settings = this._settingsService.settings;
-  }
+  readonly settings = inject(SettingsService).settings;
+  readonly item = signal<Story | undefined>(undefined);
+  readonly errorMessage = signal('');
+  readonly hasUrl = computed(() => this.item()!.url.indexOf('http') === 0);
 
-  ngOnInit() {
-    this.sub = this.route.params.subscribe(params => {
-      let itemID = +params['id'];
-      this._hackerNewsAPIService.fetchItemContent(itemID).subscribe(item => {
-        this.item = item;
-      }, error => this.errorMessage = 'Could not load item comments.');
-    });
+  constructor() {
+    inject(ActivatedRoute)
+      .params.pipe(takeUntilDestroyed())
+      .subscribe(params => {
+        this.hackerNewsAPIService.fetchItemContent(+params['id']).subscribe({
+          next: item => this.item.set(item),
+          error: () => this.errorMessage.set('Could not load item comments.'),
+        });
+      });
     window.scrollTo(0, 0);
   }
 
   goBack() {
-    this._location.back();
+    this.location.back();
   }
-
-  get hasUrl(): boolean {
-    return this.item.url.indexOf('http') === 0;
-  }
-
 }

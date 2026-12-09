@@ -1,39 +1,40 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
-import fetch from 'unfetch';
-import {map } from 'rxjs/operators';
+import { EMPTY, Observable, merge, of } from 'rxjs';
+import { catchError, map, startWith, switchMap } from 'rxjs/operators';
 
 import { Story } from '../models/story';
 import { User } from '../models/user';
 import { PollResult } from '../models/poll-result';
 
-// wrap fetch in observable so we can keep it chill
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class HackerNewsAPIService {
-  baseUrl: string;
-
-  constructor() {
-    this.baseUrl = 'https://node-hnapi.herokuapp.com';
-  }
+  readonly baseUrl = 'https://node-hnapi.herokuapp.com';
 
   fetchFeed(feedType: string, page: number): Observable<Story[]> {
     return lazyFetch(`${this.baseUrl}/${feedType}?page=${page}`);
   }
 
+  // Emits the story at once, then an updated copy as each poll option's votes arrive.
   fetchItemContent(id: number): Observable<Story> {
-    return lazyFetch(`${this.baseUrl}/item/${id}`).pipe(map((story: Story) => {
-      if (story.type === 'poll') {
-        let numberOfPollOptions = story.poll.length;
-        story.poll_votes_count = 0;
-        for (let i = 1; i <= numberOfPollOptions; i++) {
-          this.fetchPollContent(story.id + i).subscribe(pollResults => {
-            story.poll[i - 1] = pollResults;
-            story.poll_votes_count += pollResults.points;
-          });
+    return lazyFetch<Story>(`${this.baseUrl}/item/${id}`).pipe(
+      switchMap(story => {
+        if (story.type !== 'poll') {
+          return of(story);
         }
-      }
-      return story;
-    }));
+        story.poll_votes_count = 0;
+        const pollResults = story.poll.map((_, i) =>
+          this.fetchPollContent(story.id + i + 1).pipe(
+            map(result => {
+              story.poll[i] = result;
+              story.poll_votes_count += result.points;
+              return { ...story, poll: [...story.poll] };
+            }),
+            catchError(() => EMPTY)
+          )
+        );
+        return merge(...pollResults).pipe(startWith(story));
+      })
+    );
   }
 
   fetchPollContent(id: number): Observable<PollResult> {
@@ -45,22 +46,22 @@ export class HackerNewsAPIService {
   }
 }
 
-function lazyFetch<T>(url, options?) {
+// Wraps fetch in a cold Observable; unsubscribing ignores a late response.
+function lazyFetch<T>(url: string, options?: RequestInit): Observable<T> {
   return new Observable<T>(fetchObserver => {
     let cancelToken = false;
     fetch(url, options)
       .then(res => {
         if (!cancelToken) {
-          return res.json()
-            .then(data => {
-              fetchObserver.next(data);
-              fetchObserver.complete();
-            });
+          return res.json().then(data => {
+            fetchObserver.next(data);
+            fetchObserver.complete();
+          });
         }
-      }).catch(err => fetchObserver.error(err));
+      })
+      .catch(err => fetchObserver.error(err));
     return () => {
       cancelToken = true;
     };
   });
 }
-

@@ -33,7 +33,7 @@ describe('ItemComponent', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      imports: [RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }), PipesModule],
+      imports: [RouterModule.forRoot([], {}), PipesModule],
       declarations: [ItemComponent],
       providers: [SettingsService],
     });

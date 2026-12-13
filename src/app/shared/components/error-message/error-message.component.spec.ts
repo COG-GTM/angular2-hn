@@ -11,7 +11,7 @@ describe('ErrorMessageComponent', () => {
   });
 
   it('shows the message it is given', () => {
-    fixture.componentInstance.message = 'Could not load Big Picture Outlook 2027.';
+    fixture.componentRef.setInput('message', 'Could not load Big Picture Outlook 2027.');
     fixture.detectChanges();
     const strong: HTMLElement = fixture.nativeElement.querySelector('p.strong');
     expect(strong.textContent).toBe('Could not load Big Picture Outlook 2027.');

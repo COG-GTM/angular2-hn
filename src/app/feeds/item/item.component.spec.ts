@@ -24,7 +24,7 @@ describe('ItemComponent', () => {
 
   function render(story: Story) {
     fixture = TestBed.createComponent(ItemComponent);
-    fixture.componentInstance.item = story;
+    fixture.componentRef.setInput('item', story);
     fixture.detectChanges();
     element = fixture.nativeElement;
   }

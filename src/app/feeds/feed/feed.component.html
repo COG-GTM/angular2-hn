@@ -1,44 +1,60 @@
 <div class="main-content">
-  <div class="section-head" [ngSwitch]="feedType">
+  <div class="section-head">
     <span class="eyebrow">Research &amp; Insights</span>
-    <ng-container *ngSwitchCase="'news'">
-      <h1>Featured</h1>
-      <p class="lede">The stories our readers are following most closely right now.</p>
-    </ng-container>
-    <ng-container *ngSwitchCase="'newest'">
-      <h1>S&amp;P Global Daily Update</h1>
-      <p class="lede">The latest stories, newest first.</p>
-    </ng-container>
-    <ng-container *ngSwitchCase="'show'">
-      <h1>Special Reports</h1>
-      <p class="lede">Projects and products presented by the people who built them.</p>
-    </ng-container>
-    <ng-container *ngSwitchCase="'ask'">
-      <h1>Leaders</h1>
-      <p class="lede">Questions put to the community, with answers from practitioners.</p>
-    </ng-container>
-    <ng-container *ngSwitchCase="'jobs'">
-      <h1>Careers</h1>
-      <p class="lede">Open roles at startups funded by Y Combinator.</p>
-    </ng-container>
+    @switch (feedType) {
+      @case ('news') {
+        <h1>Featured</h1>
+        <p class="lede">The stories our readers are following most closely right now.</p>
+      }
+      @case ('newest') {
+        <h1>S&amp;P Global Daily Update</h1>
+        <p class="lede">The latest stories, newest first.</p>
+      }
+      @case ('show') {
+        <h1>Special Reports</h1>
+        <p class="lede">Projects and products presented by the people who built them.</p>
+      }
+      @case ('ask') {
+        <h1>Leaders</h1>
+        <p class="lede">Questions put to the community, with answers from practitioners.</p>
+      }
+      @case ('jobs') {
+        <h1>Careers</h1>
+        <p class="lede">Open roles at startups funded by Y Combinator.</p>
+      }
+    }
   </div>
 
-  <app-loader *ngIf="!items && !errorMessage"></app-loader>
-  <app-error-message [message]="errorMessage" *ngIf="!items && errorMessage !==''"></app-error-message>
+  @if (!items && !errorMessage) {
+    <app-loader></app-loader>
+  }
+  @if (!items && errorMessage !=='') {
+    <app-error-message [message]="errorMessage"></app-error-message>
+  }
 
-  <div *ngIf="items">
-    <ol *ngIf="feedType !== 'new'" [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
-      <li *ngFor="let item of items" class="post">
-        <item class="item-block" [item]="item"></item>
-      </li>
-    </ol>
-    <div class="nav">
-      <a *ngIf="listStart !== 1" [routerLink]="['/' + feedType, pageNum - 1]" routerLinkActive="active" class="prev">
-        ‹ Previous
-      </a>
-      <a *ngIf="items.length === 30" [routerLink]="['/' + feedType, pageNum + 1]" routerLinkActive="active" class="more">
-        More research ›
-      </a>
+  @if (items) {
+    <div>
+      @if (feedType !== 'new') {
+        <ol [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
+          @for (item of items; track item.id) {
+            <li class="post">
+              <item class="item-block" [item]="item"></item>
+            </li>
+          }
+        </ol>
+      }
+      <div class="nav">
+        @if (listStart !== 1) {
+          <a [routerLink]="['/' + feedType, pageNum - 1]" routerLinkActive="active" class="prev">
+            ‹ Previous
+          </a>
+        }
+        @if (items.length === 30) {
+          <a [routerLink]="['/' + feedType, pageNum + 1]" routerLinkActive="active" class="more">
+            More research ›
+          </a>
+        }
+      </div>
     </div>
-  </div>
+  }
 </div>

@@ -1,0 +1,318 @@
+{
+ "id": 50876719,
+ "title": "Has anyone written a complex software system with Claude?",
+ "points": 20,
+ "user": "code-delta-app",
+ "time": 1797171727,
+ "time_ago": "3 hours ago",
+ "type": "link",
+ "content": "<p>has anyone written a complex software system with Claude? does it work? how do you know the output is correct? Claude has (in my opinion) fallen off a cliff since that IPO - the hallucinations are becoming endemic and catastrophic - the only ai danger is its sheer incompetence and inability to do anything correctly",
+ "url": "item?id=50876719",
+ "comments": [
+  {
+   "id": 50877185,
+   "level": 0,
+   "user": "memjay",
+   "time": 1797174063,
+   "time_ago": "2 hours ago",
+   "content": "<p>Working on a complex software system with it.<p>Problems I see are:\n- no communication between team members leads to code that tries to pulls into different architecture types\n- refactors are often only done locally, leading to code that’s in different states of quality across the codebase\n- tests only cover the implementation and not the actual domain logic\n- the product grows in features but the legacy core systems stayed almost the same. There were no improvements for the core.\n- nobody looks at test code, we are essentially trusting that it tests what we want to have\n- models are no longer able to keep the whole system in context. That’s why it often misses edge cases or forgets to implement entire execution paths\n- models do not respect strict rules and documentation\n- models focus too much on existing code, copying bad behavior and structures<p>And a lot more.<p>It’s great for working on features but terrible at maintaining an understandable system. We engineers can often no longer answer questions without asking Claude and trusting its output.",
+   "comments": [
+    {
+     "id": 50877870,
+     "level": 1,
+     "user": "mring33621",
+     "time": 1797177415,
+     "time_ago": "an hour ago",
+     "content": "<p>Your &quot;Problems I see are&quot; paragraph does not describe anything new to LLM-driven development. Human teams have had the same issues since software development became a real domain.",
+     "comments": [
+      {
+       "id": 50878038,
+       "level": 2,
+       "user": "kamma4434",
+       "time": 1797178201,
+       "time_ago": "an hour ago",
+       "content": "<p>Yes and they scale with the size of your codebase. With LLMs, the problem comes 100x quicker.",
+       "comments": []
+      }
+     ]
+    },
+    {
+     "id": 50878024,
+     "level": 1,
+     "user": "CodeWriter23",
+     "time": 1797178127,
+     "time_ago": "an hour ago",
+     "content": "<p>Has your team considered codifying domain knowledge into rules and skills?",
+     "comments": []
+    },
+    {
+     "id": 50878407,
+     "level": 1,
+     "user": "egorfine",
+     "time": 1797180007,
+     "time_ago": "15 minutes ago",
+     "content": "<p>Oh, claude is very well aware of that, alright. I have seen Claude fake tests time and again.<p>Rest assured, your test suite is incomplete and contains fakes.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50877146,
+   "level": 0,
+   "user": "addedlovely",
+   "time": 1797173919,
+   "time_ago": "2 hours ago",
+   "content": "<p>Yes. A bespoke crawler that is highly optimised for throughput. Has a lot of test corpus, auditing, segmentation, reporting logic beyond the crawler itself.<p>Have found:<p>1. An automated offline test corpus and fixtures important for signal or logic changes and regression testing.<p>2. Automated tests wired into Claude hooks are critical, memories or claude.md are useless at scale, it skims them and ignores them. Hooks force it to fix issues it introduces whilst it writes.<p>3. Have gotten into the flow of having Claude check for performance gains, reactors or readability issues whenever it touches code, so it&#x27;s not just bolting on more code but integrating it properly.<p>The speed of iteration is crazy but so is the architecture drift that can come with it.<p>I don&#x27;t like that it seems unable to reduce line count - regardless of that being a stated aim with some refactors, I often have to force the direction of a more elegant architecture which it does not find itself.<p>Also frequently, Claude will leave comments that are stale and subject to drift and not read the code but read the comments. If iterating quickly, have a comment audit every now and again and trim them and review them.<p>It&#x27;s also frequently leaving some points unaddressed or deferring micro-decisions that are in the most part inconsequential, or answerable within the scope of a plan that is action.",
+   "comments": [
+    {
+     "id": 50878072,
+     "level": 1,
+     "user": "CodeWriter23",
+     "time": 1797178379,
+     "time_ago": "42 minutes ago",
+     "content": "<p>Sounds like you’re suffering from a combination of context compression and lack of specificity. You may benefit by breaking tasks into smaller pieces. You’re still the architect, the LLM is your code generation tool. Control the tool.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50878227,
+   "level": 0,
+   "user": "alexjplant",
+   "time": 1797179159,
+   "time_ago": "29 minutes ago",
+   "content": "<p>It isn&#x27;t just you. Anthropic&#x27;s LLM performance is wildly variable even if they say it isn&#x27;t. OpenAI and Chinese models are much more consistent. Claude Code also breaks a lot and randomly does stuff like use Sonnet even though you have Opus selected in the UI (in the VS Code plugin at least). What&#x27;s unfortunate is that your friends and colleagues might get routed to better-operating instances of the model or not be attentive enough to notice the decline in quality. I would advise keeping evidence of some of the more egregious mistakes around so that you have something concrete to show if somebody accuses you of &quot;holding it wrong&quot;.<p>If you have $10 to spare and haven&#x27;t done so I&#x27;d suggest checking out OpenCode (the harness) and OpenCode Go (the LLM provider). Trying out other models and tooling will at a minimum restore a modicum of your sanity and diversify your experience beyond a single provider and model family.",
+   "comments": []
+  },
+  {
+   "id": 50878056,
+   "level": 0,
+   "user": "robertwer",
+   "time": 1797178305,
+   "time_ago": "43 minutes ago",
+   "content": "<p>It is working well for us, but it requires a good setup with a lot of verifications ...but is true for human developers as well.\nAlso in my experience this is quickly evolving as every new LLM generation is better and different. So the kind of verifications is changing as well.\nFor us we have to change our setup in an ongoing way (not daily but every other month or so).<p>You can find a lot about this topic if you search for it. There are some thought leaders that you will find quickly.\nWe get inspirations from them and adopt what works for us.",
+   "comments": []
+  },
+  {
+   "id": 50877855,
+   "level": 0,
+   "user": "kuhsaft",
+   "time": 1797177307,
+   "time_ago": "an hour ago",
+   "content": "<p>Yes. It’s important to follow good software engineering practices, even more so when using Claude. Imagine you handed the repo over to some new hire. How would they implement something the first time?<p>I’ve found that it’s mainly an issue when there is no single-source-of-truth (SSOT) and lack of tests. Without them, Claude, or any AI agent, ends up confused with scattered conflicting information.<p>A structure I’ve found to work is to have a centralized SSOT docs directory with frontmatter with the following:<p>Architectural Decision Records (ADRs) (<a href=\"https:&#x2F;&#x2F;github.com&#x2F;adr&#x2F;madr\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;adr&#x2F;madr</a>). This covers the “Why” and works a lot better than having insanely verbose commit messages that can have conflicting messages over time that Claude has to scan through.<p>Requirements. This covers the “What”. I like to mark reach requirement with a “req[&lt;area.need&gt;]” label.<p>Specs. This covers the “How”. I like to use “r[&lt;package.topic.rule&gt;]” labels for them and use <a href=\"https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Easy_Approach_to_Requirements_Syntax\" rel=\"nofollow\">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Easy_Approach_to_Requirements_...</a> structure.<p>You can also have an architecture and structure document as well that enables quick project structure understanding.<p>And in the code have references to the SSOT. I use “verify[&lt;package.topic.rule&gt;]” labels for the tests with additional tests to check that every spec has a test.<p>Once you have this in place everything ends up more organized and understandable. AI agents will have a much easier time working and shouldn’t hallucinate. If they do, AI reviews should be able to catch any discrepancies.<p>You can have a single basic AGENTS.md referencing the SSOT docs directory under 50 lines. You can have more agent rules, but it should be more about how to think rather than repository rules.",
+   "comments": [
+    {
+     "id": 50877915,
+     "level": 1,
+     "user": "code-delta-app",
+     "time": 1797177633,
+     "time_ago": "an hour ago",
+     "content": "<p>This is excellent advice",
+     "comments": [
+      {
+       "id": 50877978,
+       "level": 2,
+       "user": "kuhsaft",
+       "time": 1797177940,
+       "time_ago": "an hour ago",
+       "content": "<p>I should probably write and publish a skill for this, but it’s on my work machine that’s locked down.<p>There’s <a href=\"https:&#x2F;&#x2F;github.com&#x2F;Fission-AI&#x2F;openspec\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;Fission-AI&#x2F;openspec</a> which seems to do this, but I haven’t tried it yet. It seems to be less strict on the spec and verify requirement as there is no enforced link between code and specs.<p>I’ve also found that migrating any codebase to use this structure can actually be done semi-autonomously and surfaces tons of underlying assumptions and bugs.",
+       "comments": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 50877114,
+   "level": 0,
+   "user": "armchairspartan",
+   "time": 1797173679,
+   "time_ago": "2 hours ago",
+   "content": "<p>Haven’t noticed the falloff. It depends to which extent you are using it, for in the loop code generation where i am still deciding how the code is written i find it to work fine. It can reduce several hours of work to an hour. I dont hand off because i believe in skill atrophy and would like to continue to develop my skills even whilst using agents. I only use agents for research gathering and drudgery in coding, i still try to make sure im using my problem solving muscles. If you were getting more from agents and noticed a falloff then maybe you were handing off too much anyway.",
+   "comments": []
+  },
+  {
+   "id": 50877630,
+   "level": 0,
+   "user": "the__alchemist",
+   "time": 1797176099,
+   "time_ago": "an hour ago",
+   "content": "<p>It depends what you mean by &quot;with Claude&quot;? I have written a few (overlapping) complex system iteratively; many of the more recent iterations have used Claude and Codex to write or modify code.<p>I have never vibe coded or used an agentic&#x2F;harness&#x2F;Jev&#x2F;MCP&#x2F;orchestrator sort of workflow with Claude, if that&#x27;s what you&#x27;re asking. Simple tasks, yes.",
+   "comments": []
+  },
+  {
+   "id": 50877120,
+   "level": 0,
+   "user": "librasteve",
+   "time": 1797173712,
+   "time_ago": "2 hours ago",
+   "content": "<p>I have written a spreadsheet app … as a deliberate departure from Excel traditions and more of a developer angle (strongly typed, columnar data, Polars &#x2F; Apache Arrow storage, plain text for ease of GH&#x2F;AI integration. <a href=\"https:&#x2F;&#x2F;omasheet.org\" rel=\"nofollow\">https:&#x2F;&#x2F;omasheet.org</a>.<p>It has taken a couple of months and I like to use a lot of test and openspec. Claude has been fine although I prefer Sonnet to Fable since it appears less ambitious and I tend to stay away from planning mode. Sometimes, in odd corners, it gets things wrong as you would expect so I tend to incrementally develop and check as I go.",
+   "comments": []
+  },
+  {
+   "id": 50877065,
+   "level": 0,
+   "user": "kenniskrag",
+   "time": 1797173442,
+   "time_ago": "2 hours ago",
+   "content": "<p>Yes and it works. I test with unit tests and also use some modular approach to be able to test each small steps. Building a pipeline, then machine learning, then visualization steps.<p>What do you define as claude? What are your model settings?",
+   "comments": []
+  },
+  {
+   "id": 50877043,
+   "level": 0,
+   "user": "dangoodmanUT",
+   "time": 1797173337,
+   "time_ago": "2 hours ago",
+   "content": "<p>Yes, many things. I verify it via testing and users, the same as anything really. It does great.<p>How are you measuring Claude since the IPO? I&#x27;ve noticed anything, and this sentiment doesn&#x27;t appear to be common.",
+   "comments": []
+  },
+  {
+   "id": 50877112,
+   "level": 0,
+   "user": "creaktive",
+   "time": 1797173662,
+   "time_ago": "2 hours ago",
+   "content": "<p>Yes I did. First and foremost, good architecture. Then, unit tests as executable documentation. And last but not least, useful comments and commit&#x2F;PR messages.",
+   "comments": []
+  },
+  {
+   "id": 50877387,
+   "level": 0,
+   "user": "adrianco",
+   "time": 1797174971,
+   "time_ago": "2 hours ago",
+   "content": "<p>I’ve seen multiple people move to Codex over the last few months. I’ve also found that Claude is often run with too high an effort level and it over-thinks and complicates the output. Use a metaharness to learn and optimize running the simplest model that works. Often that is haiku 5.5 lowest effort.",
+   "comments": []
+  },
+  {
+   "id": 50877880,
+   "level": 0,
+   "user": "PeterStuer",
+   "time": 1797177463,
+   "time_ago": "an hour ago",
+   "content": "<p>written a complex software system with Claude: Yes.<p>does it work Yes.<p>how do you know the output is correct: Users care more about useful than correct. Development never ends.<p>That said, the system has been incrementally improved over very long time in production and has a very large regression and testing harness covering target behavior and past mistakes. That helps as well.<p>What is unclear in the phrasing of your question is exactly what you mean by &quot;has anyone written a complex software system with Claude&quot;. In my case I develop the code with Claude. You&#x27;re reference to &#x27;hallucinations&#x27; makes me think you are more referring to a sort of Claude wrapper style product?",
+   "comments": []
+  },
+  {
+   "id": 50878547,
+   "level": 0,
+   "user": "egorfine",
+   "time": 1797180629,
+   "time_ago": "4 minutes ago",
+   "content": "<p>Three anecdotes.<p>1) My friend and senior trader, decided to learn vibecoding and implement his strategies with Claude. He&#x27;s a smart guy, so he did learn the prompting guide, etc. He came to me for help when strategies failed to implement the same trades in production as they did in paper trading. Turns out, Claude created some code to simply generate fake reports for him instead of producing actual trades. The trades it did produce were full of complicated math he required with all computations thrown out the window and the paper purchased solely if the price was exactly $2 less exactly 2s ago. Opus 4.8.<p>2) I have vibecoded a tool to consolidate shared libraries with binaries into a single folder for macOS apps deployment. (Somehow existing solutions are remarkably bad). The task is crystal clear. I did write a spec, clarified it with Claude, provided test binaries and libraries and left Claude create it in C. Claude finished, reported all tests done. C code would not even compile after the last round of edits. When fixed it didn&#x27;t even remotely work. Pure mess.<p>I have restarted the same prompt but in JavaScript. This time it worked, but only on the one test binary I have provided. The code decided to recurse in a single arbitrary subdirectory and not others, all while creating a mountain of irrelevant data structures in memory, none of which was ever read or used. One of the directory recursion it did implement was recursion-free, so endless cycle of editing a flat array of paths until no more children path found. Beautiful.<p>Opus 4.8.<p>3) I just had a lunch with a fellow, he&#x27;s an owner of a small outsourcing company. He succumbed to AI psychosis, fired most of his developers and decided to tackle all clients&#x27; projects with a hefty cursor subscription and a couple of human helpers. He told me he did actually ship prompt-injected malware in an iOS app for one of his clients and that this update was rolled out to users. And somehow he&#x27;s not burning with shame. If anything, he&#x27;s kind of proud that he&#x27;s that much AI-first. Somehow his revenue is at the lowest and clients are leaving. Not sure why.<p>So yes. Go implement a complex software system with Claude.",
+   "comments": []
+  },
+  {
+   "id": 50878405,
+   "level": 0,
+   "user": "feverzsj",
+   "time": 1797179997,
+   "time_ago": "15 minutes ago",
+   "content": "<p>There is the infamous fully vibe-coded Photoshop(PhotoCraft) which often crashes after 3 steps, despite they explicitly request it to &quot;never crash&quot;.",
+   "comments": []
+  },
+  {
+   "id": 50878273,
+   "level": 0,
+   "user": "alphabettsy",
+   "time": 1797179327,
+   "time_ago": "26 minutes ago",
+   "content": "<p>Feels like a bait post.",
+   "comments": []
+  },
+  {
+   "id": 50878362,
+   "level": 0,
+   "user": "spamizbad",
+   "time": 1797179779,
+   "time_ago": "18 minutes ago",
+   "content": "<p>Which Anthropic models are you using and for what role?<p>I&#x27;ve noticed a trend that people are throwing Fable and even Opus on high&#x2F;xhigh at rinky-dink SWE tasks and then are shocked the output is slow (to build&#x2F;progress), expensive, and over-engineered. Well, no shit! If you&#x27;re living in the Anthropic ecosystem, Sonnet should be writing 80% of your code, Opus the other 20%, and you should use Opus and Fable (on high) for planning, and debugging thorny problems. Likewise, you should always ensure you&#x27;re &quot;looking before you leap&quot; into complex projects - have Fable digest the requirements and break them down into milestones and set gates to advance to the next one. Don&#x27;t try to be silly and one-shot complex thing. Don&#x27;t pollute your context, always ensure your &quot;memory&quot; (documentation) is kept up-to-date... lots of little things here, but at the end of the day despite the hype these models aren&#x27;t Star Trek replicators for advanced software - they still must be driven by experienced engineers to get valuable results.<p>Also avoid writing everything out the gate in Rust. Lots of stuff is perfectly fine to stay in Python or TypeScript until it&#x27;s time to scale and the service has evolved&#x2F;matured and stabilized. Same principle as before LLMs here.",
+   "comments": []
+  },
+  {
+   "id": 50877105,
+   "level": 0,
+   "user": "naxmax",
+   "time": 1797173622,
+   "time_ago": "2 hours ago",
+   "content": "<p>All the time. No issues apart from usual system iterations.",
+   "comments": []
+  },
+  {
+   "id": 50877079,
+   "level": 0,
+   "time": 1797173484,
+   "time_ago": "2 hours ago",
+   "content": "[deleted]",
+   "deleted": true,
+   "comments": []
+  },
+  {
+   "id": 50877269,
+   "level": 0,
+   "user": "stroebs",
+   "time": 1797174398,
+   "time_ago": "2 hours ago",
+   "content": "<p>I’ve built an on-premises cloud with Claude over the last 3 months. It’s been gruelling and incredibly intensive. Every day has been utterly exhausting making decisions and reviewing code and I feel like I’m burnt out.<p>At its core: Heavily modularised micro(macro?)service Rust APIs on Postgres. UI uses the Cloudscape Design System. Currently have managed k8s which existed before this project started, S3 (NetApp S3), IPAM (replacement for phpIPAM), IAM (close parity with AWS policies and roles), hypervisor management, and an EC2-like service starting development soon. Actual deployment is on top of RKE2 clusters in multiple regions.<p>What made the most impact for collaboration with other engineers was having a separate architecture repo with all design decisions and rules documented. This allowed for someone to spawn the IPAM module into existence very easily with little input from me. There are currently 120 documents in there that describe the functionality of specific components and decisions which affect the integration of modules.<p>The biggest surprise for me is actually how little has been built over the last 3 months, given that every service created is more or less a wrapper on top of some other tool. Getting each service into the correct shape takes a huge amount of rework and iteration.",
+   "comments": [
+    {
+     "id": 50877510,
+     "level": 1,
+     "user": "code-delta-app",
+     "time": 1797175507,
+     "time_ago": "an hour ago",
+     "content": "<p>I also find it hard exhausting and frustrating",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50878077,
+   "level": 0,
+   "user": "hamidmohaqeq",
+   "time": 1797178395,
+   "time_ago": "41 minutes ago",
+   "content": "<p>Claude itself?",
+   "comments": []
+  },
+  {
+   "id": 50877093,
+   "level": 0,
+   "user": "0gs",
+   "time": 1797173578,
+   "time_ago": "2 hours ago",
+   "content": "<p>sure. does it work? still trying to figure that out. but yes, Claude model quality has absolutely been hypernerfed since the IPO.",
+   "comments": [
+    {
+     "id": 50877920,
+     "level": 1,
+     "user": "PeterStuer",
+     "time": 1797177645,
+     "time_ago": "an hour ago",
+     "content": "<p>Quality seems ok, but token use per request most definitely has skyrocketed.",
+     "comments": []
+    },
+    {
+     "id": 50877517,
+     "level": 1,
+     "user": "code-delta-app",
+     "time": 1797175562,
+     "time_ago": "an hour ago",
+     "content": "<p>It seems like they turned off half the GPUs to save money",
+     "comments": []
+    },
+    {
+     "id": 50877836,
+     "level": 1,
+     "user": "verdverm",
+     "time": 1797177237,
+     "time_ago": "an hour ago",
+     "content": "<p>pacing for thee, but not for me",
+     "comments": []
+    }
+   ]
+  }
+ ],
+ "comments_count": 33
+}

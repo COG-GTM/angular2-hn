@@ -1,0 +1,901 @@
+{
+ "id": 50875702,
+ "title": "Apple's password reset is offline with error 503",
+ "points": 193,
+ "user": "sandebert",
+ "time": 1797165447,
+ "time_ago": "4 hours ago",
+ "type": "link",
+ "url": "https://iforgot.apple.com/",
+ "domain": "iforgot.apple.com",
+ "comments": [
+  {
+   "id": 50877694,
+   "level": 0,
+   "user": "mrbuttons454",
+   "time": 1797176508,
+   "time_ago": "an hour ago",
+   "content": "<p>Someone I work with had a family member fall for a phishing scam. Someone called, claiming to be from Apple Card support. They gave a story about fraudulent charges, claimed it was urgent (I know...), and requested a code via email to verify identity. They sent a password reset request, and the user gave that code over to the caller.<p>I get it, the user was obviously at fault, the email even said &quot;We will never ask you for this&quot;, or similar. But we all have non technical family members that may fall for such a thing. The attacker used iCloud to lock and reset all of their devices. The call disconnected because the phone they were using was reset. They had to drive to a friend&#x27;s house to call to report what had happened.<p>We were able to contain the damage, resetting bank logins, etc. The apple account, including the contents in iCloud drive and backup, were lost. Apple wouldn&#x27;t reset the password, because once the attacker changed the email, we had no way to receive the login info.<p>You would think they would have some way to verify that the person paying the bill for 10+ years was the legal owner of the account. Or see that requests coming from another country suddenly, with new security questions in a new language, probably aren&#x27;t the same user. Unfortunately we were told there was nothing that they can do. Some devices we could recover, like their Mac Studio desktop. Others like the Apple Watch were just bricked, we couldn&#x27;t activate as we didn&#x27;t have the Apple ID any longer.<p>I wouldn&#x27;t trust your Apple account with anything you can&#x27;t afford to lose. And if you have family members using Apple devices, make sure you communicate these sorts of things.",
+   "comments": [
+    {
+     "id": 50878582,
+     "level": 1,
+     "user": "dash-44",
+     "time": 1797180809,
+     "time_ago": "a minute ago",
+     "content": "<p>In fairness it&#x27;s important to backup important data of any services you use, regardless of if it&#x27;s Apple or any other.<p>Here it was a phisher, but it could just have easily been a bug or data corruption on Apple&#x27;s servers causing them to lose the data.",
+     "comments": []
+    },
+    {
+     "id": 50877733,
+     "level": 1,
+     "user": "CobaltFire",
+     "time": 1797176728,
+     "time_ago": "an hour ago",
+     "content": "<p>Perhaps worse, Apple themselves can decide you&#x27;ve committed fraud with no evidence and delete your account with no recourse.<p>A couple of years ago I used AMEX points to buy Apple gift cards to buy myself a new studio. Attempting to use those cards resulted in them deleting my account, with no possibility of any recovery.<p>I was able to get the Executive Team to reverse that, but have since departed their ecosystem due to that incident.",
+     "comments": [
+      {
+       "id": 50877897,
+       "level": 2,
+       "user": "mcsniff",
+       "time": 1797177535,
+       "time_ago": "an hour ago",
+       "content": "<p>So, it was possible to recover it then...<p>Like it or not, people spending large amounts of money through gift cards has always been a popular method of committing fraud and will get flagged quickly.",
+       "comments": [
+        {
+         "id": 50878173,
+         "level": 3,
+         "user": "imabanana",
+         "time": 1797178855,
+         "time_ago": "34 minutes ago",
+         "content": "<p>why do they sell them then? that&#x27;s the fucking point of a gift card",
+         "comments": [
+          {
+           "id": 50878275,
+           "level": 4,
+           "user": "choo-t",
+           "time": 1797179336,
+           "time_ago": "26 minutes ago",
+           "content": "<p>That&#x27;s how Valve do it : They removed the ability to use physical gift card altogether.",
+           "comments": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50877923,
+       "level": 2,
+       "user": "KerrAvon",
+       "time": 1797177676,
+       "time_ago": "an hour ago",
+       "content": "<p>This sort of life-ruining digital lockout from gatekeeping services should be illegal.<p>And, where the only remedy is some kind of account lockout or limitation, there must be way to appeal this sort of thing other than emailing Ternus.<p>I know Senator Elizabeth Warren, who seems to genuinely want to protect consumers, likes to grandstand on tech issues (which she&#x27;s often wrong about, like Apple&#x27;s recent price raises); this is a concrete problem with a legislative fix that would make life substantially better. Any chance she&#x27;ll take it up, or is it not flashy enough?",
+       "comments": [
+        {
+         "id": 50878075,
+         "level": 3,
+         "user": "ridgeguy",
+         "time": 1797178385,
+         "time_ago": "42 minutes ago",
+         "content": "<p>She won&#x27;t take it up unless she hears about it. First step is communication. Maybe get NYT to do an article on the problem?",
+         "comments": []
+        },
+        {
+         "id": 50878410,
+         "level": 3,
+         "user": "master_crab",
+         "time": 1797180025,
+         "time_ago": "14 minutes ago",
+         "content": "<p>It is illegal in the EU.",
+         "comments": []
+        },
+        {
+         "id": 50878219,
+         "level": 3,
+         "user": "KerrAvon",
+         "time": 1797179116,
+         "time_ago": "29 minutes ago",
+         "content": "<p>(The Jetson&#x27;s Robots Revenge episode was shockingly prescient.)",
+         "comments": []
+        },
+        {
+         "id": 50878057,
+         "level": 3,
+         "user": "npc99",
+         "time": 1797178310,
+         "time_ago": "43 minutes ago",
+         "content": "<p>I would venture that people like you are part of the problem of why government doesn&#x27;t bother doing much good.",
+         "comments": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 50878431,
+     "level": 1,
+     "user": "dsego",
+     "time": 1797180132,
+     "time_ago": "13 minutes ago",
+     "content": "<p>I am all for this, it&#x27;s madness that historical services have offices and ways to identify you in person, for example banks. But for online services that have your data and your identity, there is no way to walk into an office, show your ID and regain your account.",
+     "comments": []
+    },
+    {
+     "id": 50878102,
+     "level": 1,
+     "user": "halsafar",
+     "time": 1797178492,
+     "time_ago": "40 minutes ago",
+     "content": "<p>Apple is absolutely brutal. No idea why anyone buys their stuff as you absolutely don&#x27;t own any of it. Their security is good, their customer service and handling of these situations is absolutely awful, it is so bad no sane person would pick Apple if they heard stories like yours. Sorry this happened.<p>Edit: I&#x27;m aware the other options are also grim but this is about Apple. We don&#x27;t give one company a pass at being terrible just because another company is terrible. Terrible cannot be the status quo here. We deserve better.",
+     "comments": []
+    },
+    {
+     "id": 50878006,
+     "level": 1,
+     "user": "fatnoah",
+     "time": 1797178057,
+     "time_ago": "an hour ago",
+     "content": "<p>&gt; I wouldn&#x27;t trust your Apple account with anything you can&#x27;t afford to lose. And if you have family members using Apple devices, make sure you communicate these sorts of things.<p>It&#x27;s actually more insidious than this.  If you have only 1 Apple device, good luck getting anything unlocked in many cases.<p>&gt;  Or see that requests coming from another country suddenly, with new security questions in a new language, probably aren&#x27;t the same user<p>This part is what really kills me.  Apparently the &quot;normal&quot; usage pattern for users to move to another country, learn a new language, and change all of their contact information is more common than losing an account to a scammer.",
+     "comments": [
+      {
+       "id": 50878080,
+       "level": 2,
+       "user": "nullwarp",
+       "time": 1797178406,
+       "time_ago": "41 minutes ago",
+       "content": "<p>&gt; It&#x27;s actually more insidious than this. If you have only 1 Apple device, good luck getting anything unlocked in many cases.<p>Just went through this myself. Was trying to login to my icloud account to setup a developer thing but I never use it so I forgot the password.<p>Apparently the only way to reset the password was to approve something on my iphone except I&#x27;ve never owned an iphone. I don&#x27;t have a mac.<p>The account is apparently lost forever",
+       "comments": []
+      }
+     ]
+    },
+    {
+     "id": 50877876,
+     "level": 1,
+     "user": "egeozcan",
+     "time": 1797177436,
+     "time_ago": "an hour ago",
+     "content": "<p>I didn&#x27;t know that Apple already became Google.",
+     "comments": [
+      {
+       "id": 50877945,
+       "level": 2,
+       "user": "calebio",
+       "time": 1797177770,
+       "time_ago": "an hour ago",
+       "content": "<p>It&#x27;s crazy that often the quickest way to get your account back with Google is to make a Hacker News post. The folks here from Google who step in and help, honestly, are angels [doing the good work in a broken ecosystem].",
+       "comments": []
+      }
+     ]
+    },
+    {
+     "id": 50877867,
+     "level": 1,
+     "user": "rvba",
+     "time": 1797177398,
+     "time_ago": "an hour ago",
+     "content": "<p>I dont understand why politicians just dont make laws to make them have departments to solve that cases.<p>such law is &quot;easy political points&quot; to score",
+     "comments": [
+      {
+       "id": 50878403,
+       "level": 2,
+       "user": "xyst",
+       "time": 1797179988,
+       "time_ago": "15 minutes ago",
+       "content": "<p>That department is called the FTC, and Bureau of Consumer Protection. FTC under Kahn was making some headway to bring these companies under control. But this  administration doesn’t give a shit about consumer rights, so Kahn ultimately exited and her cases against companies wound down or dropped by predecessor.",
+       "comments": []
+      },
+      {
+       "id": 50877911,
+       "level": 2,
+       "user": "lotsofpulp",
+       "time": 1797177622,
+       "time_ago": "an hour ago",
+       "content": "<p>Verifying identity is not trivial.  I would rather the government provide an identity verification API via the same logistics chain that provides passports.  Administratively, it would be a lot easier to police than holding each and every organization liable.  It would also be cheaper.",
+       "comments": [
+        {
+         "id": 50877979,
+         "level": 3,
+         "user": "hx8",
+         "time": 1797177942,
+         "time_ago": "an hour ago",
+         "content": "<p>Yes, but it will need to be much faster than the current passport verification process.",
+         "comments": [
+          {
+           "id": 50878321,
+           "level": 4,
+           "user": "lotsofpulp",
+           "time": 1797179572,
+           "time_ago": "22 minutes ago",
+           "content": "<p>APIs are near-instant.  The dispute process will probably take a little longer, since it requires humans in the loop.  Hence, piggybacking off the logistics for identity verification for passports (such as the US Postal Service in the US).",
+           "comments": []
+          }
+         ]
+        },
+        {
+         "id": 50878303,
+         "level": 3,
+         "user": "CamperBob2",
+         "time": 1797179476,
+         "time_ago": "23 minutes ago",
+         "content": "<p><i>Verifying identity is not trivial.</i><p>As others have said, companies like Apple don&#x27;t bother trying.  There are so many common-sense heuristics that  could flag scams in progress with little downside to legitimate users, but they simply don&#x27;t bother applying them.  If nothing else, train a ML model on the recent usage patterns of users who fall for scams.  It&#x27;s not like there&#x27;s a shortage of data.<p>The other post&#x27;s example, where an abrupt change of locale is followed by entry of new security questions in an uncommon foreign language, is a good example.  Who the hell does that besides scammers?  Yes, the user might have sold their phone to somebody in another country, but that doesn&#x27;t happen <i>while they&#x27;re using it in their own country with their own SIM.</i><p>And yes, there are privacy concerns, but users could work with their vulnerable relatives to give Apple permission to monitor their account more closely, or grant such permission for their own accounts.",
+         "comments": []
+        }
+       ]
+      },
+      {
+       "id": 50877931,
+       "level": 2,
+       "user": "jen20",
+       "time": 1797177711,
+       "time_ago": "an hour ago",
+       "content": "<p>Political points with voters, not donors.",
+       "comments": []
+      },
+      {
+       "id": 50878095,
+       "level": 2,
+       "user": "mingus88",
+       "time": 1797178467,
+       "time_ago": "40 minutes ago",
+       "content": "<p>“Political points” are less valuable than money<p>The U.S. is a Corporatocracy. We literally decided to treat a corporation as a person with all the rights therein but zero of the accountability that we hold people to.<p>We don’t have laws like you describe because that would infringe upon the freedom of corporations.",
+       "comments": []
+      }
+     ]
+    },
+    {
+     "id": 50877875,
+     "level": 1,
+     "user": "lotsofpulp",
+     "time": 1797177434,
+     "time_ago": "an hour ago",
+     "content": "<p>&gt;You would think they would have some way to verify that the person paying the bill for 10+ years was the legal owner of the account.<p>Technically, involving a human in the loop increases attack surface area.  There are plenty of cases where the business’s employees are “socially” hacked, and I trust myself more than the business’s employees.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50876588,
+   "level": 0,
+   "user": "dj68k",
+   "time": 1797171000,
+   "time_ago": "3 hours ago",
+   "content": "<p>I understand the necessity of verification , but iCloud&#x27;s authentication flow is occasionally difficult and if you need to verify your account, reset your password, or do some other &quot;out of the ordinary things&quot; to your account, it&#x27;s one of the most user-hostile experiences I can think of: very strange error messages, reliance on its devices, and sometimes multi-hour waits between steps.<p>I don&#x27;t know how to make it significantly better without reducing its security other than physical hardware tokens (the reliance on a different Apple device kind of solves in an easy way?), but when I think of how prevalent Apple products are (almost all of my family use multiple Apple devices), I&#x27;m astounded that the current system is what Apple&#x27;s usability testing says they need to stick with.",
+   "comments": [
+    {
+     "id": 50876776,
+     "level": 1,
+     "user": "simpaticoder",
+     "time": 1797171961,
+     "time_ago": "2 hours ago",
+     "content": "<p>They need physical kiosks at the apple store.",
+     "comments": [
+      {
+       "id": 50877465,
+       "level": 2,
+       "user": "socalgal2",
+       "time": 1797175323,
+       "time_ago": "2 hours ago",
+       "content": "<p>You must live close to one. For lots  of people the closest one is 100s of miles away. Also doesn’t help when then are not open",
+       "comments": [
+        {
+         "id": 50877506,
+         "level": 3,
+         "user": "faeyanpiraat",
+         "time": 1797175495,
+         "time_ago": "an hour ago",
+         "content": "<p>Between permanently loosing my icloud (temporary few hours access restriction might be a different thing) and being able to resolve it with a 200 mile drive is a clear choice for me.",
+         "comments": []
+        },
+        {
+         "id": 50878413,
+         "level": 3,
+         "user": "dj68k",
+         "time": 1797180036,
+         "time_ago": "14 minutes ago",
+         "content": "<p>But having the option is one additional way of solving a problem. To flip your logic, a lot of people live close to them and a lot of people are able to go when they&#x27;re open. Therefore, having additional options is a plus. Additional options don&#x27;t take away the existing options for people who can&#x27;t&#x2F;won&#x27;t go to the store.",
+         "comments": []
+        },
+        {
+         "id": 50877566,
+         "level": 3,
+         "user": "Marsymars",
+         "time": 1797175768,
+         "time_ago": "an hour ago",
+         "content": "<p>Even worse if you&#x27;re not in North America - more than half of the world&#x27;s Apple Stores are in NA (compared to a third of sales), and e.g. all of Africa doesn&#x27;t have a single store.",
+         "comments": [
+          {
+           "id": 50877607,
+           "level": 4,
+           "user": "lukan",
+           "time": 1797175953,
+           "time_ago": "an hour ago",
+           "content": "<p>They could cooperate with local trusted partners, banks or alike who do the verification for a fee.",
+           "comments": []
+          },
+          {
+           "id": 50877991,
+           "level": 4,
+           "user": "smuhakg",
+           "time": 1797178000,
+           "time_ago": "an hour ago",
+           "content": "<p>I don&#x27;t think Africa not having an Apple Store should prevent fixing this problem for Americans.",
+           "comments": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": 50878045,
+       "level": 2,
+       "user": "jimwa",
+       "time": 1797178276,
+       "time_ago": "43 minutes ago",
+       "content": "<p>What would the authentication method be?<p>If it&#x27;s a government-issued ID, isn&#x27;t this how a bunch of the high-profile sim swaps happened?<p>For example, the guy who compromised the SEC&#x27;s Twitter account in 2024 walked into an AT&amp;T store in Alabama with a fake ID and then got their account.<p><a href=\"https:&#x2F;&#x2F;www.justice.gov&#x2F;usao-dc&#x2F;pr&#x2F;guilty-plea-hacking-secs-x-account-caused-bitcoin-value-spike\" rel=\"nofollow\">https:&#x2F;&#x2F;www.justice.gov&#x2F;usao-dc&#x2F;pr&#x2F;guilty-plea-hacking-secs-...</a>",
+       "comments": [
+        {
+         "id": 50878306,
+         "level": 3,
+         "user": "londons_explore",
+         "time": 1797179491,
+         "time_ago": "23 minutes ago",
+         "content": "<p>Government ID + time.<p>Ie. You show your official government ID to an apple store employee.    The employee scans the ID (both the visible bit and the chip to prevent an employee abusing the system), and enters your iCloud id.<p>Then a 7 day wait period begins.  During that time, all devices associated with the account show a huge banner on the home screen saying &quot;4 days till account password resets.  If you didn&#x27;t request this, please click here to cancel&quot;.",
+         "comments": []
+        }
+       ]
+      },
+      {
+       "id": 50877990,
+       "level": 2,
+       "user": "cududa",
+       "time": 1797178000,
+       "time_ago": "an hour ago",
+       "content": "<p>Being in the Apple Store doesn’t always help as much as you might think.<p>Say you have a Mac and iPhone that refuse to authenticate each other &#x2F; keep saying the 6-digit 2FA was entered incorrectly (…while the iPhone intermittently presents a full screen OS warning about an invalid self-signed cert…)<p>In-store employees can try entering the code and get the same error, but that’s sort of it.<p>I was trying to upload iOS system logs to Apple Supports upload portal, but needed to log in to my account to do so.. Interestingly, I’d asked if I could just drop them on a USB drive for an Apple Store employee to upload them to … Apple, but it’s against their customer privacy policies for in-store employees to take ANY customer files. They apparently have no mechanism anymore to send logs to Apple HQ, that has to be customer initiated (as in the one pressing the send button from their device)",
+       "comments": []
+      },
+      {
+       "id": 50876881,
+       "level": 2,
+       "user": "howmayiannoyyou",
+       "time": 1797172524,
+       "time_ago": "2 hours ago",
+       "content": "<p>This is a pretty great idea, especially considering they have driver&#x27;s license info in several states.",
+       "comments": []
+      },
+      {
+       "id": 50876880,
+       "level": 2,
+       "user": "lifeisstillgood",
+       "time": 1797172521,
+       "time_ago": "2 hours ago",
+       "content": "<p>This.<p>I mean government digital ids will run through probably the Post Office, and your Apple ID through their stores and I guess Facebook and google will need to open stores - one of the issues of being a utility.",
+       "comments": [
+        {
+         "id": 50876922,
+         "level": 3,
+         "user": "grepfru_it",
+         "time": 1797172790,
+         "time_ago": "2 hours ago",
+         "content": "<p>I don’t think this solves the problem. They don’t have your identity when you create an Apple ID",
+         "comments": [
+          {
+           "id": 50877214,
+           "level": 4,
+           "user": "oefrha",
+           "time": 1797174176,
+           "time_ago": "2 hours ago",
+           "content": "<p>I can provide that if I get the assurance that I won’t be locked out of half of my digital life without recourse. Plus they already have my bank and credit card details anyway.",
+           "comments": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 50876668,
+     "level": 1,
+     "user": "amiga386",
+     "time": 1797171410,
+     "time_ago": "3 hours ago",
+     "content": "<p>Multi hour? Try multi-WEEK.<p>If you need to reset your Apple account password, and do not have a Mac or iPhone registered in your name, they will intentionally make you wait a WEEK when they promise to call you on your given telephone number. Not a text, a <i>call</i>, that you have to receive, and be ready to transcribe perfectly at that time. And if you miss <i>any</i> of that, all they can offer is <i>wait another week</i> to try again. It&#x27;s not that they&#x27;re scheduling a call from their customer support and that&#x27;s the first point at which someone is available, no, it&#x27;s an exactly $CURRENT_TIME + 1 week robocall. If you find you need to reset your password in the middle of the night, guess what you&#x27;re doing in the middle of the night in one week&#x27;s time - yes, you&#x27;re waiting for the robocall.<p>It is designed around &quot;oh, you didn&#x27;t give Apple enough money? An employer bought this on your behalf and didn&#x27;t register it in your name? Ho ho ho! Next time try sending more money to the Apple corporation, having more active $2000+ devices lying around, we only trust the <i>expensive</i> things that <i>we</i> 100% control if you&#x27;re so foolish as to forget your password.&quot;",
+     "comments": [
+      {
+       "id": 50877252,
+       "level": 2,
+       "user": "Maxion",
+       "time": 1797174329,
+       "time_ago": "2 hours ago",
+       "content": "<p>They started doing this after 2014 celebrity nude leak, they&#x27;ve ever since been very paranoid about leaking user data.",
+       "comments": []
+      },
+      {
+       "id": 50876727,
+       "level": 2,
+       "user": "Noaidi",
+       "time": 1797171777,
+       "time_ago": "3 hours ago",
+       "content": "<p>I have to get out of the apple ecosystem. I faced a horrific problem in the past, and reading this just gave me flashbacks.<p>I just don’t feel like I own the device anymore.",
+       "comments": [
+        {
+         "id": 50877687,
+         "level": 3,
+         "user": "ThePowerOfFuet",
+         "time": 1797176470,
+         "time_ago": "an hour ago",
+         "content": "<p>&gt;I just don’t feel like I own the device anymore.<p>You haven&#x27;t for quite some time.",
+         "comments": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 50876762,
+     "level": 1,
+     "user": "xoa",
+     "time": 1797171917,
+     "time_ago": "2 hours ago",
+     "content": "<p>&gt;<i>I don&#x27;t know how to make it significantly better without reducing its security</i><p>I don&#x27;t think printable recovery codes significantly reduce security for the vast super-majority of use cases, particularly if SSS is utilized (so you can have n-of-m printed codes, maybe by default &quot;here are 3 codes to print&#x2F;write down, you will need any 2 of them&quot;). Most people are not facing actual sophisticated IRL physical attacks. Having a code in a safe or secure filing cabinet at home, a code at a friend&#x2F;family&#x27;s, and one at a safe deposit box or whatever isn&#x27;t a meaningful issue. Supporting hardware keys as well would be trivial for Apple and could indeed help the niche remainder but it&#x27;s not a big deal. Given their full stack control, Apple can even go further here and make printed keys even closer to hardware keys by requiring they only be entered in recovery mode or some similar specialized reboot that actually activates a restricted hardware mode on Macs&#x2F;iDevices.<p>They&#x27;ve got a lot of degrees of freedom here to make something work if they actually cared. They just don&#x27;t, they&#x27;re content to tie it into iCloud and a specific path. <i>THAT</i> is an area regulators should actually be focusing on IMO, it&#x27;s really low hanging fruit vs all sorts of other measures getting tried. Making iCloud a specially privileged and unique thing when it comes to device ownership and backups has always been the most straight forward case of monopoly tying, and also one that is both simple and has minimal side effects to require be opened up. Most folks may well be best served by sticking with the defaults, but when it comes to device ownership&#x2F;auth and data ownership it should be required by law to be able to switch over. There are national security angles as well, Apple is a pretty serious SPOF if you think about it.",
+     "comments": [
+      {
+       "id": 50877529,
+       "level": 2,
+       "user": "krisoft",
+       "time": 1797175600,
+       "time_ago": "an hour ago",
+       "content": "<p>&gt; Most people are not facing actual sophisticated IRL physical attacks.<p>Idk. If you are thinking about a rival nation sending a team of catburglars that is probably rare indeed. But that is not the only kind of physical attack which can happen.<p>An abusive girlfriend&#x2F;boyfriend wanting to rumage through your digital life is way less rare. And they will probably have easy access to both the device and wherever you hid your recovery codes.",
+       "comments": [
+        {
+         "id": 50878446,
+         "level": 3,
+         "user": "bdavbdav",
+         "time": 1797180210,
+         "time_ago": "11 minutes ago",
+         "content": "<p>I bet enough people put them in silly places too (“why don’t I email this to myself for safe keeping?”)",
+         "comments": []
+        }
+       ]
+      },
+      {
+       "id": 50876900,
+       "level": 2,
+       "user": "dj68k",
+       "time": 1797172661,
+       "time_ago": "2 hours ago",
+       "content": "<p>Apple does offer recovery codes for iCloud, at least they used to? Or am I confusing that with the long-long-long recovery codes for the actual Apple hardware when you enable &quot;Find My&quot; on the computer? I know I have some saved somewhere. The fact that I say &quot;somewhere&quot; means my personal digital filing system isn&#x27;t good enough. That&#x27;s something I should work on. Regardless, if they don&#x27;t offer recovery codes for iCloud, there&#x27;s huge potential towards usability&#x2F;recovery right there.<p>My dream that will never happen would be for Apple to open up some of their iCloud APIs for personal use: I want to run a small docker container that Apple Photos connects to and uses as its iCloud server, with all my data (photos, places, faces, etc) stored on my home servers and the dozens of TB of local storage and my fast internet connection. That&#x27;ll cut off revenue from them so it&#x27;ll never happen, but the state of local synchronization is so hopelessly broken it makes using my iPhone infuriating sometimes (I rely heavily on my Photos library) and they have no incentive to fix the bugs in local sync because the solution is to pay a subscription for data storage.",
+       "comments": []
+      }
+     ]
+    },
+    {
+     "id": 50876635,
+     "level": 1,
+     "user": "ChrisMarshallNY",
+     "time": 1797171240,
+     "time_ago": "3 hours ago",
+     "content": "<p>I really don’t think Apple’s HIG is what it used to be.<p>Their UI has become increasingly hostile, complex, buggy, and inconsistent, but they keep making money; and, as we all know here, money is the only meaningful metric in today’s tech world.",
+     "comments": [
+      {
+       "id": 50876943,
+       "level": 2,
+       "user": "dj68k",
+       "time": 1797172918,
+       "time_ago": "2 hours ago",
+       "content": "<p>I agree completely. Things started going downhill UI-wise as their software stack became more and more mature with better frameworks, APIs, libraries, etc. I&#x27;m thinking around Mac OS X 10.7 is where things started going pear-shaped for the end user.<p>I&#x27;ve been using Macs since we got a Macintosh LC with the IIe compatibility card in my grade school computer lab; in fact, I just added and fully refurbished a Macintosh Performa 550 with the Apple IIe card to my personal retro collection. It&#x27;s been amazing to see how forward they&#x27;ve advanced, yet how backwards in other ways over the past 35 years.",
+       "comments": [
+        {
+         "id": 50878007,
+         "level": 3,
+         "user": "tonyedgecombe",
+         "time": 1797178061,
+         "time_ago": "an hour ago",
+         "content": "<p>I don’t know, my memory of OS X from that era is that it was very buggy.<p>The main issue I have now is the constant push towards their services.",
+         "comments": [
+          {
+           "id": 50878449,
+           "level": 4,
+           "user": "ChrisMarshallNY",
+           "time": 1797180222,
+           "time_ago": "11 minutes ago",
+           "content": "<p>It was, but the UI was a lot more comprehensive  and concise, than it is now.<p>One of the biggest issues, is that settings have become dispersed throughout the UI. I remember a post, here, some time ago, that was complaining about how UI has become &quot;Organization-driven.&quot; Basically where UI elements went, was dependent upon who was implementing them, as opposed to a unified UX design.<p>Looks like that&#x27;s exactly what&#x27;s happened to Apple.<p>Also, I think the backend for their services has become a richly productive bug farm. I dread having to go into the App Store backend (which I&#x27;m in, right now, as I&#x27;m preparing a release). Some of the bugs are absolutely terrible, and are the result of bad design; not just bad code (the worst kind of bugs). I&#x27;m tired of having my bug reports closed with &quot;works as designed,&quot; when the design is clearly bad.",
+           "comments": []
+          },
+          {
+           "id": 50878463,
+           "level": 4,
+           "user": "dj68k",
+           "time": 1797180282,
+           "time_ago": "10 minutes ago",
+           "content": "<p>From 10.3 to 10.6, it worked pretty well. The UI started getting iffy around 10.7 and it&#x27;s been ever-changing since. The new System Settings app is a UI disaster, window handling is buggy (I click a non-front window on another monitor and that becomes the active window, but it&#x27;s still covered by a window the system now considers behind it in all aspects but visually, making me click again), and multi-monitor support is so horribly broken on macOS these days I can&#x27;t allow my screens to sleep completely (Mac Studio M1 Max) because a quarter of the time one of the monitors doesn&#x27;t wake up at all, requiring me to unplug&#x2F;replug the USB-C cable from the computer. Those are examples that immediately come to mind. Multi-monitor support was revolutionary when it came out in 1987 with the Mac II. For all its amazingness, Apple Silicon chips have so many bugs and problems handling more than one screen. It&#x27;s unnecessarily infuriating.",
+           "comments": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 50877939,
+     "level": 1,
+     "user": "electriclove",
+     "time": 1797177755,
+     "time_ago": "an hour ago",
+     "content": "<p>They need DOGE (or whoever it was that fixed the federal retirement paperwork). Apple’s systems and software and processes are ridiculously bloated and broken.",
+     "comments": []
+    },
+    {
+     "id": 50877527,
+     "level": 1,
+     "user": "amluto",
+     "time": 1797175592,
+     "time_ago": "an hour ago",
+     "content": "<p>I don’t even think it has useful security properties. What’s the point of having so many obnoxious prompts on a device that is already trusted to reset the password?<p>(The worst is all the highly buggy password prompts to wipe an old device.)",
+     "comments": []
+    },
+    {
+     "id": 50876892,
+     "level": 1,
+     "user": "anonthrownaway",
+     "time": 1797172600,
+     "time_ago": "2 hours ago",
+     "content": "<p>&gt;Apple&#x27;s usability testing<p>I have came to doubt the existence of a UX function at Apple with OG Siri. With the latest apple intelligence fiascos, I am nearly certain...",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50878485,
+   "level": 0,
+   "user": "npilk",
+   "time": 1797180395,
+   "time_ago": "8 minutes ago",
+   "content": "<p>Recently I&#x27;ve gotten 2FA codes &#x2F; magic login links I didn&#x27;t request for Facebook and TikTok for Business. I thought they might be phishing, but on investigation they appeared to be real. So someone is potentially mass-requesting 2FA codes from these companies.<p>I wonder if something similar is happening to Apple here, and it&#x27;s effectively a DDOS?<p>I can&#x27;t figure out what someone gains from requesting a 2FA code to my email unless they have also hacked my email already. Seems like the main possibilities would be a DDOS or trying to figure out if I have an account (if the flow is misconfigured to reveal that information).",
+   "comments": []
+  },
+  {
+   "id": 50877575,
+   "level": 0,
+   "user": "weird-eye-issue",
+   "time": 1797175798,
+   "time_ago": "an hour ago",
+   "content": "<p>Somebody stole one of my old unused Apple accounts a month or two ago. First I got an email they changed the password reset questions and the password. At that point I couldn&#x27;t do anything to get the account back. Then a couple weeks later I got an email that they changed the email on the account too. The password reset questions were in Chinese and apparently this is a common thing that&#x27;s been going on for a long time",
+   "comments": [
+    {
+     "id": 50877809,
+     "level": 1,
+     "user": "criddell",
+     "time": 1797177076,
+     "time_ago": "an hour ago",
+     "content": "<p>Do you have any idea how they were able to steal it?",
+     "comments": [
+      {
+       "id": 50878157,
+       "level": 2,
+       "user": "weird-eye-issue",
+       "time": 1797178753,
+       "time_ago": "35 minutes ago",
+       "content": "<p>It was a very old account I think I literally never used and was before I used a password manager so it was probably super weak. That email is associated with dozens of hacks (several being Bitcoin related dating back to 2010ish) over the year so I get tons of attacks on it. So could have been a reused password that was hacked and cracked<p>Edit: just to clarify this definitely was largely my fault due to the likely insecure password but in cases like this even companies like Duolingo and Craigslist have basic functionality where if you haven&#x27;t logged in for a long time it does a email verification step which is frankly shocking that Apple doesn&#x27;t have",
+       "comments": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 50877333,
+   "level": 0,
+   "user": "newswangerd",
+   "time": 1797174731,
+   "time_ago": "2 hours ago",
+   "content": "<p>I was having trouble with this on appstoreconnect last week. Their page kept returning a 500 with a temporarily unavailable error. Frustratingly, instead of telling me in the UI that their service was down, the web page told me that my password was wrong.<p>After their services came back online I couldn&#x27;t log in because my account had been locked, presumably for making too many requests on their busted login screen. The reset account page wouldn&#x27;t work. Fortunately, Safari saved a passkey (which I never authorized!!) that allowed me to login from Safari and figure out how to remove the lock from there so I could login with my password again.<p>This whole experience was such a WTF moment for me. People&#x27;s entire lives (and in the case of developers, entire incomes) are locked behind Apple auth. How can they let it break like this?",
+   "comments": [
+    {
+     "id": 50877873,
+     "level": 1,
+     "user": "thebruce87m",
+     "time": 1797177426,
+     "time_ago": "an hour ago",
+     "content": "<p>&gt; How can they let it break like this?<p>Because there are no meaningful consequences to them. Not a single one.",
+     "comments": [
+      {
+       "id": 50877980,
+       "level": 2,
+       "user": "electriclove",
+       "time": 1797177946,
+       "time_ago": "an hour ago",
+       "content": "<p>They need real competition to push them to get better. EU fining them is not going to work",
+       "comments": []
+      }
+     ]
+    },
+    {
+     "id": 50877538,
+     "level": 1,
+     "user": "threatripper",
+     "time": 1797175657,
+     "time_ago": "an hour ago",
+     "content": "<p>It seems like an unwritten rule at Apple that error messages are forbidden and if you still want to show one, it must be unrelated to the actual problem, generic and reveal no useful information that could guide the user to a solution.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50877664,
+   "level": 0,
+   "user": "randerson",
+   "time": 1797176306,
+   "time_ago": "an hour ago",
+   "content": "<p>I encountered the 503 a couple days ago as part of the Unlock Account flow. My account is always getting locked. Each time I access iCloud from the web I have to go through a lengthy unlock process. I guess due to constant attempts from bots at guessing my password. I often can&#x27;t go 24 hours without it being locked. I&#x27;m confident that there are no old devices with old credentials stored. Does anyone else have this problem on such a regular basis?",
+   "comments": [
+    {
+     "id": 50877971,
+     "level": 1,
+     "user": "mashlol",
+     "time": 1797177901,
+     "time_ago": "an hour ago",
+     "content": "<p>Yes mine as well. From what I read online there is no recourse other than to change the email of the Apple account and pray nobody tries to guess the password of the new email. Quite infuriating.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50876879,
+   "level": 0,
+   "user": "borschtplease",
+   "time": 1797172516,
+   "time_ago": "2 hours ago",
+   "content": "<p>Same for me. idmsa.apple.com host 503 since september. Passkey login doesn’t work. Written to feedback assistant with logs and no reply",
+   "comments": [
+    {
+     "id": 50877415,
+     "level": 1,
+     "user": "otherjason",
+     "time": 1797175080,
+     "time_ago": "2 hours ago",
+     "content": "<p>This. I tried to use it about a month ago and had the same 503 response. I suspect this has been a long-term outage.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50876606,
+   "level": 0,
+   "user": "magus-stoopr",
+   "time": 1797171107,
+   "time_ago": "3 hours ago",
+   "content": "<p>death of passwords was regressive",
+   "comments": [
+    {
+     "id": 50876835,
+     "level": 1,
+     "user": "marcosdumay",
+     "time": 1797172288,
+     "time_ago": "2 hours ago",
+     "content": "<p>To the surprise of nobody.<p>If it improved <i>your</i> life, Apple and Google wouldn&#x27;t be pushing it.",
+     "comments": [
+      {
+       "id": 50876908,
+       "level": 2,
+       "user": "blfr",
+       "time": 1797172696,
+       "time_ago": "2 hours ago",
+       "content": "<p>This is glib and false. Google has pushed plenty of stuff that did significantly improve my life: google apps&#x2F;suite&#x2F;workspace over outlook, web as a platform + made their software available on Linux, and hardware&#x2F;yubi keys.",
+       "comments": [
+        {
+         "id": 50877244,
+         "level": 3,
+         "user": "greggoB",
+         "time": 1797174295,
+         "time_ago": "2 hours ago",
+         "content": "<p>Being glib and false are not mutually inclusive. Google has also pushed a lot of things like its own web standard, attestation and play integrity, not to mention an entire ad-driven ecosystem that have likely <i>not</i> improved your life, significantly or otherwise.",
+         "comments": []
+        },
+        {
+         "id": 50876993,
+         "level": 3,
+         "user": "entropie",
+         "time": 1797173187,
+         "time_ago": "2 hours ago",
+         "content": "<p>Its true.<p>They pushed on of the best RSS readers back then that made my life much easier. It was a joy to use and I still... wait.",
+         "comments": [
+          {
+           "id": 50877935,
+           "level": 4,
+           "user": "waz0wski",
+           "time": 1797177728,
+           "time_ago": "an hour ago",
+           "content": "<p>Like everything else in tech, run your own instead of relying on some megacorp<p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;tt-rss&#x2F;tt-rss\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;tt-rss&#x2F;tt-rss</a><p>Self-hosting is even easier these days with LLM&#x2F;agent assistance - and you can run your own LLM too",
+           "comments": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 50878504,
+   "level": 0,
+   "user": "skeptic_ai",
+   "time": 1797180452,
+   "time_ago": "7 minutes ago",
+   "content": "<p>Not the same but, I got a new iphone and after a few days they logged me out. Then I logged in again with passcode , and one our after phone bricked. Old phone also logged me out. Apple support and Apple Store was useless and devices still bricked and lost access to my account even tho I had passkey.",
+   "comments": []
+  },
+  {
+   "id": 50876775,
+   "level": 0,
+   "user": "ValleZ",
+   "time": 1797171958,
+   "time_ago": "2 hours ago",
+   "content": "<p>The web service is down, but the functionality works fine on an iPhone.",
+   "comments": []
+  },
+  {
+   "id": 50877403,
+   "level": 0,
+   "user": "philip1209",
+   "time": 1797175039,
+   "time_ago": "2 hours ago",
+   "content": "<p>I was planning to set up hardware tokens on my Apple account this week. Good idea or no?",
+   "comments": [
+    {
+     "id": 50878037,
+     "level": 1,
+     "user": "throwawayffffas",
+     "time": 1797178197,
+     "time_ago": "an hour ago",
+     "content": "<p>Okay idea, as long as you don&#x27;t lose them.",
+     "comments": [
+      {
+       "id": 50878091,
+       "level": 2,
+       "user": "traceroute66",
+       "time": 1797178444,
+       "time_ago": "41 minutes ago",
+       "content": "<p>&gt; Okay idea, as long as you don&#x27;t lose them.<p>Apple allow (IIRC) up to three hardware tokens per account.<p>If you manage to loose three hardware tokens simultaneously, then quite honestly you&#x27;ve probably got bigger things to worry about.<p>Buy three. Set them all up.  Store minimum one of them off-site preferably a reasonable geographic distance away.<p>Also take the time to make sure all your personal identifying information on Apple is correct, truthful and up-to-date. Because if you do manage to loose all three tokens, that&#x27;s what you will be relying on for recovery.",
+       "comments": [
+        {
+         "id": 50878167,
+         "level": 3,
+         "user": "throwawayffffas",
+         "time": 1797178818,
+         "time_ago": "34 minutes ago",
+         "content": "<p>You are discounting the chance where you only find out that your backups are lost&#x2F;damaged after you lose the primary. Or just in another country.<p>&gt; Also take the time to make sure all your personal identifying information on Apple is correct, truthful and up-to-date. Because if you do manage to loose all three tokens, that&#x27;s what you will be relying on for recovery.<p>I would much prefer a password.",
+         "comments": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 50878546,
+   "level": 0,
+   "user": "metaphoric",
+   "time": 1797180627,
+   "time_ago": "4 minutes ago",
+   "content": "<p>I think vibe-coding is okay, but what they are doing is making their own spaghetti be more tangled; in a scale.",
+   "comments": []
+  },
+  {
+   "id": 50876784,
+   "level": 0,
+   "user": "crossroadsguy",
+   "time": 1797171989,
+   "time_ago": "2 hours ago",
+   "content": "<p>Well Apple system&#x27;s unstable and shoddily done even without any attack or outage. No, really it is. The thing is the only other choice is Google which is as bad (if not more) in other ways, so I pick one evil over other. (And no, as awesome and noble Graphene etc are it just doesn&#x27;t work for me because almost all my financial&#x2F;bank apps don&#x27;t work on it and I am sadly not the crypto-maxxer kind of person, in fact quite the opposite).<p>On mac the Settings app routinely gets stuck if you are scrolling around the folder&#x2F;disk permissions, toggles stop working, work with delay, you name it and it&#x27;s there. Make that &quot;routinely&quot; to almost 100% occurrence rate. Try reaching out to Apple about it. Yeah do that.",
+   "comments": [
+    {
+     "id": 50876937,
+     "level": 1,
+     "user": "chorsestudios",
+     "time": 1797172902,
+     "time_ago": "2 hours ago",
+     "content": "<p>Is this the first time it has ever gone down? If so, I wouldn&#x27;t categorize that as unstable. Yes, the Mac Settings app has been disappointing lately but these are separate issues.",
+     "comments": []
+    },
+    {
+     "id": 50877936,
+     "level": 1,
+     "user": "icantevenhold",
+     "time": 1797177733,
+     "time_ago": "an hour ago",
+     "content": "<p>So it’s a flawed system but it’s still the best around?",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50877653,
+   "level": 0,
+   "user": "minraws",
+   "time": 1797176239,
+   "time_ago": "an hour ago",
+   "content": "<p>Honestly Apple&#x27;s signin logic is the worst, the entire idea of needing an Apple device as the first login choice is weird, well Google does something similar but atleast Google tells you which device its sending it to I have 3 mac devices and it somehow is never on the correct device. Honestly F Apple.",
+   "comments": [
+    {
+     "id": 50878104,
+     "level": 1,
+     "user": "throwawayffffas",
+     "time": 1797178502,
+     "time_ago": "40 minutes ago",
+     "content": "<p>&gt; the entire idea of needing an Apple device as the first login choice is weird.<p>It&#x27;s not weird, it&#x27;s user hostile. You know what&#x27;s super fun? Not only having multiple devices, but having them in different locations.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50878438,
+   "level": 0,
+   "user": "xyst",
+   "time": 1797180172,
+   "time_ago": "12 minutes ago",
+   "content": "<p>And in the days after Xmas, iCloud device activation will probably go down in one form or another.<p>These companies have the ability to fix it, but they would rather throw their money at share buyback schemes to maximize shareholder value.",
+   "comments": []
+  },
+  {
+   "id": 50877111,
+   "level": 0,
+   "user": "jansan",
+   "time": 1797173660,
+   "time_ago": "2 hours ago",
+   "content": "<p>Hitting the frontpage of Hackernews does wonders, as we saw with the GitHub sponsoring debacle that was ignored for two years and then resolved in hours.<p>Maybe we need a ShameHN category.",
+   "comments": [
+    {
+     "id": 50877392,
+     "level": 1,
+     "user": "mxuribe",
+     "time": 1797174998,
+     "time_ago": "2 hours ago",
+     "content": "<p>I think we need something like that for more in life beyond awful tech giants. Of course, shaming sometimes isn&#x27;t enough. Then again, maybe I just woke up grumpy at the world today.",
+     "comments": []
+    }
+   ]
+  },
+  {
+   "id": 50876620,
+   "level": 0,
+   "user": "bassie123",
+   "time": 1797171159,
+   "time_ago": "3 hours ago",
+   "content": "<p>Im EU, for me it loaded perfectly fine?<p>When I fill out the captcha and click continue:<p>app.js:530  POST <a href=\"https:&#x2F;&#x2F;iforgot.apple.com&#x2F;password&#x2F;verify&#x2F;appleid\" rel=\"nofollow\">https:&#x2F;&#x2F;iforgot.apple.com&#x2F;password&#x2F;verify&#x2F;appleid</a> 400 (Bad Request)\napp.js:530  GET <a href=\"https:&#x2F;&#x2F;iforgot.apple.com&#x2F;captcha?captchaType=IMAGE\" rel=\"nofollow\">https:&#x2F;&#x2F;iforgot.apple.com&#x2F;captcha?captchaType=IMAGE</a> 401 (Unauthorized)",
+   "comments": []
+  },
+  {
+   "id": 50876330,
+   "level": 0,
+   "user": "zigjack",
+   "time": 1797169709,
+   "time_ago": "3 hours ago",
+   "content": "<p>Worse than a normal outage, everyone hitting it assumes they forgot their own password",
+   "comments": []
+  },
+  {
+   "id": 50876576,
+   "level": 0,
+   "user": "sooraj_sj",
+   "time": 1797170929,
+   "time_ago": "3 hours ago",
+   "content": "<p>when this started and how many experiencfe dthis ? i havent sen any at my end",
+   "comments": [
+    {
+     "id": 50877942,
+     "level": 1,
+     "user": "helloey",
+     "time": 1797177768,
+     "time_ago": "an hour ago",
+     "content": "<p>Like borschtplease reported above, I&#x27;ve also seen this since late september when using a desktop browser.",
+     "comments": []
+    }
+   ]
+  }
+ ],
+ "comments_count": 94
+}

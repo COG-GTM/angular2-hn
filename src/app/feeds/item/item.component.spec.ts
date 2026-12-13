@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 
 import { ItemComponent } from './item.component';
-import { PipesModule } from '../../shared/pipes/pipes.module';
 import { SettingsService } from '../../shared/services/settings.service';
 import { Story } from '../../shared/models/story';
 
@@ -33,7 +32,7 @@ describe('ItemComponent', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-    imports: [RouterModule.forRoot([], {}), PipesModule, ItemComponent],
+    imports: [RouterModule.forRoot([], {}), ItemComponent],
     providers: [SettingsService],
 });
   });

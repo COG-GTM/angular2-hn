@@ -1,29 +1,37 @@
-<app-loader *ngIf="!user && !errorMessage"></app-loader>
-<app-error-message [message]="errorMessage" *ngIf="!user && errorMessage !== ''"></app-error-message>
+@if (!user && !errorMessage) {
+  <app-loader></app-loader>
+}
+@if (!user && errorMessage !== '') {
+  <app-error-message [message]="errorMessage"></app-error-message>
+}
 
-<div *ngIf="user" class="profile">
-  <div class="mobile item-header">
-    <p class="title-block">
-      <span class="back-button" (click)="goBack()"></span>
-      Contributor profile: {{ user.id }}
-    </p>
-  </div>
-  <span class="eyebrow">Contributor profile</span>
-  <div class="main-details">
-    <h1 class="name">{{ user.id }}</h1>
-    <div class="stats">
-      <div class="stat">
-        <span class="label">Karma</span>
-        <span class="right">{{ user.karma }} points</span>
-      </div>
-      <div class="stat">
-        <span class="label">Member since</span>
-        <p class="age">Created {{ user.created }}</p>
+@if (user) {
+  <div class="profile">
+    <div class="mobile item-header">
+      <p class="title-block">
+        <span class="back-button" (click)="goBack()"></span>
+        Contributor profile: {{ user.id }}
+      </p>
+    </div>
+    <span class="eyebrow">Contributor profile</span>
+    <div class="main-details">
+      <h1 class="name">{{ user.id }}</h1>
+      <div class="stats">
+        <div class="stat">
+          <span class="label">Karma</span>
+          <span class="right">{{ user.karma }} points</span>
+        </div>
+        <div class="stat">
+          <span class="label">Member since</span>
+          <p class="age">Created {{ user.created }}</p>
+        </div>
       </div>
     </div>
+    @if (user.about) {
+      <div class="other-details">
+        <h2>About</h2>
+        <p [innerHTML]="user.about"></p>
+      </div>
+    }
   </div>
-  <div class="other-details" *ngIf="user.about">
-    <h2>About</h2>
-    <p [innerHTML]="user.about"></p>
-  </div>
-</div>
+}

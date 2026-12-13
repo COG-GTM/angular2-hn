@@ -1,37 +1,53 @@
 $skull-size: 200px;
 
 // -------------------------------------------------------------------------------------------
-// Theme Engine
+// Theme Engine: each theme maps the S&P Global tokens onto semantic --app-* properties
 // -------------------------------------------------------------------------------------------
 
-// Day theme colors
-$theme-day-body-background-color: #fff;
-$theme-day-wrapper-background-color: #f5f5f5;
-$theme-day-wrapper-mobile-background-color: #fff;
-$theme-day-text-color: #000;
-$theme-day-subtext-color: #696969;
-$theme-day-secondary-color: #b92b27;
-$theme-day-header-background-color: $theme-day-secondary-color;
-$theme-day-logo-inner: #fff;
+// S&P Global (light) theme
+$theme-day: (
+  page: #fff,
+  header: #fff,
+  band: var(--sp-band),
+  surface: var(--sp-surface),
+  text: var(--sp-text),
+  heading: var(--sp-black),
+  strong: var(--sp-text-strong),
+  muted: #6F6F6F,
+  accent: var(--sp-red),
+  line: var(--sp-line),
+  tint: var(--sp-tint),
+  footer: var(--sp-black),
+);
 
-// Day theme extras
-$theme-day-border: 2px solid #b92b27;
+// Night theme
+$theme-night: (
+  page: #1E1E1E,
+  header: #141414,
+  band: #262626,
+  surface: #262626,
+  text: rgba(255, 255, 255, 0.78),
+  heading: #fff,
+  strong: rgba(255, 255, 255, 0.9),
+  muted: #A3A3A3,
+  accent: #FF4D6A,
+  line: #3A3A3A,
+  tint: #23343A,
+  footer: #000,
+);
 
-// Night theme colors
-$theme-night-body-background-color: #37474F;
-$theme-night-wrapper-background-color: #263238;
-$theme-night-wrapper-mobile-background-color: $theme-night-wrapper-background-color;
-$theme-night-text-color: rgba(255, 255, 255, 0.7);
-$theme-night-subtext-color: #999;
-$theme-night-secondary-color: #00c0ff;
-$theme-night-header-background-color: #263238;
-$theme-night-logo-inner: $theme-night-header-background-color;
-
-// Night theme extras
-$theme-night-border: 2px solid #00c0ff;
-
-// Black theme colors
-$theme-amoledblack-body-background-color: #000;
-$theme-amoledblack-text-color: rgba(255, 255, 255, 0.75);
-$theme-amoledblack-subtext-color: rgba(255, 255, 255, 0.5);
-$theme-amoledblack-secondary-color: rgba(255, 255, 255, 0.6);
+// Black (AMOLED) theme
+$theme-amoledblack: (
+  page: #000,
+  header: #000,
+  band: #0D0D0D,
+  surface: #0D0D0D,
+  text: rgba(255, 255, 255, 0.75),
+  heading: #fff,
+  strong: rgba(255, 255, 255, 0.85),
+  muted: rgba(255, 255, 255, 0.5),
+  accent: #FF4D6A,
+  line: #262626,
+  tint: #101C20,
+  footer: #000,
+);

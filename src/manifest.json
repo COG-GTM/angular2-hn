@@ -1,6 +1,6 @@
 {
-    "name": "Angular 2 HN",
-    "short_name": "Angular 2 HN",
+    "name": "S&P Global Research & Insights",
+    "short_name": "S&P Research",
     "icons": [{
             "src": "assets/icons/android-chrome-144x144.png",
             "sizes": "144x144",
@@ -22,7 +22,7 @@
             "type": "image\/png"
         }
     ],
-    "theme_color": "#b92b27",
+    "theme_color": "#D6002A",
     "background_color": "#ffffff",
     "display": "standalone",
     "orientation": "portrait",

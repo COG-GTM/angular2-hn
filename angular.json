@@ -118,7 +118,6 @@
       }
     }
   },
-  "defaultProject": "angular-hnpwa",
   "cli": {
     "packageManager": "yarn"
   }

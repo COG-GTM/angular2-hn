@@ -6,7 +6,7 @@ describe('ErrorMessageComponent', () => {
   let fixture: ComponentFixture<ErrorMessageComponent>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ declarations: [ErrorMessageComponent] });
+    TestBed.configureTestingModule({ imports: [ErrorMessageComponent] });
     fixture = TestBed.createComponent(ErrorMessageComponent);
   });
 

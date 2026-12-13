@@ -1,20 +1,22 @@
 <div id="popup1" class="overlay">
     <div class="popup">
+        <span class="eyebrow">Research &amp; Insights</span>
         <h1>Settings</h1>
-        <hr>
         <span class="close" (click)="closeSettings()">&times;</span>
         <div class="content">
             <div class="control-section">
-                <h2>Links</h2>
+                <h2>Article links</h2>
+                <label>
                 <input 
                     type="checkbox" 
                     [checked]="settings.openLinkInNewTab" 
                     (change)="toggleOpenLinksInNewTab()" />
-                    Open links in a new tab
+                    Open research articles in a new tab
+                </label>
             </div>
             <div class="theme-controls">
                 <div class="control-section">
-                    <h2>Select a theme</h2>
+                    <h2>Theme</h2>
                     <div>
                         <label>
                         <input #default 
@@ -23,7 +25,7 @@
                             value="default" 
                             [checked]="settings.theme === default.value"
                             (click)="selectTheme(default.value)" />
-                            Default
+                            S&amp;P Global (light)
                         </label>
                     </div>
                     <div>
@@ -51,10 +53,10 @@
                     </div>
                 </div>
                 <div class="control-section">
-                    <h2>Change Font</h2>
+                    <h2>Reading preferences</h2>
                     <div>
                         <label>
-                        Font size:
+                        Headline size (px):
                         <input 
                             #titleFont 
                             min="1" 
@@ -66,7 +68,7 @@
                     </div>
                     <div>
                         <label>
-                        List spacing:
+                        List spacing (px):
                         <input 
                             #listSpacing 
                             min="0" 

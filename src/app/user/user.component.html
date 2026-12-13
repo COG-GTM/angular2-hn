@@ -5,15 +5,25 @@
   <div class="mobile item-header">
     <p class="title-block">
       <span class="back-button" (click)="goBack()"></span>
-      Profile: {{ user.id }}
+      Contributor profile: {{ user.id }}
     </p>
   </div>
+  <span class="eyebrow">Contributor profile</span>
   <div class="main-details">
-    <span class="name">{{ user.id }}</span>
-    <span class="right">{{ user.karma }} ★</span>
-    <p class="age">Created {{ user.created }}</p>
+    <h1 class="name">{{ user.id }}</h1>
+    <div class="stats">
+      <div class="stat">
+        <span class="label">Karma</span>
+        <span class="right">{{ user.karma }} points</span>
+      </div>
+      <div class="stat">
+        <span class="label">Member since</span>
+        <p class="age">Created {{ user.created }}</p>
+      </div>
+    </div>
   </div>
   <div class="other-details" *ngIf="user.about">
+    <h2>About</h2>
     <p [innerHTML]="user.about"></p>
   </div>
 </div>

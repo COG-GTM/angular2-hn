@@ -1,25 +1,38 @@
 <header>
     <div id="header">
-      <a class="home-link" routerLink="/news/1" routerLinkActive="active" (click)="scrollTop()">
-        <div class="logo-inner"></div>
-        <img class="logo" src="assets/images/logo.svg" alt="Logo">
-      </a>
-      <div class="header-text">
-        <div class="left">
-          <span class="header-nav">
-            <a routerLink="/newest/1" routerLinkActive="active" (click)="scrollTop()">new</a>
-              |
-            <a routerLink="/show/1" routerLinkActive="active" (click)="scrollTop()">show</a>
-              |
-            <a routerLink="/ask/1" routerLinkActive="active" (click)="scrollTop()">ask</a>
-              |
-            <a routerLink="/jobs/1" routerLinkActive="active" (click)="scrollTop()">jobs</a>
-          </span>
+      <div class="row-top container">
+        <a class="home-link" routerLink="/news/1" (click)="scrollTop()">
+          <img class="logo" src="assets/sp-global-logo.png" alt="S&P Global">
+        </a>
+        <span class="explore">
+          <span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Explore S&amp;P Global
+        </span>
+        <div class="info">
+          <span class="utility"><span class="icon" aria-hidden="true">&#9906;</span> Search</span>
+          <span class="utility"><span class="icon" aria-hidden="true">&#127760;&#xFE0E;</span> EN</span>
+          <span class="utility">Support</span>
+          <img class="settings" src="assets/images/cog.svg" alt="Settings" title="Reading preferences" (click)="toggleSettings()">
         </div>
       </div>
-      <div class="info">
-        <img class="settings" src="assets/images/cog.svg" alt="Settings" (click)="toggleSettings()">
+      <div class="row-band">
+        <div class="container band-inner">
+          <span class="band-item">Find Products <span aria-hidden="true">&#9662;</span></span>
+          <span class="band-item">Research &amp; Insights <span aria-hidden="true">&#9662;</span></span>
+          <span class="band-item">Who We Are <span aria-hidden="true">&#9662;</span></span>
+          <a class="contact" href="https://www.spglobal.com/en/contact-us" target="_blank" rel="noopener">Contact Us</a>
+        </div>
       </div>
+      <nav class="sections container" aria-label="Research & Insights sections">
+        <span class="eyebrow">Research &amp; Insights</span>
+        <span class="header-nav">
+          <a routerLink="/news/1" routerLinkActive="active" (click)="scrollTop()">Featured</a>
+          <a routerLink="/newest/1" routerLinkActive="active" (click)="scrollTop()">Daily Update</a>
+          <a routerLink="/show/1" routerLinkActive="active" (click)="scrollTop()">Special Reports</a>
+          <a routerLink="/ask/1" routerLinkActive="active" (click)="scrollTop()">Leaders</a>
+          <a routerLink="/jobs/1" routerLinkActive="active" (click)="scrollTop()">Careers</a>
+        </span>
+      </nav>
     </div>
     <app-settings *ngIf="settings.showSettings"></app-settings>
   </header>

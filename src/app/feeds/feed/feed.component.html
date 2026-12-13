@@ -1,12 +1,32 @@
 <div class="main-content">
+  <div class="section-head" [ngSwitch]="feedType">
+    <span class="eyebrow">Research &amp; Insights</span>
+    <ng-container *ngSwitchCase="'news'">
+      <h1>Featured</h1>
+      <p class="lede">The stories our readers are following most closely right now.</p>
+    </ng-container>
+    <ng-container *ngSwitchCase="'newest'">
+      <h1>S&amp;P Global Daily Update</h1>
+      <p class="lede">The latest stories, newest first.</p>
+    </ng-container>
+    <ng-container *ngSwitchCase="'show'">
+      <h1>Special Reports</h1>
+      <p class="lede">Projects and products presented by the people who built them.</p>
+    </ng-container>
+    <ng-container *ngSwitchCase="'ask'">
+      <h1>Leaders</h1>
+      <p class="lede">Questions put to the community, with answers from practitioners.</p>
+    </ng-container>
+    <ng-container *ngSwitchCase="'jobs'">
+      <h1>Careers</h1>
+      <p class="lede">Open roles at startups funded by Y Combinator.</p>
+    </ng-container>
+  </div>
+
   <app-loader *ngIf="!items && !errorMessage"></app-loader>
   <app-error-message [message]="errorMessage" *ngIf="!items && errorMessage !==''"></app-error-message>
 
   <div *ngIf="items">
-    <p class="job-header" *ngIf="feedType === 'jobs'">
-      These are jobs at startups that were funded by Y Combinator.
-      You can also get a job at a YC startup through <a href="https://triplebyte.com/?ref=yc_jobs">Triplebyte</a>.
-    </p>
     <ol *ngIf="feedType !== 'new'" [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
       <li *ngFor="let item of items" class="post">
         <item class="item-block" [item]="item"></item>
@@ -14,10 +34,10 @@
     </ol>
     <div class="nav">
       <a *ngIf="listStart !== 1" [routerLink]="['/' + feedType, pageNum - 1]" routerLinkActive="active" class="prev">
-        ‹ Prev
+        ‹ Previous
       </a>
       <a *ngIf="items.length === 30" [routerLink]="['/' + feedType, pageNum + 1]" routerLinkActive="active" class="more">
-        More ›
+        More research ›
       </a>
     </div>
   </div>

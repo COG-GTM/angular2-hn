@@ -1,46 +1,48 @@
 @import "../shared/scss/media";
 @import "../shared/scss/theme_variables";
 
-:host >>> pre {
+:host ::ng-deep pre {
   white-space: pre-wrap;
 }
 
 .profile {
-  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 60vh;
+  box-sizing: border-box;
+  padding: 32px;
+  font-family: var(--sp-font);
+
+  @media #{$mobile-only} {
+    padding: 16px;
+  }
 }
 
 @media #{$mobile-only} {
-  .profile {
-    padding: 110px 15px 0 15px;
-  }
   .title-block {
-    font-size: 15px;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
-    margin: 0 75px;
+    margin: 0 40px;
+    font-weight: 700;
   }
+
   .back-button {
     position: absolute;
-    top: 52%;
+    top: 50%;
     width: 0.6rem;
     height: 0.6rem;
     background: transparent;
-    box-shadow: 0 0 0 lightgray;
-    transition: all 200ms ease;
-    left: 4%;
+    left: 4px;
     transform: translate3d(0, -50%, 0) rotate(-135deg);
   }
+
   .item-header {
-    padding-bottom: 10px;
-    background-color: #fff;
-    padding: 10px 0 10px 0;
-    position: fixed;
-    width: 100%;
-    left: 0;
-    top: 62px;
-    height: 20px;
+    position: relative;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--app-line);
+    margin-bottom: 16px;
   }
 }
 
@@ -50,40 +52,66 @@
   }
 }
 
+.eyebrow {
+  display: block;
+  color: var(--app-accent);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .main-details {
   .name {
-    font-weight: bold;
-    font-size: 32px;
-    letter-spacing: 2px;
-  }
-  .age {
-    font-weight: bold;
-    color: #696969;
-    padding-bottom: 0;
-  }
-  .right {
-    float: right;
-    font-weight: bold;
-    font-size: 32px;
-    letter-spacing: 2px;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--app-heading);
+    margin: 8px 0 24px;
+    word-break: break-word;
   }
 }
 
-@media #{$mobile-only} {
-  .main-details {
-    margin-top: 20px;
-    .name {
-      font-size: 18px;
-    }
-  }
+.stats {
+  display: flex;
+  flex-wrap: wrap;
 }
 
-@media #{$mobile-only} {
-  .main-details .right {
-    font-size: 18px;
+.stat {
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-left: 4px solid var(--sp-red);
+  padding: 16px 24px;
+  margin: 0 16px 16px 0;
+  min-width: 220px;
+
+  .label {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--app-muted);
+    margin-bottom: 6px;
+  }
+
+  .right, .age {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--app-heading);
+    margin: 0;
   }
 }
 
 .other-details {
   word-wrap: break-word;
+  max-width: 860px;
+  margin-top: 16px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--app-heading);
+    margin: 0 0 8px;
+  }
 }

@@ -1,7 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Subscription } from 'rxjs/Subscription';
 
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
 import { User } from '../shared/models/user';
@@ -14,21 +14,21 @@ import { ErrorMessageComponent } from '../shared/components/error-message/error-
     styleUrls: ['./user.component.scss'],
     imports: [LoaderComponent, ErrorMessageComponent]
 })
-export class UserComponent implements OnInit {
+export class UserComponent {
   private _hackerNewsAPIService = inject(HackerNewsAPIService);
   private route = inject(ActivatedRoute);
   private _location = inject(Location);
 
-  sub: Subscription;
-  user: User;
-  errorMessage = '';
+  readonly user = signal<User | undefined>(undefined);
+  readonly errorMessage = signal('');
 
-  ngOnInit() {
-    this.sub = this.route.params.subscribe(params => {
-      let userID = params['id'];
-      this._hackerNewsAPIService.fetchUser(userID).subscribe(data => {
-        this.user = data;
-      }, error => this.errorMessage = 'Could not load user ' + userID + '.');
+  constructor() {
+    this.route.params.pipe(takeUntilDestroyed()).subscribe(params => {
+      const userID = params['id'];
+      this._hackerNewsAPIService.fetchUser(userID).subscribe({
+        next: data => this.user.set(data),
+        error: () => this.errorMessage.set('Could not load user ' + userID + '.'),
+      });
     });
   }
 

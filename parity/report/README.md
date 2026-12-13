@@ -3,14 +3,15 @@
 Baseline: rebranded Angular 9 app served on http://localhost:4000 from a worktree at the `feat(brand)` commit.
 Upgraded: the working tree served on http://localhost:4200. All node-hnapi responses come from recorded fixtures in `parity/fixtures/api/` (`retries: 1`).
 
-Upgraded label for this run: :4200, same rebranded Angular 9 code (sanity check).
+Upgraded label for this run: Angular 21.
 
 ## Specs
 
-Baseline 42/42 passed, upgraded 42/42 passed.
+Baseline 43/43 passed, upgraded 43/43 passed.
 
 | Spec | Baseline | Upgraded |
 |---|---|---|
+| app shell renders the Featured heading without browser errors | passed | passed |
 | Research section Featured (/news/1) › lists every story with title and date — source meta | passed | passed |
 | Research section Featured (/news/1) › shows points, author and comment counts as published | passed | passed |
 | Research section S&P Global Daily Update (/newest/1) › lists every story with title and date — source meta | passed | passed |
@@ -58,16 +59,16 @@ Baseline 42/42 passed, upgraded 42/42 passed.
 
 | Page | Pixel diff | Side by side |
 |---|---|---|
-| `/news/1` | 0.00% | [news-1](side-by-side/news-1.png) |
-| `/news/2` | 0.00% | [news-2](side-by-side/news-2.png) |
-| `/newest/1` | 0.00% | [newest-1](side-by-side/newest-1.png) |
-| `/show/1` | 0.00% | [show-1](side-by-side/show-1.png) |
-| `/ask/1` | 0.00% | [ask-1](side-by-side/ask-1.png) |
-| `/jobs/1` | 0.00% | [jobs-1](side-by-side/jobs-1.png) |
+| `/news/1` | 0.01% | [news-1](side-by-side/news-1.png) |
+| `/news/2` | 0.01% | [news-2](side-by-side/news-2.png) |
+| `/newest/1` | 0.01% | [newest-1](side-by-side/newest-1.png) |
+| `/show/1` | 0.01% | [show-1](side-by-side/show-1.png) |
+| `/ask/1` | 0.01% | [ask-1](side-by-side/ask-1.png) |
+| `/jobs/1` | 0.01% | [jobs-1](side-by-side/jobs-1.png) |
 | `/item/50875702` | 0.00% | [item-link](side-by-side/item-link.png) |
 | `/item/50876719` | 0.00% | [item-ask](side-by-side/item-ask.png) |
-| `/item/50844617` | 0.00% | [item-job](side-by-side/item-job.png) |
-| `/user/sandebert` | 0.00% | [user](side-by-side/user.png) |
+| `/item/50844617` | 0.02% | [item-job](side-by-side/item-job.png) |
+| `/user/sandebert` | 0.02% | [user](side-by-side/user.png) |
 
 ## Commands
 

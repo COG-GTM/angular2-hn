@@ -6,8 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "ng test",
-    "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "cd parity && npx playwright test --project=upgraded",
+    "lint": "ng lint"
   },
   "private": true,
   "dependencies": {
@@ -28,13 +28,15 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^21.2.33",
+    "@angular-eslint/builder": "21.4.0",
     "@angular/cli": "^21.2.33",
     "@angular/compiler-cli": "^21.2.27",
     "@angular/language-service": "^21.2.27",
+    "@eslint/js": "^10.0.1",
     "@types/jasmine": "~3.6.0",
-    "@types/jasminewd2": "~2.0.3",
     "@types/node": "^20.11.0",
-    "codelyzer": "^6.0.0",
+    "angular-eslint": "21.4.0",
+    "eslint": "^10.3.0",
     "jasmine-core": "~3.8.0",
     "jasmine-spec-reporter": "~5.0.0",
     "karma": "~6.4.4",
@@ -42,10 +44,8 @@
     "karma-coverage-istanbul-reporter": "~3.0.2",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "^1.5.0",
-    "protractor": "~7.0.0",
-    "ts-node": "~7.0.0",
-    "tslint": "~6.1.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.59.2"
   },
   "prettier": {
     "trailingComma": "es5",

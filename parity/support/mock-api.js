@@ -8,7 +8,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'manifest.json')
 
 function fixturePath(url) {
   const u = new URL(url);
-  const name = (u.pathname + u.search).replace(/^\//, '').replace(/[/?=&]/g, '_') + '.json';
+  const name = (u.pathname + u.search).replace(/^\//, '').replace(/[^A-Za-z0-9_-]/g, '_') + '.json';
   return path.join(FIXTURES, name);
 }
 

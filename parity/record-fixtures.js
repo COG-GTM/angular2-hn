@@ -9,7 +9,7 @@ const FIREBASE = 'https://hacker-news.firebaseio.com/v0';
 const OUT = path.join(__dirname, 'fixtures', 'api');
 const FEEDS = [['news', 1], ['news', 2], ['newest', 1], ['show', 1], ['ask', 1], ['jobs', 1]];
 
-const fixtureName = (urlPath) => urlPath.replace(/^\//, '').replace(/[/?=&]/g, '_') + '.json';
+const fixtureName = (urlPath) => urlPath.replace(/^\//, '').replace(/[^A-Za-z0-9_-]/g, '_') + '.json';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getJson(url) {

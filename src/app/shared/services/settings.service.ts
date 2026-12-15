@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 
 import { Settings } from '../models/settings';
 
 @Injectable({
   providedIn: 'root'
 })
-export class SettingsService {
+export class SettingsService implements OnDestroy {
   settings: Settings = {
     showSettings : false,
     openLinkInNewTab: localStorage.getItem("openLinkInNewTab") ? JSON.parse(localStorage.getItem("openLinkInNewTab")) : false,
@@ -35,10 +35,12 @@ export class SettingsService {
     this.setTheme(theme);
   }
   
+  private onColorSchemeChange = (event: MediaQueryListEvent) => this.handleSystemPreferredColorSchemeChange(event);
+
   subscribeToSystemPreferredColorScheme() {
     this.darkColorSchemeMedia.addEventListener(
       'change',
-      this.handleSystemPreferredColorSchemeChange.bind(this)
+      this.onColorSchemeChange
     );
   }
 
@@ -59,7 +61,7 @@ export class SettingsService {
   unSubscribeToSystemPrefferedColorScheme() {
     this.darkColorSchemeMedia.removeEventListener(
       'change',
-      this.handleSystemPreferredColorSchemeChange.bind(this)
+      this.onColorSchemeChange
     );
   }
 

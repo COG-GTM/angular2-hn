@@ -10,7 +10,7 @@ export async function stubApi(page: Page) {
     const [kind, id] = url.pathname.split('/').filter(Boolean);
     const name = id ? `${kind}-${id}` : `${kind}-${url.searchParams.get('page') || 1}`;
     const file = path.join(FIXTURES, `${name}.json`);
-    if (!fs.existsSync(file)) {
+    if (!/^[\w-]+$/.test(name) || !fs.existsSync(file)) {
       return route.abort('failed');
     }
     await route.fulfill({ body: fs.readFileSync(file), contentType: 'application/json' });

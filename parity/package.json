@@ -6,7 +6,7 @@
     "report": "node compare.js"
   },
   "devDependencies": {
-    "@playwright/test": "~1.52.0",
+    "@playwright/test": "~1.56.1",
     "pixelmatch": "^5.3.0",
     "pngjs": "^7.0.0"
   }

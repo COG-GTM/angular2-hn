@@ -35,10 +35,12 @@ export class SettingsService implements OnDestroy {
     this.setTheme(theme);
   }
   
+  private onColorSchemeChange = (event: MediaQueryListEvent) => this.handleSystemPreferredColorSchemeChange(event);
+
   subscribeToSystemPreferredColorScheme() {
     this.darkColorSchemeMedia.addEventListener(
       'change',
-      this.handleSystemPreferredColorSchemeChange.bind(this)
+      this.onColorSchemeChange
     );
   }
 
@@ -59,7 +61,7 @@ export class SettingsService implements OnDestroy {
   unSubscribeToSystemPrefferedColorScheme() {
     this.darkColorSchemeMedia.removeEventListener(
       'change',
-      this.handleSystemPreferredColorSchemeChange.bind(this)
+      this.onColorSchemeChange
     );
   }
 

@@ -1,0 +1,13 @@
+{
+  "name": "angular2-hn-parity",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "report": "node compare.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "~1.52.0",
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0"
+  }
+}

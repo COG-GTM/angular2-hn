@@ -39,19 +39,25 @@ jobs:
 
       # Angular < 12 (webpack 4) needs the legacy OpenSSL provider and the
       # non-fetch source-map code path on Node 20. Dropped automatically once upgraded.
+      # GitHub blocks NODE_OPTIONS in $GITHUB_ENV, so it is passed per step below.
       - name: Configure legacy Angular toolchain
+        id: toolchain
         run: |
           major=$(node -p "require('@angular/core/package.json').version.split('.')[0]")
           if [ "$major" -lt 12 ]; then
-            echo "NODE_OPTIONS=--openssl-legacy-provider --no-experimental-fetch" >> "$GITHUB_ENV"
+            echo "node-options=--openssl-legacy-provider --no-experimental-fetch" >> "$GITHUB_OUTPUT"
           fi
 
       # master has pre-existing TSLint violations; report them without blocking.
       - name: Lint
         continue-on-error: true
+        env:
+          NODE_OPTIONS: ${{ steps.toolchain.outputs.node-options }}
         run: npm run lint
 
       - name: Test
+        env:
+          NODE_OPTIONS: ${{ steps.toolchain.outputs.node-options }}
         run: |
           if [ -n "$(find src -name '*.spec.ts' -print -quit)" ]; then
             npm test -- --watch=false --browsers=ChromeHeadless
@@ -60,6 +66,8 @@ jobs:
           fi
 
       - name: Build
+        env:
+          NODE_OPTIONS: ${{ steps.toolchain.outputs.node-options }}
         run: npm run build -- --configuration production
 
       - uses: actions/upload-artifact@v4

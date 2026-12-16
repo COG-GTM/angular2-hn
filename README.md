@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="/CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
-  <a href="https://travis-ci.org/housseindjirdeh/angular2-hn"><img alt="Build Status" src="https://travis-ci.org/housseindjirdeh/angular2-hn.svg?branch=master"></a>
+  <a href="https://github.com/COG-GTM/angular2-hn/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/COG-GTM/angular2-hn/actions/workflows/ci.yml/badge.svg?branch=master"></a>
 </p>
 
 ---

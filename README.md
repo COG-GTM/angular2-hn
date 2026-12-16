@@ -43,7 +43,7 @@
 
 ## Offline Support
 
-This app uses [Workbox](https://workboxjs.org/) to generate a service worker as part of the build step to load quickly and work offline.
+This app uses the [Angular service worker](https://angular.dev/ecosystem/service-workers) (`ngsw-config.json`) as part of the build step to load quickly and work offline.
 
 ## Manifest
 
@@ -73,16 +73,17 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
+Requires Node.js `^20.19.0 || ^22.12.0 || >=24` (see `.nvmrc`). Built with Angular 21 standalone components and the application builder.
 
  - Clone or download the repo
- - `npm install`
- - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
+ - `npm ci`
+ - `npm start` to run the dev server on http://localhost:4200
+ - `npm run build -- --configuration production` to build into `dist/angular-hnpwa/browser` (includes the Angular service worker)
+ - `npm test -- --watch=false` to run the Karma unit tests
 
-Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:
- - `npm build`
- - `npm run precache` to generate the service worker file
- - `npm run static-serve` to load the application along with the service worker asset using [live-server](https://github.com/tapio/live-server)
+Note: The service worker is only enabled in production builds. To test it locally, serve `dist/angular-hnpwa/browser` with any static server with an SPA fallback so deep links like `/news/1` resolve (e.g. `npx serve -s -l 4200 dist/angular-hnpwa/browser`).
+
+The `parity/` folder contains a Playwright suite (`npm run parity`) covering feeds, items/comments, users, settings and the PWA shell. See `parity/README.md`.
 
 ## Contributors
 

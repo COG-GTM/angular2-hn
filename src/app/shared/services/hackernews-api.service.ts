@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
-import fetch from 'unfetch';
+import { Observable } from 'rxjs';
 import {map } from 'rxjs/operators';
 
 import { Story } from '../models/story';
@@ -8,7 +7,7 @@ import { User } from '../models/user';
 import { PollResult } from '../models/poll-result';
 
 // wrap fetch in observable so we can keep it chill
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class HackerNewsAPIService {
   baseUrl: string;
 

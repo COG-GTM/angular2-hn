@@ -14,7 +14,7 @@ describe('HackerNewsAPIService', () => {
   it('fetches a feed page with native fetch', done => {
     fetchSpy.and.returnValue(respond([{ id: 1, title: 'Hello' }]));
     service.fetchFeed('news', 2).subscribe(items => {
-      expect(fetchSpy).toHaveBeenCalledWith('https://node-hnapi.herokuapp.com/news?page=2', undefined);
+      expect(fetchSpy).toHaveBeenCalledWith('https://node-hnapi.herokuapp.com/news?page=2', jasmine.objectContaining({ signal: jasmine.any(AbortSignal) }));
       expect(items[0].title).toBe('Hello');
       done();
     });
@@ -23,10 +23,17 @@ describe('HackerNewsAPIService', () => {
   it('fetches a user', done => {
     fetchSpy.and.returnValue(respond({ id: 'pg', karma: 1 }));
     service.fetchUser('pg').subscribe(user => {
-      expect(fetchSpy).toHaveBeenCalledWith('https://node-hnapi.herokuapp.com/user/pg', undefined);
+      expect(fetchSpy).toHaveBeenCalledWith('https://node-hnapi.herokuapp.com/user/pg', jasmine.objectContaining({ signal: jasmine.any(AbortSignal) }));
       expect(user.id).toBe('pg');
       done();
     });
+  });
+
+  it('aborts the request when unsubscribed', () => {
+    fetchSpy.and.returnValue(new Promise(() => {}));
+    service.fetchFeed('news', 1).subscribe().unsubscribe();
+    const signal: AbortSignal = fetchSpy.calls.mostRecent().args[1].signal;
+    expect(signal.aborted).toBeTrue();
   });
 
   it('reports network errors', done => {

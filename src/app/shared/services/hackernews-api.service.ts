@@ -48,22 +48,16 @@ export class HackerNewsAPIService {
   }
 }
 
-function lazyFetch<T>(url, options?) {
+function lazyFetch<T>(url, options?: RequestInit) {
   return new Observable<T>(fetchObserver => {
-    let cancelToken = false;
-    fetch(url, options)
-      .then(res => {
-        if (!cancelToken) {
-          return res.json()
-            .then(data => {
-              fetchObserver.next(data);
-              fetchObserver.complete();
-            });
-        }
-      }).catch(err => fetchObserver.error(err));
-    return () => {
-      cancelToken = true;
-    };
+    const controller = new AbortController();
+    fetch(url, { ...options, signal: controller.signal })
+      .then(res => res.json())
+      .then(data => {
+        fetchObserver.next(data);
+        fetchObserver.complete();
+      })
+      .catch(err => fetchObserver.error(err));
+    return () => controller.abort();
   });
 }
-

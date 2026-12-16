@@ -100,3 +100,13 @@ A million thanks to some awesome people :)
 * [Majid Hajian](https://github.com/mhadaily)
 * [Jeff Cross](https://github.com/jeffbcross)
 * [Minko Gechev](https://github.com/mgechev)
+
+## Deployment
+
+CI (`.github/workflows/ci.yml`) deploys Firebase Hosting on every push to `master` when a `FIREBASE_SERVICE_ACCOUNT` (or `FIREBASE_TOKEN`) secret is set. It runs `firebase deploy --only hosting`, so the deploy credential only needs the Firebase Hosting Admin role.
+
+Realtime Database rules (`database.rules.json`) are not deployed by CI. After a rules change is merged, a project owner releases them with:
+
+```bash
+firebase deploy --only database --project default
+```

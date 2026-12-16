@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-The app uses the Angular CLI with the esbuild-based `@angular/build:application` builder (Node 20.19+).
+The app uses the Angular CLI with the esbuild-based `@angular/build:application` builder. Use Node 24 (`nvm use`, see `.nvmrc`); Angular 21 also supports Node ^20.19 and ^22.12.
 
  - Clone or download the repo
  - `npm ci`

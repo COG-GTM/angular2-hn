@@ -1,51 +1,48 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnDestroy, signal } from '@angular/core';
 
 import { Settings } from '../models/settings';
 
 @Injectable({
   providedIn: 'root'
 })
-export class SettingsService {
-  settings: Settings = {
+export class SettingsService implements OnDestroy {
+  private readonly _settings = signal<Settings>({
     showSettings : false,
     openLinkInNewTab: localStorage.getItem("openLinkInNewTab") ? JSON.parse(localStorage.getItem("openLinkInNewTab")) : false,
     theme: 'default',
     titleFontSize: localStorage.getItem("titleFontSize") ? localStorage.getItem("titleFontSize") : '16',
     listSpacing: localStorage.getItem("listSpacing") ? localStorage.getItem("listSpacing") : '0',
-  };
+  });
+  readonly settings = this._settings.asReadonly();
 
   darkColorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  
+
   constructor() {
     this.subscribeToSystemPreferredColorScheme();
     this.initTheme();
   }
-  
+
   ngOnDestroy() {
     this.unSubscribeToSystemPrefferedColorScheme();
   }
 
   handleSystemPreferredColorSchemeChange(event: MediaQueryListEvent) {
-    let theme;
-    if (event.matches) {
-      theme = 'night';
-    } else {
-      theme = 'default';
-    }
-    this.setTheme(theme);
+    this.setTheme(event.matches ? 'night' : 'default');
   }
-  
+
+  private onColorSchemeChange = (event: MediaQueryListEvent) => this.handleSystemPreferredColorSchemeChange(event);
+
   subscribeToSystemPreferredColorScheme() {
     this.darkColorSchemeMedia.addEventListener(
       'change',
-      this.handleSystemPreferredColorSchemeChange.bind(this)
+      this.onColorSchemeChange
     );
   }
 
   initTheme() {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
-      this.settings.theme = savedTheme;
+      this._settings.update(s => ({ ...s, theme: savedTheme }));
     } else {
       this.darkColorSchemeMedia.dispatchEvent(
         new MediaQueryListEvent('change', {
@@ -59,31 +56,31 @@ export class SettingsService {
   unSubscribeToSystemPrefferedColorScheme() {
     this.darkColorSchemeMedia.removeEventListener(
       'change',
-      this.handleSystemPreferredColorSchemeChange.bind(this)
+      this.onColorSchemeChange
     );
   }
 
   toggleSettings() {
-    this.settings.showSettings = !this.settings.showSettings;
+    this._settings.update(s => ({ ...s, showSettings: !s.showSettings }));
   }
 
   toggleOpenLinksInNewTab() {
-    this.settings.openLinkInNewTab = !this.settings.openLinkInNewTab;
-    localStorage.setItem("openLinkInNewTab", JSON.stringify(this.settings.openLinkInNewTab));
+    this._settings.update(s => ({ ...s, openLinkInNewTab: !s.openLinkInNewTab }));
+    localStorage.setItem("openLinkInNewTab", JSON.stringify(this._settings().openLinkInNewTab));
   }
 
-  setTheme(theme) {
-    this.settings.theme = theme;
-    localStorage.setItem("theme", this.settings.theme);
+  setTheme(theme: string) {
+    this._settings.update(s => ({ ...s, theme }));
+    localStorage.setItem("theme", theme);
   }
 
-  setFont(fontSize){
-    this.settings.titleFontSize = fontSize;
-    localStorage.setItem("titleFontSize", this.settings.titleFontSize);
+  setFont(titleFontSize: string) {
+    this._settings.update(s => ({ ...s, titleFontSize }));
+    localStorage.setItem("titleFontSize", titleFontSize);
   }
 
-  setSpacing(listSpace){
-    this.settings.listSpacing = listSpace;
-    localStorage.setItem("listSpacing", this.settings.listSpacing);
+  setSpacing(listSpacing: string) {
+    this._settings.update(s => ({ ...s, listSpacing }));
+    localStorage.setItem("listSpacing", listSpacing);
   }
 }

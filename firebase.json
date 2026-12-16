@@ -3,7 +3,8 @@
     "rules": "database.rules.json"
   },
   "hosting": {
-    "public": "dist/angular-hnpwa",
+    "public": "dist/angular-hnpwa/browser",
+    "predeploy": ["node scripts/copy-licenses.js"],
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.map"],
     "rewrites": [
       {

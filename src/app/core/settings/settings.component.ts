@@ -1,22 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { SettingsService } from '../../shared/services/settings.service';
-import { Settings } from '../../shared/models/settings';
 
 @Component({
-  selector: 'app-settings',
-  templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.scss']
+    selector: 'app-settings',
+    templateUrl: './settings.component.html',
+    styleUrls: ['./settings.component.scss']
 })
-export class SettingsComponent implements OnInit {
-  settings: Settings;
+export class SettingsComponent {
+  private _settingsService = inject(SettingsService);
 
-  constructor(private _settingsService: SettingsService) {
-    this.settings = this._settingsService.settings;
-  }
-
-  ngOnInit() {
-  }
+  readonly settings = this._settingsService.settings;
 
   closeSettings() {
     this._settingsService.toggleSettings();
@@ -26,15 +20,15 @@ export class SettingsComponent implements OnInit {
     this._settingsService.toggleOpenLinksInNewTab();
   }
 
-  selectTheme(theme) {
+  selectTheme(theme: string) {
     this._settingsService.setTheme(theme);
   }
 
-  changeTitleFont(val){
+  changeTitleFont(val: string) {
     this._settingsService.setFont(val);
   }
 
-  changeSpacing(val){
+  changeSpacing(val: string) {
     this._settingsService.setSpacing(val);
   }
 }

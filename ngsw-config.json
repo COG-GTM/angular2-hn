@@ -11,7 +11,9 @@
           "/index.html",
           "/*.css",
           "/*.js",
-          "/manifest.webmanifest"
+          "/manifest.webmanifest",
+          "/assets/images/logo.svg",
+          "/assets/images/cog.svg"
         ]
       }
     }, {

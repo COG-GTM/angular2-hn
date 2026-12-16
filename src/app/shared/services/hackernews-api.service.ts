@@ -1,14 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
-import fetch from 'unfetch';
-import {map } from 'rxjs/operators';
+import { EMPTY, Observable, catchError, map, merge, of, scan, startWith, switchMap } from 'rxjs';
 
 import { Story } from '../models/story';
 import { User } from '../models/user';
 import { PollResult } from '../models/poll-result';
 
 // wrap fetch in observable so we can keep it chill
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class HackerNewsAPIService {
   baseUrl: string;
 
@@ -21,18 +19,23 @@ export class HackerNewsAPIService {
   }
 
   fetchItemContent(id: number): Observable<Story> {
-    return lazyFetch(`${this.baseUrl}/item/${id}`).pipe(map((story: Story) => {
-      if (story.type === 'poll') {
-        let numberOfPollOptions = story.poll.length;
-        story.poll_votes_count = 0;
-        for (let i = 1; i <= numberOfPollOptions; i++) {
-          this.fetchPollContent(story.id + i).subscribe(pollResults => {
-            story.poll[i - 1] = pollResults;
-            story.poll_votes_count += pollResults.points;
-          });
-        }
+    return lazyFetch<Story>(`${this.baseUrl}/item/${id}`).pipe(switchMap(story => {
+      if (story.type !== 'poll') {
+        return of(story);
       }
-      return story;
+      const initial: Story = { ...story, poll: [...story.poll], poll_votes_count: 0 };
+      const pollResults = story.poll.map((_, i) => this.fetchPollContent(story.id + i + 1).pipe(
+        map(pollResult => ({ i, pollResult })),
+        catchError(() => EMPTY),
+      ));
+      return merge(...pollResults).pipe(
+        scan((acc, { i, pollResult }) => {
+          const poll = [...acc.poll];
+          poll[i] = pollResult;
+          return { ...acc, poll, poll_votes_count: acc.poll_votes_count + pollResult.points };
+        }, initial),
+        startWith(initial),
+      );
     }));
   }
 
@@ -45,22 +48,16 @@ export class HackerNewsAPIService {
   }
 }
 
-function lazyFetch<T>(url, options?) {
+function lazyFetch<T>(url, options?: RequestInit) {
   return new Observable<T>(fetchObserver => {
-    let cancelToken = false;
-    fetch(url, options)
-      .then(res => {
-        if (!cancelToken) {
-          return res.json()
-            .then(data => {
-              fetchObserver.next(data);
-              fetchObserver.complete();
-            });
-        }
-      }).catch(err => fetchObserver.error(err));
-    return () => {
-      cancelToken = true;
-    };
+    const controller = new AbortController();
+    fetch(url, { ...options, signal: controller.signal })
+      .then(res => res.json())
+      .then(data => {
+        fetchObserver.next(data);
+        fetchObserver.complete();
+      })
+      .catch(err => fetchObserver.error(err));
+    return () => controller.abort();
   });
 }
-

@@ -4,6 +4,7 @@
   },
   "hosting": {
     "public": "dist/angular-hnpwa/browser",
+    "predeploy": ["cp dist/angular-hnpwa/3rdpartylicenses.txt dist/angular-hnpwa/browser/"],
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.map"],
     "rewrites": [
       {

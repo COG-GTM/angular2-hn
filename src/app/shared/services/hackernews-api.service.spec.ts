@@ -53,6 +53,8 @@ describe('HackerNewsAPIService', () => {
         expect(last.poll_votes_count).toBe(8);
         expect(last.poll.map(p => p.points)).toEqual([3, 5]);
         expect(emissions[0]).not.toBe(last);
+        expect(emissions[0].poll_votes_count).toBe(0);
+        expect(emissions[0].poll.map(p => p.points)).toEqual([undefined, undefined]);
         done();
       },
     });

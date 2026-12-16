@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { EMPTY, Observable, catchError, map, merge, of, startWith, switchMap } from 'rxjs';
+import { EMPTY, Observable, catchError, map, merge, of, scan, startWith, switchMap } from 'rxjs';
 
 import { Story } from '../models/story';
 import { User } from '../models/user';
@@ -23,16 +23,19 @@ export class HackerNewsAPIService {
       if (story.type !== 'poll') {
         return of(story);
       }
-      story.poll_votes_count = 0;
+      const initial: Story = { ...story, poll: [...story.poll], poll_votes_count: 0 };
       const pollResults = story.poll.map((_, i) => this.fetchPollContent(story.id + i + 1).pipe(
-        map(pollResult => {
-          story.poll[i] = pollResult;
-          story.poll_votes_count += pollResult.points;
-          return { ...story, poll: [...story.poll] };
-        }),
+        map(pollResult => ({ i, pollResult })),
         catchError(() => EMPTY),
       ));
-      return merge(...pollResults).pipe(startWith({ ...story }));
+      return merge(...pollResults).pipe(
+        scan((acc, { i, pollResult }) => {
+          const poll = [...acc.poll];
+          poll[i] = pollResult;
+          return { ...acc, poll, poll_votes_count: acc.poll_votes_count + pollResult.points };
+        }, initial),
+        startWith(initial),
+      );
     }));
   }
 

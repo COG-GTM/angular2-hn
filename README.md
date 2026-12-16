@@ -81,7 +81,7 @@ The app uses the Angular CLI with the esbuild-based `@angular/build:application`
  - `npm run build -- --configuration production` to build into `dist/angular-hnpwa/browser`
  - `npm test -- --watch=false` for unit tests and `npm run lint` for ESLint
 
-Note: the service worker is only enabled in production builds. To test it, serve `dist/angular-hnpwa/browser` with any static server (e.g. `npx http-server dist/angular-hnpwa/browser`).
+Note: the service worker is only enabled in production builds. To test it, serve `dist/angular-hnpwa/browser` with a static server with an `index.html` fallback so deep links work, e.g. `npx serve -s dist/angular-hnpwa/browser`.
 
 ## Contributors
 

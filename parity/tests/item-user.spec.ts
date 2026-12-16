@@ -29,3 +29,20 @@ test('unknown user shows error message', async ({ page }, info) => {
   await expect(page.locator('app-error-message')).toBeVisible();
   await shot(page, info, 'user-error');
 });
+
+test('comment collapse toggle hides and restores the thread', async ({ page }, info) => {
+  const item = fixture('item-50906352');
+  await page.goto('/item/50906352');
+  const first = page.locator('app-comment').first();
+  const toggle = first.locator('.meta .collapse').first();
+  const text = first.locator('.comment-text').first();
+  await expect(text).toBeVisible();
+  await toggle.click();
+  await expect(toggle).toHaveText('[+]');
+  await expect(text).toBeHidden();
+  await shot(page, info, 'comment-collapsed');
+  await toggle.click();
+  await expect(toggle).toHaveText('[-]');
+  await expect(text).toBeVisible();
+  await expect(first).toContainText(item.comments[0].user);
+});

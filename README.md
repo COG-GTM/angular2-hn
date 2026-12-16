@@ -73,16 +73,15 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
+The app uses the Angular CLI with the esbuild-based `@angular/build:application` builder (Node 20.19+).
 
  - Clone or download the repo
- - `npm install`
- - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
+ - `npm ci`
+ - `npm start` to run the dev server on http://localhost:4200
+ - `npm run build -- --configuration production` to build into `dist/angular-hnpwa/browser`
+ - `npm test -- --watch=false` for unit tests and `npm run lint` for ESLint
 
-Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:
- - `npm build`
- - `npm run precache` to generate the service worker file
- - `npm run static-serve` to load the application along with the service worker asset using [live-server](https://github.com/tapio/live-server)
+Note: the service worker is only enabled in production builds. To test it, serve `dist/angular-hnpwa/browser` with any static server (e.g. `npx http-server dist/angular-hnpwa/browser`).
 
 ## Contributors
 

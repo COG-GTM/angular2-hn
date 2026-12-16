@@ -4,7 +4,7 @@
   },
   "hosting": {
     "public": "dist/angular-hnpwa/browser",
-    "predeploy": ["cp dist/angular-hnpwa/3rdpartylicenses.txt dist/angular-hnpwa/browser/"],
+    "predeploy": ["node -e \"require('fs').copyFileSync('dist/angular-hnpwa/3rdpartylicenses.txt', 'dist/angular-hnpwa/browser/3rdpartylicenses.txt')\""],
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.map"],
     "rewrites": [
       {

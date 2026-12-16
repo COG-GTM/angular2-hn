@@ -36,4 +36,25 @@ describe('HackerNewsAPIService', () => {
       done();
     } });
   });
+
+  it('re-emits a poll story as each poll option loads', done => {
+    fetchSpy.and.callFake((url: string) => {
+      if (url.endsWith('/item/10')) {
+        return respond({ id: 10, type: 'poll', poll: [{}, {}] });
+      }
+      return respond({ points: url.endsWith('/item/11') ? 3 : 5, content: url });
+    });
+    const emissions = [];
+    service.fetchItemContent(10).subscribe({
+      next: story => emissions.push(story),
+      complete: () => {
+        expect(emissions.length).toBe(3);
+        const last = emissions[2];
+        expect(last.poll_votes_count).toBe(8);
+        expect(last.poll.map(p => p.points)).toEqual([3, 5]);
+        expect(emissions[0]).not.toBe(last);
+        done();
+      },
+    });
+  });
 });

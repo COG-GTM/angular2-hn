@@ -1,9 +1,7 @@
 import { Component, inject } from '@angular/core';
-
-import { SettingsService } from '../../shared/services/settings.service';
-import { Settings } from '../../shared/models/settings';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { SettingsService } from '../../shared/services/settings.service';
 import { SettingsComponent } from '../settings/settings.component';
 
 @Component({
@@ -15,11 +13,7 @@ import { SettingsComponent } from '../settings/settings.component';
 export class HeaderComponent {
   private _settingsService = inject(SettingsService);
 
-  settings: Settings;
-
-  constructor() {
-    this.settings = this._settingsService.settings;
-  }
+  readonly settings = this._settingsService.settings;
 
   toggleSettings() {
     this._settingsService.toggleSettings();

@@ -14,14 +14,14 @@ describe('SettingsService', () => {
   afterEach(() => localStorage.clear());
 
   it('toggles the settings popup', () => {
-    expect(service.settings.showSettings).toBe(false);
+    expect(service.settings().showSettings).toBe(false);
     service.toggleSettings();
-    expect(service.settings.showSettings).toBe(true);
+    expect(service.settings().showSettings).toBe(true);
   });
 
   it('persists the selected theme', () => {
     service.setTheme('night');
-    expect(service.settings.theme).toBe('night');
+    expect(service.settings().theme).toBe('night');
     expect(localStorage.getItem('theme')).toBe('night');
   });
 
@@ -34,7 +34,7 @@ describe('SettingsService', () => {
 
   it('persists the open-links-in-new-tab preference', () => {
     service.toggleOpenLinksInNewTab();
-    expect(service.settings.openLinkInNewTab).toBe(true);
+    expect(service.settings().openLinkInNewTab).toBe(true);
     expect(localStorage.getItem('openLinkInNewTab')).toBe('true');
   });
 });

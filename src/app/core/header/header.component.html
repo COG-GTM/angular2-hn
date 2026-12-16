@@ -21,7 +21,7 @@
       <img class="settings" src="assets/images/cog.svg" alt="Settings" (click)="toggleSettings()">
     </div>
   </div>
-  @if (settings.showSettings) {
+  @if (settings().showSettings) {
     <app-settings></app-settings>
   }
 </header>

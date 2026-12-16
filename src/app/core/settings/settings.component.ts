@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 
 import { SettingsService } from '../../shared/services/settings.service';
-import { Settings } from '../../shared/models/settings';
 
 @Component({
     selector: 'app-settings',
@@ -11,11 +10,7 @@ import { Settings } from '../../shared/models/settings';
 export class SettingsComponent {
   private _settingsService = inject(SettingsService);
 
-  settings: Settings;
-
-  constructor() {
-    this.settings = this._settingsService.settings;
-  }
+  readonly settings = this._settingsService.settings;
 
   closeSettings() {
     this._settingsService.toggleSettings();
@@ -25,15 +20,15 @@ export class SettingsComponent {
     this._settingsService.toggleOpenLinksInNewTab();
   }
 
-  selectTheme(theme) {
+  selectTheme(theme: string) {
     this._settingsService.setTheme(theme);
   }
 
-  changeTitleFont(val){
+  changeTitleFont(val: string) {
     this._settingsService.setFont(val);
   }
 
-  changeSpacing(val){
+  changeSpacing(val: string) {
     this._settingsService.setSpacing(val);
   }
 }

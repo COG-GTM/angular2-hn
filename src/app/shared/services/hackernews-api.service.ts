@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import {map } from 'rxjs/operators';
+import { EMPTY, Observable, catchError, map, merge, of, startWith, switchMap } from 'rxjs';
 
 import { Story } from '../models/story';
 import { User } from '../models/user';
@@ -20,18 +19,20 @@ export class HackerNewsAPIService {
   }
 
   fetchItemContent(id: number): Observable<Story> {
-    return lazyFetch(`${this.baseUrl}/item/${id}`).pipe(map((story: Story) => {
-      if (story.type === 'poll') {
-        let numberOfPollOptions = story.poll.length;
-        story.poll_votes_count = 0;
-        for (let i = 1; i <= numberOfPollOptions; i++) {
-          this.fetchPollContent(story.id + i).subscribe(pollResults => {
-            story.poll[i - 1] = pollResults;
-            story.poll_votes_count += pollResults.points;
-          });
-        }
+    return lazyFetch<Story>(`${this.baseUrl}/item/${id}`).pipe(switchMap(story => {
+      if (story.type !== 'poll') {
+        return of(story);
       }
-      return story;
+      story.poll_votes_count = 0;
+      const pollResults = story.poll.map((_, i) => this.fetchPollContent(story.id + i + 1).pipe(
+        map(pollResult => {
+          story.poll[i] = pollResult;
+          story.poll_votes_count += pollResult.points;
+          return { ...story, poll: [...story.poll] };
+        }),
+        catchError(() => EMPTY),
+      ));
+      return merge(...pollResults).pipe(startWith({ ...story }));
     }));
   }
 

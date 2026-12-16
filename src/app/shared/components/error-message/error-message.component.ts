@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
     selector: 'app-error-message',
@@ -6,8 +6,5 @@ import { Component, Input } from '@angular/core';
     styleUrls: ['./error-message.component.scss']
 })
 export class ErrorMessageComponent {
-  @Input() message: string;
-
-  constructor() { }
-
+  readonly message = input.required<string>();
 }

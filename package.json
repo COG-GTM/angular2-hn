@@ -57,5 +57,9 @@
   "resolutions": {
     "socket.io-parser": "~3.4.5",
     "xmlhttprequest-ssl": "~1.6.3"
+  },
+  "overrides": {
+    "socket.io-parser": "~3.4.5",
+    "xmlhttprequest-ssl": "~1.6.3"
   }
 }

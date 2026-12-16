@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: |
             package.json
@@ -39,7 +39,7 @@ jobs:
           fi
 
       # Angular < 12 (webpack 4) needs the legacy OpenSSL provider and the
-      # non-fetch source-map code path on Node 20. Dropped automatically once upgraded.
+      # non-fetch source-map code path on Node 22. Dropped automatically once upgraded.
       # GitHub blocks NODE_OPTIONS in $GITHUB_ENV, so it is passed per step below.
       - name: Configure legacy Angular toolchain
         id: toolchain
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         if: steps.creds.outputs.present == 'true'
         with:
-          node-version: 20
+          node-version: 24
 
       # Installed before any step receives credentials, so install scripts never see them.
       - name: Install Firebase CLI

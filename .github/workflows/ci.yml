@@ -1,0 +1,157 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  # Only PR runs share a group; master runs never queue behind or displace each other.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package.json
+            package-lock.json
+            yarn.lock
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      # Angular < 12 (webpack 4) needs the legacy OpenSSL provider and the
+      # non-fetch source-map code path on Node 22. Dropped automatically once upgraded.
+      # GitHub blocks NODE_OPTIONS in $GITHUB_ENV, so it is passed per step below.
+      - name: Configure legacy Angular toolchain
+        id: toolchain
+        run: |
+          major=$(node -p "require('@angular/core/package.json').version.split('.')[0]")
+          if [ "$major" -lt 12 ]; then
+            echo "node-options=--openssl-legacy-provider --no-experimental-fetch" >> "$GITHUB_OUTPUT"
+          fi
+
+      # master has pre-existing TSLint violations; report them without blocking.
+      - name: Lint
+        continue-on-error: true
+        env:
+          NODE_OPTIONS: ${{ steps.toolchain.outputs.node-options }}
+        run: npm run lint
+
+      - name: Test
+        env:
+          NODE_OPTIONS: ${{ steps.toolchain.outputs.node-options }}
+        run: |
+          if [ -n "$(find src -name '*.spec.ts' -print -quit)" ]; then
+            npm test -- --watch=false --browsers=ChromeHeadless
+          else
+            echo "::notice::No *.spec.ts files found; skipping unit tests."
+          fi
+
+      - name: Build
+        env:
+          NODE_OPTIONS: ${{ steps.toolchain.outputs.node-options }}
+        run: npm run build -- --configuration production
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  # Kept outside the deploy concurrency group, so a stale run is skipped
+  # before it can replace a newer pending deploy.
+  deploy-check:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      present: ${{ steps.creds.outputs.present }}
+    steps:
+      - name: Check deploy preconditions
+        id: creds
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::master is now at $head; skipping deploy of stale $GITHUB_SHA."
+          elif [ -n "$FIREBASE_SERVICE_ACCOUNT" ] || [ -n "$FIREBASE_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No FIREBASE_SERVICE_ACCOUNT or FIREBASE_TOKEN secret; skipping deploy."
+          fi
+
+  deploy:
+    needs: deploy-check
+    if: needs.deploy-check.outputs.present == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: firebase-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist
+
+      # Standalone build: dependencies are bundled at release time and the binary is
+      # checksum-verified, so nothing is resolved from npm while credentials are present.
+      - name: Install Firebase CLI
+        env:
+          FIREBASE_CLI_VERSION: 15.40.0
+          FIREBASE_CLI_SHA256: f9d7d30c7b715a203e2cf01833c02187f2c0e0409a2d4f7a9f725b13b8b4096d
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o "$RUNNER_TEMP/bin/firebase" \
+            "https://github.com/firebase/firebase-tools/releases/download/v$FIREBASE_CLI_VERSION/firebase-tools-linux"
+          echo "$FIREBASE_CLI_SHA256  $RUNNER_TEMP/bin/firebase" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bin/firebase"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Deploy to Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Re-checked here: master may have moved while this job queued, or this may be a deploy-only re-run.
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::master is now at $head; skipping deploy of stale $GITHUB_SHA."
+            exit 0
+          fi
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+            export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+            unset FIREBASE_TOKEN
+          fi
+          public=dist/angular-hnpwa
+          if [ -d "$public/browser" ]; then public="$public/browser"; fi
+          firebase deploy --only hosting --project default --public "$public" --non-interactive

@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="/CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
-  <a href="https://travis-ci.org/housseindjirdeh/angular2-hn"><img alt="Build Status" src="https://travis-ci.org/housseindjirdeh/angular2-hn.svg?branch=master"></a>
+  <a href="https://github.com/COG-GTM/angular2-hn/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/COG-GTM/angular2-hn/actions/workflows/ci.yml/badge.svg?branch=master"></a>
 </p>
 
 ---
@@ -100,3 +100,13 @@ A million thanks to some awesome people :)
 * [Majid Hajian](https://github.com/mhadaily)
 * [Jeff Cross](https://github.com/jeffbcross)
 * [Minko Gechev](https://github.com/mgechev)
+
+## Deployment
+
+CI (`.github/workflows/ci.yml`) deploys Firebase Hosting on every push to `master` when a `FIREBASE_SERVICE_ACCOUNT` (or `FIREBASE_TOKEN`) secret is set. It runs `firebase deploy --only hosting`, so the deploy credential only needs the Firebase Hosting Admin role.
+
+Realtime Database rules (`database.rules.json`) are not deployed by CI. After a rules change is merged, a project owner releases them with:
+
+```bash
+firebase deploy --only database --project default
+```

@@ -76,7 +76,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
 
  - Clone or download the repo
- - `npm install`
+ - `yarn install` (Yarn 1; npm ignores the `resolutions` in `package.json` that pin patched transitive versions)
  - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
 
 Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:

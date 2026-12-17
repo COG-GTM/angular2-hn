@@ -56,7 +56,6 @@
   },
   "resolutions": {
     "@babel/core": "^7.29.6",
-    "adm-zip": "^0.6.1",
     "ajv": "^6.14.0",
     "ansi-html": "^0.0.8",
     "browserslist": "^4.28.7",
@@ -70,9 +69,9 @@
     "socket.io": "^2.5.1",
     "sockjs": "^0.3.20",
     "terser": "^4.8.2",
-    "tmp": "^0.2.6",
     "webpack-subresource-integrity": "^1.5.1",
     "xml2js": "^0.5.0",
-    "websocket-driver": "^0.8.3"
+    "websocket-driver": "^0.8.3",
+    "node-releases": "2.0.44"
   }
 }

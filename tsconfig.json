@@ -7,6 +7,7 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "skipLibCheck": true,
+    "strict": false,
     "isolatedModules": true,
     "module": "preserve",
     "moduleResolution": "bundler",

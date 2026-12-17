@@ -73,7 +73,7 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Requires Node.js 22.22+ or 24.15+ (see `.nvmrc`) and Yarn 1.
+Requires Node.js 22.22.2+, 24.15+ or 26+ (see `.nvmrc`) and Yarn 1.
 
  - Clone or download the repo
  - `yarn install` (Yarn 1; npm ignores the `resolutions` in `package.json` that pin patched transitive versions)

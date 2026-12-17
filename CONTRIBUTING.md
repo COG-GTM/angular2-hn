@@ -8,7 +8,7 @@ Even if you have little to no experience with Angular, I'll be more than happy t
 1. Fork the repo
 2. Clone your fork
 3. Make a branch for your feature or bug fix
-4. Use Node.js 22.22+ or 24.15+ (see `.nvmrc`) and run `yarn install` (Yarn 1; npm ignores the `resolutions` in `package.json` that pin patched transitive versions)
+4. Use Node.js 22.22.2+, 24.15+ or 26+ (see `.nvmrc`) and run `yarn install` (Yarn 1; npm ignores the `resolutions` in `package.json` that pin patched transitive versions)
 5. Run `npm start` and open `localhost:4200` in a browser
 6. Work your magic
 7. Run `npm test -- --watch=false`, `npm run lint` and `npm run build` to make sure nothing is broken

@@ -20,7 +20,7 @@
     "@angular/platform-browser-dynamic": "~9.0.1",
     "@angular/router": "~9.0.1",
     "@angular/service-worker": "~9.0.1",
-    "node-fetch": "^2.6.0",
+    "node-fetch": "^2.6.7",
     "rxjs": "~6.5.4",
     "rxjs-compat": "^6.5.2",
     "tslib": "^1.10.0",
@@ -53,5 +53,25 @@
     "tabWidth": 4,
     "singleQuote": true,
     "printWidth": 120
+  },
+  "resolutions": {
+    "@babel/core": "^7.29.6",
+    "ajv": "^6.14.0",
+    "ansi-html": "^0.0.8",
+    "browserslist": "^4.28.7",
+    "cookie": "^0.7.2",
+    "form-data": "^2.5.6",
+    "ini": "^1.3.6",
+    "json-schema": "^0.4.0",
+    "loader-utils": "^1.4.2",
+    "minimatch": "^3.1.4",
+    "qs": "^6.16.1",
+    "socket.io": "^2.5.1",
+    "sockjs": "^0.3.20",
+    "terser": "^4.8.2",
+    "webpack-subresource-integrity": "^1.5.1",
+    "xml2js": "^0.5.0",
+    "websocket-driver": "^0.8.3",
+    "node-releases": "2.0.44"
   }
 }

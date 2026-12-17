@@ -12,7 +12,7 @@ Even if you have little to no experience with Angular, I'll be more than happy t
 5. Run `npm start` and open `localhost:4200` in a browser
 6. Work your magic
 7. Run `npm test -- --watch=false`, `npm run lint` and `npm run build` to make sure nothing is broken
-8. To test service worker changes, serve the production build in `dist/angular-hnpwa/browser` with any static server (for example `npx http-server dist/angular-hnpwa/browser`)
+8. To test service worker changes, serve the production build in `dist/angular-hnpwa/browser` with any static server (for example `npx serve -s dist/angular-hnpwa/browser`, where `-s` serves `index.html` for deep links like `/news/1`)
 11. Add yourself to the [contributor's list](https://github.com/hdjirdeh/angular2-hn#contributors) in the README!
 12. Commit your changes and reference the issue you're addressing (for example: `git commit -am 'Commit message. Closes #5'`)
 13. Push your branch to your fork

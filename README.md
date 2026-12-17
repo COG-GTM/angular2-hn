@@ -73,16 +73,14 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.
+Requires Node.js 22.22.2+, 24.15+ or 26+ (see `.nvmrc`) and Yarn 1.
 
  - Clone or download the repo
  - `yarn install` (Yarn 1; npm ignores the `resolutions` in `package.json` that pin patched transitive versions)
- - `npm start` to run the application with webpack-dev-server or `npm build` to kick off a fresh build and update the output directory (`dist/`)
+ - `npm start` to run the dev server on `localhost:4200`, or `npm run build` for a production build in `dist/angular-hnpwa/browser`
+ - `npm test -- --watch=false` to run the unit tests (Vitest) and `npm run lint` to lint (angular-eslint)
 
-Note: Any Service Worker changes will not be reflected when you run the application locally in development. To test service worker changes:
- - `npm build`
- - `npm run precache` to generate the service worker file
- - `npm run static-serve` to load the application along with the service worker asset using [live-server](https://github.com/tapio/live-server)
+Note: The service worker is only enabled in production builds. To test service worker changes, run `npm run build` and serve `dist/angular-hnpwa/browser` with any static server (for example `npx serve -s dist/angular-hnpwa/browser`, where `-s` serves `index.html` for deep links like `/news/1`).
 
 ## Contributors
 

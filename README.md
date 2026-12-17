@@ -73,10 +73,10 @@ Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [fil
 
 ## Build process
 
-Requires Node.js 22.22.2+, 24.15+ or 26+ (see `.nvmrc`) and Yarn 1.
+Requires Node.js 22.22.3+, 24.15+ or 26+ (see `.nvmrc`).
 
  - Clone or download the repo
- - `yarn install` (Yarn 1; npm ignores the `resolutions` in `package.json` that pin patched transitive versions)
+ - `npm ci` (installs from the committed `package-lock.json`; `overrides` in `package.json` pin patched transitive versions)
  - `npm start` to run the dev server on `localhost:4200`, or `npm run build` for a production build in `dist/angular-hnpwa/browser`
  - `npm test -- --watch=false` to run the unit tests (Vitest) and `npm run lint` to lint (angular-eslint)
 

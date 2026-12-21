@@ -45,5 +45,6 @@ testem.log
 .DS_Store
 Thumbs.db
 
-# Angular build cache
-/.angular/cache
+# vite-plugin-pwa dev output
+/dev-dist
+*.tsbuildinfo

@@ -1,7 +1,7 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Subscription } from 'rxjs';
+import { Subscription } from 'rxjs/Subscription';
 
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
 import { SettingsService } from '../shared/services/settings.service';
@@ -10,10 +10,8 @@ import { Story } from '../shared/models/story';
 import { Settings } from '../shared/models/settings';
 
 @Component({
-  standalone: false,
   selector: 'app-item-details',
   templateUrl: './item-details.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./item-details.component.scss']
 })
 export class ItemDetailsComponent implements OnInit {
@@ -33,10 +31,10 @@ export class ItemDetailsComponent implements OnInit {
 
   ngOnInit() {
     this.sub = this.route.params.subscribe(params => {
-      const itemID = +params['id'];
+      let itemID = +params['id'];
       this._hackerNewsAPIService.fetchItemContent(itemID).subscribe(item => {
         this.item = item;
-      }, () => this.errorMessage = 'Could not load item comments.');
+      }, error => this.errorMessage = 'Could not load item comments.');
     });
     window.scrollTo(0, 0);
   }

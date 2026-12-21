@@ -9,7 +9,7 @@
     </p>
     <ol *ngIf="feedType !== 'new'" [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
       <li *ngFor="let item of items" class="post">
-        <app-item class="item-block" [item]="item"></app-item>
+        <item class="item-block" [item]="item"></item>
       </li>
     </ol>
     <div class="nav">

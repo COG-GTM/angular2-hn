@@ -1,20 +1,21 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 import { SettingsService } from '../../shared/services/settings.service';
 import { Settings } from '../../shared/models/settings';
 
 @Component({
-  standalone: false,
   selector: 'app-header',
   templateUrl: './header.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   settings: Settings;
 
   constructor(private _settingsService: SettingsService) {
     this.settings = this._settingsService.settings;
+  }
+
+  ngOnInit() {
   }
 
   toggleSettings() {

@@ -1,12 +1,10 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { Comment } from '../../shared/models/comment';
 
 @Component({
-  standalone: false,
   selector: 'app-comment',
   templateUrl: './comment.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./comment.component.scss']
 })
 export class CommentComponent implements OnInit {

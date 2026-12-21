@@ -1,16 +1,14 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Subscription } from 'rxjs';
+import { Subscription } from 'rxjs/Subscription';
 
 import { HackerNewsAPIService } from '../shared/services/hackernews-api.service';
 import { User } from '../shared/models/user';
 
 @Component({
-  standalone: false,
   selector: 'app-user',
   templateUrl: './user.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./user.component.scss']
 })
 export class UserComponent implements OnInit {
@@ -26,10 +24,10 @@ export class UserComponent implements OnInit {
 
   ngOnInit() {
     this.sub = this.route.params.subscribe(params => {
-      const userID = params['id'];
+      let userID = params['id'];
       this._hackerNewsAPIService.fetchUser(userID).subscribe(data => {
         this.user = data;
-      }, () => this.errorMessage = 'Could not load user ' + userID + '.');
+      }, error => this.errorMessage = 'Could not load user ' + userID + '.');
     });
   }
 

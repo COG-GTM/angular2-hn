@@ -24,6 +24,7 @@ describe('routes', () => {
             'https://node-hnapi.herokuapp.com/news?page=1'
         );
         expect(router.state.location.pathname).toBe('/news/1');
+        expect(router.state.historyAction).toBe('REPLACE');
     });
 
     it.each(['news', 'newest', 'show', 'ask', 'jobs'])('serves the %s feed', async (feed) => {
@@ -34,36 +35,24 @@ describe('routes', () => {
         );
     });
 
-    it('lazy-loads the item page', async () => {
+    it('lazy-loads the item and user pages', async () => {
         vi.stubGlobal(
             'fetch',
-            vi.fn().mockResolvedValue(
-                new Response(
-                    JSON.stringify({
-                        id: 8863,
-                        title: 'My YC app: Dropbox',
-                        points: 100,
-                        user: 'dhouston',
-                        time: 1,
-                        time_ago: '1h ago',
-                        type: 'link',
-                        content: '',
-                        url: 'https://www.getdropbox.com/',
-                        domain: 'getdropbox.com',
-                        comments: [],
-                        comments_count: 0,
-                    }),
-                    { status: 200 }
-                )
+            vi.fn(async () =>
+                Response.json({ id: 8863, title: 'Dropbox', url: 'item?id=8863', type: 'link', comments: [] })
             )
         );
         renderAt('/item/8863');
-        expect((await screen.findAllByText('My YC app: Dropbox')).length).toBeGreaterThan(0);
+        expect((await screen.findAllByRole('link', { name: 'Dropbox' }))[0]).toHaveAttribute('href', '/item/8863');
     });
 
     it('serves the user page', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json({ id: 'pg', karma: 1, created: 'today', created_time: 0 }))
+        );
         renderAt('/user/pg');
-        expect(await screen.findByTestId('user-page')).toHaveTextContent('user pg');
+        expect(await screen.findByText('Profile: pg')).toBeInTheDocument();
     });
 
     it('applies the theme class', async () => {
@@ -75,5 +64,12 @@ describe('routes', () => {
         );
         await screen.findByTestId('feed-page');
         expect(container.firstChild).toHaveClass('night');
+    });
+
+    it('redirects unknown paths to /news/1', async () => {
+        const router = renderAt('/foo/bar');
+        await screen.findByTestId('feed-page');
+        expect(router.state.location.pathname).toBe('/news/1');
+        expect(router.state.historyAction).toBe('REPLACE');
     });
 });

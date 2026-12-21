@@ -34,9 +34,31 @@ describe('routes', () => {
         );
     });
 
-    it('lazy-loads the item and user pages', async () => {
+    it('lazy-loads the item page', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn().mockResolvedValue(
+                new Response(
+                    JSON.stringify({
+                        id: 8863,
+                        title: 'My YC app: Dropbox',
+                        points: 100,
+                        user: 'dhouston',
+                        time: 1,
+                        time_ago: '1h ago',
+                        type: 'link',
+                        content: '',
+                        url: 'https://www.getdropbox.com/',
+                        domain: 'getdropbox.com',
+                        comments: [],
+                        comments_count: 0,
+                    }),
+                    { status: 200 }
+                )
+            )
+        );
         renderAt('/item/8863');
-        expect(await screen.findByTestId('item-page')).toHaveTextContent('item 8863');
+        expect((await screen.findAllByText('My YC app: Dropbox')).length).toBeGreaterThan(0);
     });
 
     it('serves the user page', async () => {
